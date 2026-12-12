@@ -435,6 +435,7 @@
       gap: 6px;
       font-family: var(--mono);
       font-size: 0.7rem;
+      white-space: nowrap;
     }
 
     .btn {
@@ -529,16 +530,32 @@
       }
 
       .brand {
-        font-size: 0.95rem;
+        font-size: 0.86rem;
       }
 
       .nav-right {
         gap: 6px;
       }
 
+      .nav .icon-btn {
+        width: 36px;
+        height: 36px;
+      }
+
       .nav-right .btn {
-        padding: 10px 14px;
-        font-size: 0.85rem;
+        padding: 9px 12px;
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+
+      .nav-right .btn .arr {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .nav-right .btn {
+        display: none;
       }
     }
 
@@ -1183,8 +1200,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      line-height: 0;
       transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease, transform 0.5s var(--ease);
+    }
+
+    .work-go svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+      transition: transform 0.5s var(--ease);
     }
 
     .work-row:hover .work-name {
@@ -1196,6 +1220,9 @@
       background: var(--accent);
       border-color: var(--accent);
       color: var(--on-accent);
+    }
+
+    .work-row:hover span.work-go svg {
       transform: rotate(-45deg);
     }
 
@@ -2589,6 +2616,33 @@
     html[lang="ar"] {
       --display: 'Archivo', 'IBM Plex Sans Arabic', 'Arial Narrow', Arial, sans-serif;
       --body: 'Inter Tight', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+      /* JetBrains Mono has no Arabic glyphs: Latin stays mono, Arabic falls to Plex */
+      --mono: 'JetBrains Mono', 'IBM Plex Sans Arabic', ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    html[lang="ar"] .nav-links {
+      gap: 24px;
+    }
+
+    html[lang="ar"] .nav-links a {
+      font-family: 'IBM Plex Sans Arabic', var(--body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+
+    html[lang="ar"] .roll::after {
+      left: auto;
+      right: 0;
+    }
+
+    html[lang="ar"] :is(.kbd, .brand, .brand-mini) {
+      direction: ltr;
+    }
+
+    html[lang="ar"] :is(.cmdk, .cmdk *, .sk-level, .work-name, .toast) {
+      letter-spacing: 0 !important;
     }
 
     html[lang="ar"],
@@ -2605,7 +2659,7 @@
       letter-spacing: 0 !important;
     }
 
-    html[lang="ar"] .mono:not(.cform-kicker):not(.sk-kicker) {
+    html[lang="ar"] .mono {
       font-family: 'IBM Plex Sans Arabic', var(--mono);
       letter-spacing: 0;
     }
@@ -2624,10 +2678,30 @@
       text-align: left;
     }
 
-    html[lang="ar"] .arr,
-    html[lang="ar"] .work-go {
+    html[lang="ar"] .arr {
       display: inline-block;
       transform: scaleX(-1);
+    }
+
+    html[lang="ar"] .btn:hover .arr {
+      transform: scaleX(-1) rotate(45deg);
+    }
+
+    /* mirror the icon only, never the circle around it */
+    html[lang="ar"] .work-go svg {
+      transform: scaleX(-1);
+    }
+
+    html[lang="ar"] .work-row:hover span.work-go svg {
+      transform: scaleX(-1) rotate(-45deg);
+    }
+
+    html[lang="ar"] .work-row:hover .work-name {
+      transform: translateX(-18px);
+    }
+
+    html[lang="ar"] .nav .brand {
+      justify-self: start;
     }
 
     /* =====================================================================
@@ -3571,7 +3645,7 @@
             Interior, Public Prosecution, Administrative Control Authority, and GAFI.</p>
         </div>
         <div class="work-meta mono"><b>Government &amp; Finance</b>.NET 8 · EF Core · Oracle</div>
-        <span class="work-go" aria-hidden="true">→</span>
+        <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
       </li>
       <li class="work-row reveal" data-cat="transport rt" data-pv="accent" data-stack="SignalR · WebSockets · JWT"
         data-href="https://play.google.com/store/apps/details?id=com.capitalTaxiApp&amp;pcampaignid=web_share">
@@ -3583,7 +3657,7 @@
         </div>
         <div class="work-meta mono"><b>Ride-hailing</b>SignalR · WebSockets · JWT</div>
         <a class="work-go" href="https://play.google.com/store/apps/details?id=com.capitalTaxiApp&amp;pcampaignid=web_share"
-          target="_blank" rel="noopener noreferrer" aria-label="View Capital Taxi on Google Play">↗</a>
+          target="_blank" rel="noopener noreferrer" aria-label="View Capital Taxi on Google Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
       </li>
       <li class="work-row reveal" data-cat="transport gov rt" data-pv="paper" data-stack="Hardware integration · .NET">
         <span class="work-num mono">02</span>
@@ -3593,7 +3667,7 @@
             automatic gate opening for subscribed vehicles, category-based fees, and Epson receipt printing.</p>
         </div>
         <div class="work-meta mono"><b>Highways · Roads &amp; Bridges</b>Hardware · .NET</div>
-        <span class="work-go" aria-hidden="true">→</span>
+        <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
       </li>
       <li class="work-row reveal" data-cat="transport pay" data-pv="accent" data-stack="Django · .NET · Crystal Reports"
         data-href="https://abelatrains.com/#/">
@@ -3605,7 +3679,7 @@
         </div>
         <div class="work-meta mono"><b>Rail</b>Django · .NET · Crystal</div>
         <a class="work-go" href="https://abelatrains.com/#/" target="_blank" rel="noopener noreferrer"
-          aria-label="Visit Abela Trains">↗</a>
+          aria-label="Visit Abela Trains"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
       </li>
       <li class="work-row reveal" data-cat="transport" data-pv="ink" data-stack="ASP.NET Core · SQL Server">
         <span class="work-num mono">04</span>
@@ -3615,7 +3689,7 @@
             pre-boarding ticket validation and metro-style station / route logic.</p>
         </div>
         <div class="work-meta mono"><b>Transit</b>ASP.NET Core · SQL Server</div>
-        <span class="work-go" aria-hidden="true">→</span>
+        <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
       </li>
       <li class="work-row reveal" data-cat="gov" data-pv="paper" data-stack=".NET · Workflow">
         <span class="work-num mono">05</span>
@@ -3625,7 +3699,7 @@
             zone and advertisement type.</p>
         </div>
         <div class="work-meta mono"><b>Government · Roads &amp; Bridges</b>.NET · Workflow</div>
-        <span class="work-go" aria-hidden="true">→</span>
+        <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
       </li>
       <li class="work-row reveal" data-cat="gov" data-pv="accent" data-stack="ASP.NET · CMS" data-href="https://www.mot.gov.eg/Home">
         <span class="work-num mono">06</span>
@@ -3636,7 +3710,7 @@
         </div>
         <div class="work-meta mono"><b>Government · CMS</b>ASP.NET · CMS</div>
         <a class="work-go" href="https://www.mot.gov.eg/Home" target="_blank" rel="noopener noreferrer"
-          aria-label="Visit the Ministry of Transport website">↗</a>
+          aria-label="Visit the Ministry of Transport website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
       </li>
     </ul>
   </section>
@@ -4733,7 +4807,7 @@
         var t = e.target.closest('[data-copy]');
         if (!t) return;
         copy(t.getAttribute('data-copy')).then(function () {
-          toast(t.getAttribute('data-copy-label') || 'Copied ✓');
+          toast(document.documentElement.lang === 'ar' ? 'تم النسخ ✓' : (t.getAttribute('data-copy-label') || 'Copied ✓'));
         }).catch(function () { toast('Copy failed — long-press to select'); });
       });
 
@@ -4753,7 +4827,10 @@
           });
           var working = !(wd === 'Fri' || wd === 'Sat') && hour >= 9 && hour < 18;
           pill.setAttribute('data-state', working ? 'online' : 'away');
-          txt.textContent = working ? 'Available now · replies within the hour' : 'Open to opportunities · replies in the morning';
+          var ar = document.documentElement.lang === 'ar';
+          txt.textContent = working
+            ? (ar ? 'متاح الآن · أردّ خلال ساعة' : 'Available now · replies within the hour')
+            : (ar ? 'متاح لفرص جديدة · أردّ في الصباح' : 'Open to opportunities · replies in the morning');
         }
         update(); setInterval(update, 60000);
       })();
@@ -4793,7 +4870,7 @@
           sec('06', 'Experience', 'iScore · TransIT', '#experience', 'jobs career timeline history'),
           sec('07', 'Education', 'Degree & languages', '#education', 'university background languages'),
           sec('08', 'Contact', 'Let’s talk', '#contact', 'hire email reach'),
-          { g: 'Actions', ic: I.mail, t: 'Copy email', s: EMAIL, k: 'mail clipboard', hint: '↵', run: function () { copy(EMAIL).then(function () { toast('Email copied ✓'); }); } },
+          { g: 'Actions', ic: I.mail, t: 'Copy email', s: EMAIL, k: 'mail clipboard', hint: '↵', run: function () { copy(EMAIL).then(function () { toast(document.documentElement.lang === 'ar' ? 'تم نسخ الإيميل ✓' : 'Email copied ✓'); }); } },
           { g: 'Actions', ic: I.doc, t: 'View CV', s: 'Open the web résumé', k: 'resume', hint: '↵', run: function () { location.href = 'cv.html'; } },
           { g: 'Actions', ic: I.down, t: 'Download CV', s: 'Two-page PDF', k: 'resume pdf print', hint: '↵', run: function () { location.href = 'cv.html#print'; } },
           { g: 'Actions', ic: I.sun, t: 'Switch theme', s: 'Light ↔ dark', k: 'dark light mode toggle', hint: '↵', run: function () { var b = document.getElementById('themeToggle'); if (b) b.click(); } },
@@ -4802,6 +4879,36 @@
           { g: 'Elsewhere', ic: I.ext, t: 'GitHub', s: 'github.com/mohamedbashir', k: 'code repos social', hint: '↗', run: function () { open('https://github.com/mohamedbashir', '_blank', 'noopener'); } },
           { g: 'Elsewhere', ic: I.mail, t: 'Write an email', s: 'Opens your mail app', k: 'mailto contact hire', hint: '↗', run: function () { location.href = 'mailto:' + EMAIL; } }
         ];
+
+        // Arabic labels; the English ones stay searchable as keywords
+        var AR = document.documentElement.lang === 'ar';
+        if (AR) {
+          var G = { Navigate: 'الأقسام', Actions: 'إجراءات', Elsewhere: 'روابط خارجية' };
+          var A = {
+            'Intro': ['مقدمة', 'من أنا في جملة واحدة'],
+            'Capabilities': ['المهارات', 'ماذا أعمل'],
+            'Work': ['المشاريع', 'مشاريع مختارة'],
+            'Principles': ['المبادئ', 'طريقة عملي'],
+            'About': ['نبذة', 'من أنا'],
+            'Experience': ['الخبرة', 'iScore · TransIT'],
+            'Education': ['التعليم', 'الشهادة واللغات'],
+            'Contact': ['تواصل', 'راسلني'],
+            'Copy email': ['نسخ الإيميل', EMAIL],
+            'View CV': ['السيرة الذاتية', 'عرض النسخة على الويب'],
+            'Download CV': ['تحميل السيرة الذاتية', 'ملف PDF من صفحتين'],
+            'Switch theme': ['تغيير المظهر', 'فاتح أو داكن'],
+            'Back to top': ['العودة للأعلى', 'بداية الصفحة'],
+            'Write an email': ['إرسال إيميل', 'يفتح تطبيق البريد']
+          };
+          CMDS.forEach(function (c) {
+            c.g = G[c.g] || c.g;
+            var a = A[c.t];
+            if (a) { c.k += ' ' + c.t + ' ' + c.s; c.t = a[0]; c.s = a[1]; }
+          });
+          input.placeholder = 'إلى أين؟ جرّب «المشاريع» أو cv';
+          var K = modal.querySelectorAll('.cmdk-foot .keys > span');
+          ['تنقّل', 'فتح', 'إغلاق'].forEach(function (w, i) { if (K[i]) K[i].lastChild.nodeValue = ' ' + w; });
+        }
 
         function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
         function mark(text, q) {
@@ -4823,7 +4930,8 @@
         }
         function render() {
           if (!filtered.length) {
-            list.innerHTML = '<li class="cmdk-empty"><b>Nothing here</b>Try “work”, “cv”, “email” or “dark”.</li>';
+            list.innerHTML = AR ? '<li class="cmdk-empty"><b>لا توجد نتائج</b>جرّب «المشاريع» أو «الخبرة» أو cv.</li>'
+              : '<li class="cmdk-empty"><b>Nothing here</b>Try “work”, “cv”, “email” or “dark”.</li>';
             input.removeAttribute('aria-activedescendant');
             return;
           }
@@ -4963,7 +5071,7 @@
             return rows([['email', link('mailto:' + EMAIL, EMAIL)], ['linkedin', link('https://linkedin.com/in/mohamed-basher', 'linkedin.com/in/mohamed-basher')], ['github', link('https://github.com/mohamedbashir', 'github.com/mohamedbashir')]], 10);
           } },
           email: { d: 'copy my email address', run: function () {
-            copy(EMAIL).then(function () { toast('Email copied ✓'); }).catch(function () { });
+            copy(EMAIL).then(function () { toast(document.documentElement.lang === 'ar' ? 'تم نسخ الإيميل ✓' : 'Email copied ✓'); }).catch(function () { });
             return 'Copied ' + esc(EMAIL) + ' to your clipboard ✓';
           } },
           cv: { d: 'open my CV', a: '[--pdf]', run: function (args) {
