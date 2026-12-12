@@ -1287,18 +1287,20 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: var(--accent);
-      color: var(--on-accent);
+      --pv-bg: var(--accent);
+      --pv-fg: var(--on-accent);
+      background: var(--pv-bg);
+      color: var(--pv-fg);
     }
 
     .pv-card.ink {
-      background: #111;
-      color: #ECEAE4;
+      --pv-bg: #111;
+      --pv-fg: #ECEAE4;
     }
 
     .pv-card.paper {
-      background: var(--card);
-      color: var(--ink);
+      --pv-bg: var(--card);
+      --pv-fg: var(--ink);
       border: 1px solid var(--line);
     }
 
@@ -1321,21 +1323,66 @@
 
     .pv-stack {
       margin-top: 10px;
-      opacity: 0.75;
+      opacity: 0.85;
     }
 
-    .pv-bars {
+    /* mini flow: three real steps of the project, always in the card's own text colour */
+    .pv-flow {
       display: flex;
-      gap: 6px;
-      align-items: flex-end;
-      height: 46px;
+      align-items: center;
     }
 
-    .pv-bars i {
+    .pv-flow b {
+      flex: none;
+      padding: 9px 10px;
+      border: 1.5px solid currentColor;
+      border-radius: 9px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .pv-flow b.mid {
+      background: var(--pv-fg);
+      color: var(--pv-bg);
+      border-color: var(--pv-fg);
+    }
+
+    .pv-flow i {
+      position: relative;
       flex: 1;
+      min-width: 12px;
+      height: 1.5px;
       background: currentColor;
-      opacity: 0.18;
-      border-radius: 3px;
+    }
+
+    .pv-flow i::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      margin: -3.5px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pvflow 1.5s ease-in-out infinite;
+    }
+
+    .pv-flow i:last-of-type::after {
+      animation-delay: 0.75s;
+    }
+
+    [dir="rtl"] .pv-flow i::after {
+      animation-direction: reverse;
+    }
+
+    @keyframes pvflow {
+      0% { left: 0; opacity: 0; }
+      25%, 75% { opacity: 1; }
+      100% { left: 100%; opacity: 0; }
     }
 
     @media (hover: none),
@@ -2077,7 +2124,7 @@
        ===================================================================== */
     .contact {
       padding: clamp(90px, 12vw, 170px) var(--pad) clamp(60px, 8vw, 100px);
-      text-align: left;
+      text-align: start;
       border-top: 1px solid var(--line);
     }
 
@@ -2147,12 +2194,26 @@
        CONTACT FORM
        ===================================================================== */
     .cform-wrap {
+      --err: #C22F21;
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: clamp(30px, 6vw, 90px);
+      grid-template-columns: 1fr 1.45fr;
       margin-top: clamp(60px, 8vw, 110px);
-      padding-top: clamp(40px, 5vw, 60px);
-      border-top: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+
+    [data-theme="dark"] .cform-wrap {
+      --err: #FF7A6B;
+    }
+
+    .cform-intro {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(26px, 3.4vw, 48px);
+      background: var(--dark-bg);
+      color: var(--dark-ink);
     }
 
     .cform-kicker {
@@ -2164,9 +2225,10 @@
       font-stretch: 75%;
       font-weight: 800;
       text-transform: uppercase;
-      font-size: clamp(2rem, 4vw, 3.6rem);
-      line-height: 0.9;
-      margin: 14px 0 18px;
+      font-size: clamp(2rem, 3.6vw, 3.4rem);
+      line-height: 0.92;
+      margin: 16px 0 18px;
+      text-wrap: balance;
     }
 
     .cform-title .o {
@@ -2174,20 +2236,47 @@
     }
 
     .cform-intro p {
-      color: var(--muted);
+      color: var(--dark-muted);
       max-width: 38ch;
+    }
+
+    .cform-facts {
+      margin-top: auto;
+      padding-top: 40px;
+    }
+
+    .cform-facts div {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-top: 1px solid var(--dark-line);
+      font-size: 0.95rem;
+    }
+
+    .cform-facts dt {
+      color: var(--dark-muted);
+    }
+
+    .cform-facts dd {
+      font-weight: 500;
+      text-align: end;
     }
 
     .cform {
       display: grid;
-      gap: 22px;
+      gap: 14px;
+      align-content: start;
+      padding: clamp(22px, 3.4vw, 48px);
     }
 
     .cform-topics {
       border: none;
-      display: flex;
-      flex-wrap: wrap;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+      margin-bottom: 10px;
     }
 
     .cform-topics legend {
@@ -2196,6 +2285,7 @@
     }
 
     .cform-topics label {
+      position: relative;
       cursor: pointer;
     }
 
@@ -2206,13 +2296,28 @@
     }
 
     .cform-topics span {
-      display: inline-block;
-      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 100%;
+      min-height: 52px;
+      padding: 10px 14px;
       border: 1px solid var(--line);
-      border-radius: 100px;
-      font-size: 0.9rem;
+      border-radius: 14px;
+      font-size: 0.94rem;
       font-weight: 500;
+      line-height: 1.25;
       transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cform-topics span::before {
+      content: '';
+      flex: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid var(--muted);
+      transition: border 0.25s var(--ease);
     }
 
     .cform-topics label:hover span {
@@ -2225,6 +2330,10 @@
       border-color: var(--ink);
     }
 
+    .cform-topics input:checked+span::before {
+      border: 4.5px solid var(--accent);
+    }
+
     .cform-topics input:focus-visible+span {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
@@ -2233,51 +2342,95 @@
     .cform-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 22px;
+      gap: 14px;
     }
 
+    /* the whole box is the field: label on top, text under it */
     .field {
+      position: relative;
       display: grid;
-      gap: 8px;
+      align-content: start;
+      gap: 4px;
+      padding: 13px 18px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--bg);
+      cursor: text;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .field>span {
       color: var(--muted);
+      transition: color 0.25s ease;
+    }
+
+    .field:hover {
+      border-color: var(--muted);
+    }
+
+    .field:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .field:focus-within>span:first-child {
+      color: var(--ink);
     }
 
     .field input,
     .field textarea {
       width: 100%;
       font: inherit;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
+      line-height: 1.5;
       color: var(--ink);
       background: transparent;
       border: none;
-      border-bottom: 1.5px solid var(--line);
-      border-radius: 0;
-      padding: 8px 0 10px;
+      padding: 2px 0;
       outline: none;
-      resize: vertical;
-      transition: border-color 0.3s ease;
+      resize: none;
+    }
+
+    .field :is(input, textarea)::placeholder {
+      color: var(--muted);
+      opacity: 0.75;
+    }
+
+    .field input:-webkit-autofill {
+      -webkit-text-fill-color: var(--ink);
+      box-shadow: 0 0 0 100px var(--bg) inset;
     }
 
     .field textarea {
-      min-height: 120px;
+      min-height: 150px;
+      field-sizing: content;
+      max-height: 360px;
     }
 
-    .field input:focus,
-    .field textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .field.invalid input,
-    .field.invalid textarea {
-      border-color: #D93A2B;
+    .field.invalid {
+      border-color: var(--err);
+      box-shadow: 0 0 0 1px var(--err);
     }
 
     .field .err-msg {
-      color: #D93A2B;
-      font-size: 0.82rem;
+      color: var(--err);
+      font-size: 0.86rem;
+    }
+
+    .field .err-msg:empty {
+      display: none;
+    }
+
+    .field .count {
+      position: absolute;
+      top: 13px;
+      inset-inline-end: 18px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .field .count.show {
+      opacity: 1;
     }
 
     .hp {
@@ -2292,8 +2445,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 14px 24px;
+      margin-top: 10px;
+    }
+
+    .cform-foot .btn {
+      flex: none;
+      padding: 18px 30px;
+      font-size: 1.05rem;
     }
 
     .cform-status {
@@ -2313,7 +2472,7 @@
     }
 
     .cform-status.bad {
-      color: #D93A2B;
+      color: var(--err);
     }
 
     .cform button[disabled] {
@@ -2322,10 +2481,34 @@
     }
 
     @media (max-width: 860px) {
-
-      .cform-wrap,
-      .cform-row {
+      .cform-wrap {
         grid-template-columns: 1fr;
+        border-radius: 22px;
+      }
+
+      .cform-facts {
+        padding-top: 26px;
+      }
+    }
+
+    @media (max-width: 560px) {
+
+      .cform-row,
+      .cform-topics {
+        grid-template-columns: 1fr;
+      }
+
+      .cform-foot {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .cform-foot .btn {
+        justify-content: center;
+      }
+
+      .cform-status:empty {
+        display: none;
       }
     }
 
@@ -2672,6 +2855,26 @@
     /* things that must stay left-to-right */
     html[lang="ar"] :is(.hero-name, .term, pre, code, .mail, .marquee, .bands, .sk-grid, input[type="email"], .work-meta, .tag-chip, .kp-name, .cairo-clock) {
       direction: ltr;
+    }
+
+    html[lang="ar"] :is(.pv-flow b, .cursor span) {
+      font-size: 0.82rem;
+    }
+
+    html[lang="ar"] :is(.cform .mono, .cform-kicker) {
+      font-size: 0.86rem;
+    }
+
+    html[lang="ar"] .orbit svg {
+      direction: ltr;
+    }
+
+    html[lang="ar"] .pv-title {
+      line-height: 1.3;
+    }
+
+    html[lang="ar"] .field input[type="email"] {
+      text-align: right;
     }
 
     html[lang="ar"] .term {
@@ -3637,7 +3840,7 @@
       <button type="button" class="wf-btn" data-f="rt" aria-pressed="false">Real-time &amp; hardware <sup>2</sup></button>
     </div>
     <ul class="work-list" id="workList">
-      <li class="work-row reveal" data-cat="gov pay" data-pv="ink" data-stack="NID · PPO · DVS · GAFI · DEP">
+      <li class="work-row reveal" data-cat="gov pay" data-flow="Banks|API|Ministries" data-flow-ar="البنوك|API|الوزارات" data-pv="ink" data-stack="NID · PPO · DVS · GAFI · DEP">
         <span class="work-num mono">00</span>
         <div>
           <div class="work-name">Government Integrations</div>
@@ -3647,7 +3850,7 @@
         <div class="work-meta mono"><b>Government &amp; Finance</b>.NET 8 · EF Core · Oracle</div>
         <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
       </li>
-      <li class="work-row reveal" data-cat="transport rt" data-pv="accent" data-stack="SignalR · WebSockets · JWT"
+      <li class="work-row reveal" data-cat="transport rt" data-flow="Rider|SignalR|Driver" data-flow-ar="الراكب|SignalR|السائق" data-pv="accent" data-stack="SignalR · WebSockets · JWT"
         data-href="https://play.google.com/store/apps/details?id=com.capitalTaxiApp&amp;pcampaignid=web_share">
         <span class="work-num mono">01</span>
         <div>
@@ -3659,7 +3862,7 @@
         <a class="work-go" href="https://play.google.com/store/apps/details?id=com.capitalTaxiApp&amp;pcampaignid=web_share"
           target="_blank" rel="noopener noreferrer" aria-label="View Capital Taxi on Google Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
       </li>
-      <li class="work-row reveal" data-cat="transport gov rt" data-pv="paper" data-stack="Hardware integration · .NET">
+      <li class="work-row reveal" data-cat="transport gov rt" data-flow="Car tag|API|Barrier" data-flow-ar="كارت السيارة|API|الحاجز" data-pv="paper" data-stack="Hardware integration · .NET">
         <span class="work-num mono">02</span>
         <div>
           <div class="work-name">Baghdadi Toll Station</div>
@@ -3669,7 +3872,7 @@
         <div class="work-meta mono"><b>Highways · Roads &amp; Bridges</b>Hardware · .NET</div>
         <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
       </li>
-      <li class="work-row reveal" data-cat="transport pay" data-pv="accent" data-stack="Django · .NET · Crystal Reports"
+      <li class="work-row reveal" data-cat="transport pay" data-flow="Booking|Payment|Tax" data-flow-ar="الحجز|الدفع|الضرائب" data-pv="accent" data-stack="Django · .NET · Crystal Reports"
         data-href="https://abelatrains.com/#/">
         <span class="work-num mono">03</span>
         <div>
@@ -3681,7 +3884,7 @@
         <a class="work-go" href="https://abelatrains.com/#/" target="_blank" rel="noopener noreferrer"
           aria-label="Visit Abela Trains"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
       </li>
-      <li class="work-row reveal" data-cat="transport" data-pv="ink" data-stack="ASP.NET Core · SQL Server">
+      <li class="work-row reveal" data-cat="transport" data-flow="Booking|Ticket|Check" data-flow-ar="الحجز|التذكرة|التحقق" data-pv="ink" data-stack="ASP.NET Core · SQL Server">
         <span class="work-num mono">04</span>
         <div>
           <div class="work-name">Bus Rapid Transit</div>
@@ -3691,7 +3894,7 @@
         <div class="work-meta mono"><b>Transit</b>ASP.NET Core · SQL Server</div>
         <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
       </li>
-      <li class="work-row reveal" data-cat="gov" data-pv="paper" data-stack=".NET · Workflow">
+      <li class="work-row reveal" data-cat="gov" data-flow="Request|Review|Permit" data-flow-ar="الطلب|المراجعة|التصريح" data-pv="paper" data-stack=".NET · Workflow">
         <span class="work-num mono">05</span>
         <div>
           <div class="work-name">Advertising Permits</div>
@@ -3701,7 +3904,7 @@
         <div class="work-meta mono"><b>Government · Roads &amp; Bridges</b>.NET · Workflow</div>
         <span class="work-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
       </li>
-      <li class="work-row reveal" data-cat="gov" data-pv="accent" data-stack="ASP.NET · CMS" data-href="https://www.mot.gov.eg/Home">
+      <li class="work-row reveal" data-cat="gov" data-flow="Editor|CMS|Website" data-flow-ar="المحرر|CMS|الموقع" data-pv="accent" data-stack="ASP.NET · CMS" data-href="https://www.mot.gov.eg/Home">
         <span class="work-num mono">06</span>
         <div>
           <div class="work-name">Ministry of Transport</div>
@@ -3925,13 +4128,18 @@
          Sends through Web3Forms (free). To turn on direct delivery: get an access key at web3forms.com
          (it is tied to your email) and paste it into FORM_KEY in the contact-form script.
          Until then the form opens the visitor's mail app with everything pre-filled. -->
-    <div class="cform-wrap">
-      <div class="cform-intro reveal">
+    <div class="cform-wrap reveal">
+      <div class="cform-intro">
         <span class="mono cform-kicker">Or send a message here</span>
         <h3 class="cform-title">Tell me about the role or project<span class="o">.</span></h3>
         <p>A few lines are enough: what you're building, the role, and how to reach you. I reply within a day.</p>
+        <dl class="cform-facts">
+          <div><dt><span>Reply time</span></dt><dd><span>Within a day</span></dd></div>
+          <div><dt><span>Based in</span></dt><dd><span>Cairo, Egypt</span></dd></div>
+          <div><dt><span>Work setup</span></dt><dd><span>Remote or hybrid</span></dd></div>
+        </dl>
       </div>
-      <form class="cform reveal" id="cform" novalidate>
+      <form class="cform" id="cform" novalidate>
         <fieldset class="cform-topics">
           <legend class="mono">I'm reaching out about</legend>
           <label><input type="radio" name="topic" value="Full-time role" checked /><span>Full-time role</span></label>
@@ -3945,7 +4153,8 @@
             <input type="email" name="email" autocomplete="email" required maxlength="120" /></label>
         </div>
         <label class="field"><span class="mono">Message</span>
-          <textarea name="message" rows="5" required minlength="10" maxlength="3000"></textarea></label>
+          <textarea name="message" rows="5" required minlength="10" maxlength="3000"></textarea>
+          <span class="mono count" id="cformCount" aria-hidden="true"></span></label>
         <!-- honeypot: real visitors never see or fill this -->
         <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="cform-foot">
@@ -4050,8 +4259,7 @@
       <div class="mono" id="pvMeta"></div>
       <div class="pv-idx" id="pvIdx"></div>
       <div>
-        <div class="pv-bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i
-            style="height:90%"></i><i style="height:65%"></i><i style="height:100%"></i></div>
+        <div class="pv-flow" id="pvFlow"></div>
         <div class="pv-title" id="pvTitle" style="margin-top:16px"></div>
         <div class="pv-stack mono" id="pvStack"></div>
       </div>
@@ -4220,9 +4428,14 @@
         "A few lines are enough: what you're building, the role, and how to reach you. I reply within a day.":
           'سطور قليلة تكفي: ماذا تبني، وما الدور، وكيف أتواصل معك. أردّ خلال يوم.',
         "I'm reaching out about": 'أتواصل بخصوص',
-        'Full-time role': '<input type="radio" name="topic" value="Full-time role" checked><span>وظيفة بدوام كامل</span>',
-        'Contract / freelance': '<input type="radio" name="topic" value="Contract / freelance"><span>عقد / عمل حر</span>',
-        'Something else': '<input type="radio" name="topic" value="Something else"><span>شيء آخر</span>',
+        'Full-time role': 'وظيفة بدوام كامل',
+        'Contract / freelance': 'عقد / عمل حر',
+        'Something else': 'شيء آخر',
+        'Reply time': 'وقت الرد',
+        'Within a day': 'خلال يوم',
+        'Based in': 'المكان',
+        'Work setup': 'نظام العمل',
+        'Remote or hybrid': 'عن بُعد أو هجين',
         'Send message ↗': 'إرسال الرسالة <span class="arr">↗</span>',
         'Contact': 'تواصل',
         'Site': 'الموقع',
@@ -4275,6 +4488,8 @@
         if (v !== t.nodeValue) t.nodeValue = v;
       });
       document.querySelectorAll('.field > span').forEach(function (s) { var k = keyOf(s); if (FIELDS[k]) s.textContent = FIELDS[k]; });
+      var META = { 'Government & Finance': 'حكومي ومالي', 'Ride-hailing': 'طلب سيارات', 'Highways · Roads & Bridges': 'طرق وكباري', 'Rail': 'سكك حديدية', 'Transit': 'نقل جماعي', 'Government · Roads & Bridges': 'حكومي · طرق وكباري', 'Government · CMS': 'حكومي · إدارة محتوى' };
+      document.querySelectorAll('.work-meta b').forEach(function (b) { var k = keyOf(b); if (META[k]) b.textContent = META[k]; });
       document.title = 'محمد بشير — مطوّر Backend';
       var ti = document.getElementById('termInput'); if (ti) ti.placeholder = 'اكتب help ثم Enter';
     })();
@@ -4513,8 +4728,8 @@
         document.addEventListener('pointerover', function (e) {
           var t = e.target;
           var row = t.closest('.work-row');
-          cur.classList.toggle('view', !!row);
-          if (row) cur.firstChild.textContent = row.hasAttribute('data-href') ? 'Visit ↗' : 'View';
+          cur.classList.toggle('view', !!row && row.hasAttribute('data-href'));
+          if (row) cur.firstChild.textContent = document.documentElement.lang === 'ar' ? 'زيارة ↖' : 'Visit ↗';
           cur.classList.toggle('link', !row && !!t.closest('a, button, [data-copy], .cmdk-item'));
           cur.classList.toggle('hidden', !!t.closest('input, textarea, .row, .stack-card'));
         });
@@ -4550,7 +4765,12 @@
 
       /* ---------- Work preview card ---------- */
       var pv = $('#preview'), pvCard = $('#pvCard');
+      var AR_UI = document.documentElement.lang === 'ar', PV_W = 340, PV_GAP = 64;
       var pvOn = false, px = 0, py = 0, pScale = 0, pRot = 0, lastPx = 0;
+      function pvX() {
+        var right = mx + PV_GAP, left = mx - PV_GAP - PV_W;
+        return AR_UI ? (left < 12 ? right : left) : (right + PV_W > innerWidth - 12 ? left : right);
+      }
       if (FINE && pv) {
         $$('.work-row').forEach(function (row) {
           row.addEventListener('pointerenter', function () {
@@ -4559,7 +4779,10 @@
             $('#pvTitle').textContent = $('.work-name', row).textContent;
             $('#pvMeta').textContent = $('.work-meta b', row).textContent;
             $('#pvStack').textContent = row.dataset.stack || '';
-            if (!pvOn && pScale < 0.05) { px = mx; py = my; }
+            $('#pvFlow').innerHTML = (AR_UI ? row.dataset.flowAr : row.dataset.flow).split('|').map(function (t, k) {
+              return '<b' + (k === 1 ? ' class="mid"' : '') + '>' + t + '</b>';
+            }).join('<i></i>');
+            if (!pvOn && pScale < 0.05) { px = pvX(); py = my; }
             pvOn = true; pv.classList.add('on');
           });
           row.addEventListener('pointerleave', function () { pvOn = false; pv.classList.remove('on'); });
@@ -4585,11 +4808,11 @@
         if (pv) {
           var tgt = pvOn ? 1 : 0;
           pScale += (tgt - pScale) * 0.14;
-          px += (mx - px) * 0.12; py += (my - py) * 0.12;
+          px += (pvX() - px) * 0.12; py += (my - py) * 0.12;
           var dx = px - lastPx; lastPx = px;
           pRot += (Math.max(-12, Math.min(12, dx * 0.6)) - pRot) * 0.12;
           if (pScale > 0.002 || pvOn) {
-            pv.style.transform = 'translate3d(' + (px + 30).toFixed(1) + 'px,' + (py).toFixed(1) +
+            pv.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + (py).toFixed(1) +
               'px,0) translate(0,-50%) scale(' + pScale.toFixed(3) + ') rotate(' + pRot.toFixed(2) + 'deg)';
           }
         }
@@ -5206,11 +5429,31 @@
           el.addEventListener('blur', function () { if (el.value) check(el); });
           el.addEventListener('input', function () { if (el.closest('.field').classList.contains('invalid')) check(el); });
         });
+        // the hint follows the chosen topic, so visitors know what is worth writing
+        var HINT = AR ? {
+          'Full-time role': 'الشركة، والدور، والتقنيات المستخدمة…',
+          'Contract / freelance': 'ماذا تريد أن تبني، والمدة المتوقعة…',
+          'Something else': 'اكتب ما تريد…'
+        } : {
+          'Full-time role': 'The company, the role, and the tech stack…',
+          'Contract / freelance': 'What you want to build, and by when…',
+          'Something else': 'What is on your mind?'
+        };
+        var msgEl = form.elements.message, count = document.getElementById('cformCount');
+        form.elements.name.placeholder = AR ? 'الاسم بالكامل' : 'Full name';
+        form.elements.email.placeholder = 'name@company.com';
+        function hint() { msgEl.placeholder = HINT[(form.querySelector('input[name=topic]:checked') || {}).value] || ''; }
+        function tally() { var n = msgEl.value.length; count.textContent = n + ' / 3000'; count.classList.toggle('show', n > 2400); }
+        form.addEventListener('change', hint);
+        form.addEventListener('input', tally);
+        form.addEventListener('reset', function () { setTimeout(function () { hint(); tally(); }); });
+        hint();
         // keep an unfinished draft if the visitor navigates away
         try {
           var d = JSON.parse(localStorage.getItem('cform_draft') || 'null');
           if (d) ['name', 'email', 'message'].forEach(function (n) { if (d[n]) form.elements[n].value = d[n]; });
         } catch (e) { }
+        tally();
         form.addEventListener('input', function () {
           try { localStorage.setItem('cform_draft', JSON.stringify({ name: form.elements.name.value, email: form.elements.email.value, message: form.elements.message.value })); } catch (e) { }
         });
