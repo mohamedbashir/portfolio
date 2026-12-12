@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mohamed Bashir — CV / Resume</title>
   <meta name="description"
-    content="Curriculum Vitae of Mohamed Bashir — Backend Developer with 5 years of C# / .NET: government and financial integrations at iScore and real-time transportation systems at TransIT." />
+    content="Curriculum Vitae of Mohamed Bashir — Senior .NET Backend Engineer with 5 years of C# / .NET: government and financial integrations at iScore and real-time transportation systems at TransIT." />
   <meta name="theme-color" content="#ECEAE4" />
   <meta name="color-scheme" content="light dark" />
   <meta name="robots" content="index, follow" />
@@ -256,13 +256,13 @@
       transform: translateY(2px);
     }
 
-    .toolbar button.primary {
+    .toolbar .primary {
       background: var(--accent);
       color: var(--bg);
       box-shadow: 0 8px 24px -12px rgba(var(--accent-rgb), 0.6);
     }
 
-    .toolbar button.primary:hover {
+    .toolbar .primary:hover {
       background: var(--text);
       color: var(--bg);
     }
@@ -1091,6 +1091,26 @@
       color: #111;
     }
 
+    /* keep the toolbar on one line on phones */
+    @media (max-width: 480px) {
+      .toolbar {
+        flex-wrap: nowrap;
+        gap: 4px;
+        padding: 6px;
+      }
+
+      .toolbar a,
+      .toolbar button {
+        padding: 9px 12px;
+        white-space: nowrap;
+      }
+
+      .toolbar-right {
+        flex-wrap: nowrap;
+        gap: 4px;
+      }
+    }
+
     /* ============== PRINT / PDF ============== */
     @page {
       size: A4;
@@ -1354,8 +1374,7 @@
             d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
         </svg>
       </button>
-      <button type="button" class="primary pdf" onclick="window.print()" aria-label="Download CV as PDF">Download
-        PDF</button>
+      <a class="primary pdf" href="Mohamed_Bashir_Resume.pdf" download aria-label="Download CV as PDF">Download PDF</a>
     </div>
   </nav>
 
@@ -1367,8 +1386,8 @@
       <div class="cv-avatar"><img src="photo.jpg" alt="Portrait of Mohamed Bashir" /></div>
       <div>
         <h1 class="cv-name">Mohamed <em>Bashir</em></h1>
-        <div class="cv-role">Backend Developer · C# / .NET</div>
-        <p class="cv-tagline">Backend developer with 5 years of experience in C# and .NET. I build APIs that connect
+        <div class="cv-role">Senior .NET Backend Engineer</div>
+        <p class="cv-tagline">Backend engineer with 5 years of experience in C# and .NET. I build APIs that connect
           banks and government platforms with national authorities in Egypt, and backend systems for transportation
           apps.</p>
       </div>
@@ -1376,7 +1395,7 @@
         <div><span class="label">Email</span><a
             href="mailto:mohamed.basher.daoud@gmail.com">mohamed.basher.daoud@gmail.com</a></div>
         <div><span class="label">Phone</span><a href="tel:+201013066875">+20 101 306 6875</a></div>
-        <div><span class="label">Site</span><a href="index.html">mohamedbashir.dev</a></div>
+        <div><span class="label">Site</span><a href="index.html">mohamedbashir.github.io/portfolio</a></div>
         <div><span class="label">LinkedIn</span><a href="https://linkedin.com/in/mohamed-basher" target="_blank"
             rel="noopener">/in/mohamed-basher</a></div>
         <div><span class="label">GitHub</span><a href="https://github.com/mohamedbashir" target="_blank"
@@ -1397,7 +1416,7 @@
 
           <article class="xp-item">
             <div class="xp-row">
-              <div class="xp-title">Senior Software Engineer / Backend .NET</div>
+              <div class="xp-title">Senior Software Engineer (.NET)</div>
               <div class="xp-period">Nov 2025 — Present</div>
             </div>
             <div class="xp-company">The Egyptian Credit Bureau S.A.E · iScore <span class="loc">Cairo, Egypt</span>
@@ -1532,7 +1551,7 @@
         <!-- PROFILE -->
         <section class="cv-section profile">
           <h2 class="cv-section-title">Profile</h2>
-          <p>Backend developer with <strong>5 years</strong> of experience in C# and .NET. I build APIs and integrations
+          <p>Backend engineer with <strong>5 years</strong> of experience in C# and .NET. I build APIs and integrations
             for banks and government bodies, and real-time backends for transportation apps.</p>
           <p>I work with SQL Server, Oracle and EF Core in production, including systems on private, restricted
             networks.</p>
@@ -1609,8 +1628,8 @@
 
     <!-- FOOTER -->
     <footer class="cv-footer">
-      <span>Mohamed Bashir · Backend Developer · Cairo</span>
-      <span><a href="index.html">mohamedbashir.dev</a></span>
+      <span>Mohamed Bashir · Senior .NET Backend Engineer · Cairo</span>
+      <span><a href="index.html">mohamedbashir.github.io/portfolio</a></span>
     </footer>
 
   </article>

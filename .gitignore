@@ -23,3 +23,6 @@ build/
 # Env
 .env
 .env.local
+
+# Job-application copies (the public one is Mohamed_Bashir_Resume.pdf)
+CV/

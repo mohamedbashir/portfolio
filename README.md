@@ -1,6 +1,6 @@
 # Mohamed Bashir — Portfolio
 
-Personal portfolio of **Mohamed Bashir**, Backend Developer working with .NET Core, microservices, and cloud across transportation, government, and finance sectors.
+Personal portfolio of **Mohamed Bashir**, Senior .NET Backend Engineer working with C#, ASP.NET Core, SQL Server and Oracle across transportation, government, and finance sectors.
 
 Live: _add your GitHub Pages URL here once deployed_
 
