@@ -26,6 +26,7 @@
           root.classList.add('intro');
         }
       } catch (e) { }
+      try { if (localStorage.getItem('lang') === 'ar') { root.lang = 'ar'; root.dir = 'rtl'; } } catch (e) { }
       root.classList.add('js');
     })();
   </script>
@@ -44,12 +45,14 @@
   <meta name="twitter:title" content="Mohamed Bashir — Backend Developer" />
   <meta name="twitter:description" content="Backend Developer · C# / .NET · Government &amp; financial integrations · Real-time systems." />
   <meta name="twitter:image" content="https://mohamedbashir.github.io/portfolio/og-image.png" />
-  <link rel="icon" type="image/svg+xml"
-    href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%23FF4D00"/><text x="50%25" y="58%25" text-anchor="middle" dominant-baseline="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="800" font-size="30" fill="%23111111">MB</text></svg>' />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <style>
     /* =====================================================================
@@ -1613,11 +1616,6 @@
       transform: none;
     }
 
-    .term .ln:last-child::after {
-      content: '▍';
-      color: var(--accent);
-      animation: caret 1s steps(1) infinite;
-    }
 
     @keyframes caret {
       50% {
@@ -1637,6 +1635,105 @@
     .term-foot b {
       color: var(--accent);
       font-weight: 500;
+    }
+
+    .term-foot b.err {
+      color: #FF6B6B;
+    }
+
+    /* interactive terminal */
+    .term-badge {
+      margin-left: auto;
+      font-style: normal;
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111;
+      background: var(--accent);
+      padding: 3px 8px;
+      border-radius: 100px;
+    }
+
+    .term-body {
+      max-height: 420px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 16px 22px 18px;
+      cursor: text;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(236, 234, 228, 0.25) transparent;
+    }
+
+    .term-body pre {
+      padding: 6px 0 0;
+    }
+
+    .t-cmd,
+    .t-line {
+      display: flex;
+      gap: 10px;
+      line-height: 1.7;
+      color: #ECEAE4;
+    }
+
+    .t-ps {
+      color: var(--accent);
+      user-select: none;
+    }
+
+    .t-log {
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.7;
+    }
+
+    .t-log .t-cmd {
+      margin-top: 10px;
+    }
+
+    .t-out {
+      color: rgba(236, 234, 228, 0.82);
+    }
+
+    .t-out a {
+      color: #FF8A57;
+      border-bottom: 1px solid rgba(255, 138, 87, 0.4);
+    }
+
+    .t-out b {
+      color: #ECEAE4;
+      font-weight: 500;
+    }
+
+    .t-out .dim {
+      color: rgba(236, 234, 228, 0.45);
+    }
+
+    .t-out.err {
+      color: #FF8A8A;
+    }
+
+    .t-line {
+      margin-top: 10px;
+    }
+
+    .t-line input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ECEAE4;
+      font: inherit;
+      caret-color: var(--accent);
+    }
+
+    .t-line input::placeholder {
+      color: rgba(236, 234, 228, 0.35);
+    }
+
+    .term:focus-within {
+      box-shadow: 0 0 0 2px var(--accent), 0 30px 60px -30px rgba(0, 0, 0, 0.45);
     }
 
     @media (max-width: 900px) {
@@ -2017,6 +2114,520 @@
 
     .mail:hover {
       background-size: 100% 3px;
+    }
+
+    /* =====================================================================
+       CONTACT FORM
+       ===================================================================== */
+    .cform-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(30px, 6vw, 90px);
+      margin-top: clamp(60px, 8vw, 110px);
+      padding-top: clamp(40px, 5vw, 60px);
+      border-top: 1px solid var(--line);
+    }
+
+    .cform-kicker {
+      color: var(--accent);
+    }
+
+    .cform-title {
+      font-family: var(--display);
+      font-stretch: 75%;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 0.9;
+      margin: 14px 0 18px;
+    }
+
+    .cform-title .o {
+      color: var(--accent);
+    }
+
+    .cform-intro p {
+      color: var(--muted);
+      max-width: 38ch;
+    }
+
+    .cform {
+      display: grid;
+      gap: 22px;
+    }
+
+    .cform-topics {
+      border: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cform-topics legend {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .cform-topics label {
+      cursor: pointer;
+    }
+
+    .cform-topics input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cform-topics span {
+      display: inline-block;
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cform-topics label:hover span {
+      border-color: var(--ink);
+    }
+
+    .cform-topics input:checked+span {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .cform-topics input:focus-visible+span {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .cform-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field>span {
+      color: var(--muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 1.05rem;
+      color: var(--ink);
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid var(--line);
+      border-radius: 0;
+      padding: 8px 0 10px;
+      outline: none;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+    }
+
+    .field textarea {
+      min-height: 120px;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .field.invalid input,
+    .field.invalid textarea {
+      border-color: #D93A2B;
+    }
+
+    .field .err-msg {
+      color: #D93A2B;
+      font-size: 0.82rem;
+    }
+
+    .hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .cform-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cform-status {
+      color: var(--muted);
+      font-size: 0.92rem;
+      min-height: 1.4em;
+    }
+
+    .cform-status.ok {
+      color: var(--ink);
+    }
+
+    .cform-status.ok::before {
+      content: '✓ ';
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .cform-status.bad {
+      color: #D93A2B;
+    }
+
+    .cform button[disabled] {
+      opacity: 0.6;
+      cursor: progress;
+    }
+
+    @media (max-width: 860px) {
+
+      .cform-wrap,
+      .cform-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =====================================================================
+       SKILLS MATRIX
+       ===================================================================== */
+    .sk {
+      margin-top: clamp(60px, 8vw, 110px);
+    }
+
+    .sk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .sk-kicker {
+      color: var(--accent);
+    }
+
+    .sk-help {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .sk-body {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: clamp(20px, 4vw, 56px);
+      align-items: start;
+    }
+
+    .sk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .sk-tile {
+      position: relative;
+      text-align: start;
+      font: inherit;
+      color: var(--ink);
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 16px 18px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .sk-tile small {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.3s ease;
+    }
+
+    .sk-tile b {
+      font-family: var(--display);
+      font-stretch: 80%;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.05;
+    }
+
+    .sk-tile .dots {
+      position: absolute;
+      top: 16px;
+      right: 14px;
+      display: flex;
+      gap: 3px;
+    }
+
+    .sk-tile .dots i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--line);
+    }
+
+    .sk-tile .dots i.f {
+      background: var(--accent);
+    }
+
+    .sk-tile:hover {
+      background: var(--bg-2);
+    }
+
+    .sk-tile.on {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .sk-tile.on small {
+      color: rgba(var(--accent-rgb), 0.95);
+    }
+
+    .sk-tile:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .sk-panel {
+      position: sticky;
+      top: 100px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 16px;
+      padding: clamp(22px, 3vw, 34px);
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sk-group {
+      color: var(--accent);
+    }
+
+    .sk-name {
+      font-family: var(--display);
+      font-stretch: 75%;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(2rem, 3.6vw, 3.2rem);
+      line-height: 0.9;
+    }
+
+    .sk-level {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    .sk-level .bar {
+      flex: 0 0 120px;
+      height: 4px;
+      border-radius: 4px;
+      background: rgba(127, 127, 127, 0.35);
+      overflow: hidden;
+    }
+
+    .sk-level .bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.6s var(--ease);
+    }
+
+    .sk-text {
+      opacity: 0.85;
+      line-height: 1.55;
+    }
+
+    .sk-used {
+      margin-top: auto;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      opacity: 0.6;
+      text-transform: uppercase;
+      line-height: 1.6;
+    }
+
+    .sk-panel.swap>* {
+      animation: skIn 0.45s var(--ease);
+    }
+
+    @keyframes skIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .sk-body {
+        grid-template-columns: 1fr;
+      }
+
+      .sk-panel {
+        position: relative;
+        top: 0;
+        order: -1;
+        min-height: 0;
+      }
+    }
+
+    /* =====================================================================
+       PROJECT FILTER
+       ===================================================================== */
+    .wf {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .wf-btn {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 8px 15px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .wf-btn sup {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      margin-left: 2px;
+      color: var(--muted);
+    }
+
+    .wf-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .wf-btn.on {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .wf-btn.on sup {
+      color: var(--accent);
+    }
+
+    .wf-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .work-row.wf-hide {
+      display: none;
+    }
+
+    .work-row.wf-in {
+      animation: wfIn 0.5s var(--ease) both;
+    }
+
+    @keyframes wfIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+    }
+
+    /* =====================================================================
+       ARABIC / RTL
+       ===================================================================== */
+    .lang-btn {
+      font-family: 'IBM Plex Sans Arabic', var(--body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    html[lang="ar"] .lang-btn {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+    }
+
+    html[lang="ar"] {
+      --display: 'Archivo', 'IBM Plex Sans Arabic', 'Arial Narrow', Arial, sans-serif;
+      --body: 'Inter Tight', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    }
+
+    html[lang="ar"],
+    html[lang="ar"] body {
+      overflow-x: clip;
+    }
+
+    html[lang="ar"] body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter Tight', system-ui, sans-serif;
+    }
+
+    /* Arabic letters must stay joined: no letter-spacing, no per-letter tricks */
+    html[lang="ar"] :is(h1, h2, h3, h4, p, li, b, strong, span, a, button, legend, label, small):not(.mono):not(.mono *) {
+      letter-spacing: 0 !important;
+    }
+
+    html[lang="ar"] .mono:not(.cform-kicker):not(.sk-kicker) {
+      font-family: 'IBM Plex Sans Arabic', var(--mono);
+      letter-spacing: 0;
+    }
+
+    html[lang="ar"] :is(.sec-title, .row h3, .work-name, .stack-card h3, .principle h3, .cform-title, .sk-name, .talk, .exp-role, .edu h3, .about-body h3) {
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    /* things that must stay left-to-right */
+    html[lang="ar"] :is(.hero-name, .term, pre, code, .mail, .marquee, .bands, .sk-grid, input[type="email"], .work-meta, .tag-chip, .kp-name, .cairo-clock) {
+      direction: ltr;
+    }
+
+    html[lang="ar"] .term {
+      text-align: left;
+    }
+
+    html[lang="ar"] .arr,
+    html[lang="ar"] .work-go {
+      display: inline-block;
+      transform: scaleX(-1);
     }
 
     /* =====================================================================
@@ -2798,6 +3409,7 @@
             <path d="M21 21l-4.3-4.3" />
           </svg><span class="kbd-label">Ctrl K</span>
         </button>
+        <button type="button" id="langBtn" class="icon-btn lang-btn" lang="ar" aria-label="التبديل إلى العربية">ع</button>
         <button type="button" id="themeToggle" class="icon-btn theme-toggle" aria-label="Toggle dark mode"
           title="Toggle theme">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
@@ -2917,6 +3529,24 @@
         <span class="row-plus" aria-hidden="true">+</span>
       </li>
     </ul>
+
+    <!-- SKILLS MATRIX -->
+    <div class="sk" id="skills">
+      <div class="sk-head">
+        <span class="mono sk-kicker">Tech stack</span>
+        <p class="sk-help">Hover or tap a technology to see how I use it.</p>
+      </div>
+      <div class="sk-body">
+        <div class="sk-grid" id="skGrid" role="list"></div>
+        <aside class="sk-panel" id="skPanel" aria-live="polite">
+          <span class="mono sk-group" id="skGroup">Backend</span>
+          <h3 class="sk-name" id="skName">C# / .NET</h3>
+          <div class="sk-level" id="skLevel"></div>
+          <p class="sk-text" id="skText"></p>
+          <div class="sk-used mono" id="skUsed"></div>
+        </aside>
+      </div>
+    </div>
   </section>
 
   <!-- WORK -->
@@ -2925,8 +3555,15 @@
       <span class="sec-label mono"><b>(03)</b> Work</span>
       <h2 class="sec-title reveal" data-words>Selected projects<span class="o">.</span></h2>
     </div>
+    <div class="wf" id="workFilter" role="toolbar" aria-label="Filter projects by field">
+      <button type="button" class="wf-btn on" data-f="all" aria-pressed="true">All <sup>7</sup></button>
+      <button type="button" class="wf-btn" data-f="gov" aria-pressed="false">Government <sup>4</sup></button>
+      <button type="button" class="wf-btn" data-f="transport" aria-pressed="false">Transport <sup>4</sup></button>
+      <button type="button" class="wf-btn" data-f="pay" aria-pressed="false">Finance &amp; payments <sup>2</sup></button>
+      <button type="button" class="wf-btn" data-f="rt" aria-pressed="false">Real-time &amp; hardware <sup>2</sup></button>
+    </div>
     <ul class="work-list" id="workList">
-      <li class="work-row reveal" data-pv="ink" data-stack="NID · PPO · DVS · GAFI · DEP">
+      <li class="work-row reveal" data-cat="gov pay" data-pv="ink" data-stack="NID · PPO · DVS · GAFI · DEP">
         <span class="work-num mono">00</span>
         <div>
           <div class="work-name">Government Integrations</div>
@@ -2936,7 +3573,7 @@
         <div class="work-meta mono"><b>Government &amp; Finance</b>.NET 8 · EF Core · Oracle</div>
         <span class="work-go" aria-hidden="true">→</span>
       </li>
-      <li class="work-row reveal" data-pv="accent" data-stack="SignalR · WebSockets · JWT"
+      <li class="work-row reveal" data-cat="transport rt" data-pv="accent" data-stack="SignalR · WebSockets · JWT"
         data-href="https://play.google.com/store/apps/details?id=com.capitalTaxiApp&amp;pcampaignid=web_share">
         <span class="work-num mono">01</span>
         <div>
@@ -2948,7 +3585,7 @@
         <a class="work-go" href="https://play.google.com/store/apps/details?id=com.capitalTaxiApp&amp;pcampaignid=web_share"
           target="_blank" rel="noopener noreferrer" aria-label="View Capital Taxi on Google Play">↗</a>
       </li>
-      <li class="work-row reveal" data-pv="paper" data-stack="Hardware integration · .NET">
+      <li class="work-row reveal" data-cat="transport gov rt" data-pv="paper" data-stack="Hardware integration · .NET">
         <span class="work-num mono">02</span>
         <div>
           <div class="work-name">Baghdadi Toll Station</div>
@@ -2958,7 +3595,7 @@
         <div class="work-meta mono"><b>Highways · Roads &amp; Bridges</b>Hardware · .NET</div>
         <span class="work-go" aria-hidden="true">→</span>
       </li>
-      <li class="work-row reveal" data-pv="accent" data-stack="Django · .NET · Crystal Reports"
+      <li class="work-row reveal" data-cat="transport pay" data-pv="accent" data-stack="Django · .NET · Crystal Reports"
         data-href="https://abelatrains.com/#/">
         <span class="work-num mono">03</span>
         <div>
@@ -2970,7 +3607,7 @@
         <a class="work-go" href="https://abelatrains.com/#/" target="_blank" rel="noopener noreferrer"
           aria-label="Visit Abela Trains">↗</a>
       </li>
-      <li class="work-row reveal" data-pv="ink" data-stack="ASP.NET Core · SQL Server">
+      <li class="work-row reveal" data-cat="transport" data-pv="ink" data-stack="ASP.NET Core · SQL Server">
         <span class="work-num mono">04</span>
         <div>
           <div class="work-name">Bus Rapid Transit</div>
@@ -2980,7 +3617,7 @@
         <div class="work-meta mono"><b>Transit</b>ASP.NET Core · SQL Server</div>
         <span class="work-go" aria-hidden="true">→</span>
       </li>
-      <li class="work-row reveal" data-pv="paper" data-stack=".NET · Workflow">
+      <li class="work-row reveal" data-cat="gov" data-pv="paper" data-stack=".NET · Workflow">
         <span class="work-num mono">05</span>
         <div>
           <div class="work-name">Advertising Permits</div>
@@ -2990,7 +3627,7 @@
         <div class="work-meta mono"><b>Government · Roads &amp; Bridges</b>.NET · Workflow</div>
         <span class="work-go" aria-hidden="true">→</span>
       </li>
-      <li class="work-row reveal" data-pv="accent" data-stack="ASP.NET · CMS" data-href="https://www.mot.gov.eg/Home">
+      <li class="work-row reveal" data-cat="gov" data-pv="accent" data-stack="ASP.NET · CMS" data-href="https://www.mot.gov.eg/Home">
         <span class="work-num mono">06</span>
         <div>
           <div class="work-name">Ministry of Transport</div>
@@ -3065,8 +3702,10 @@
             rel="noopener noreferrer">GitHub <span class="arr">↗</span></a>
         </div>
 
-        <div class="term reveal" aria-label="Sample API response describing Mohamed">
-          <div class="term-head"><i></i><i></i><i></i><span>GET /api/mohamed</span></div>
+        <div class="term reveal" id="term" aria-label="Interactive terminal: type help to see commands">
+          <div class="term-head"><i></i><i></i><i></i><span>mohamed@cairo: ~</span><em class="term-badge">interactive</em></div>
+          <div class="term-body" id="termBody" data-lenis-prevent>
+          <div class="t-cmd"><span class="t-ps">$</span> curl /api/mohamed</div>
           <pre><code><span class="p">{</span>
   <span class="k">"name"</span><span class="p">:</span> <span class="s">"Mohamed Bashir"</span><span class="p">,</span>
   <span class="k">"role"</span><span class="p">:</span> <span class="s">"Backend Developer"</span><span class="p">,</span>
@@ -3075,7 +3714,12 @@
   <span class="k">"current"</span><span class="p">:</span> <span class="s">"Senior Engineer @ iScore"</span><span class="p">,</span>
   <span class="k">"open_to"</span><span class="p">:</span> <span class="p">[</span><span class="s">"remote"</span><span class="p">,</span> <span class="s">"hybrid"</span><span class="p">]</span>
 <span class="p">}</span></code></pre>
-          <div class="term-foot"><b>200 OK</b><span>application/json</span></div>
+          <div class="t-log" id="termLog" aria-live="polite"></div>
+          <label class="t-line"><span class="t-ps">$</span><input type="text" id="termInput" autocomplete="off"
+              autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="type help and press Enter"
+              aria-label="Terminal command" /></label>
+          </div>
+          <div class="term-foot"><b id="termStatus">200 OK</b><span class="t-hint">help · ↑↓ history · Tab complete</span></div>
         </div>
       </div>
     </div>
@@ -3201,6 +3845,40 @@
         <a href="mailto:mohamed.basher.daoud@gmail.com" class="btn btn-accent magnetic">Work with me <span
             class="arr">↗</span></a>
       </div>
+    </div>
+
+    <!-- CONTACT FORM
+         Sends through Web3Forms (free). To turn on direct delivery: get an access key at web3forms.com
+         (it is tied to your email) and paste it into FORM_KEY in the contact-form script.
+         Until then the form opens the visitor's mail app with everything pre-filled. -->
+    <div class="cform-wrap">
+      <div class="cform-intro reveal">
+        <span class="mono cform-kicker">Or send a message here</span>
+        <h3 class="cform-title">Tell me about the role or project<span class="o">.</span></h3>
+        <p>A few lines are enough: what you're building, the role, and how to reach you. I reply within a day.</p>
+      </div>
+      <form class="cform reveal" id="cform" novalidate>
+        <fieldset class="cform-topics">
+          <legend class="mono">I'm reaching out about</legend>
+          <label><input type="radio" name="topic" value="Full-time role" checked /><span>Full-time role</span></label>
+          <label><input type="radio" name="topic" value="Contract / freelance" /><span>Contract / freelance</span></label>
+          <label><input type="radio" name="topic" value="Something else" /><span>Something else</span></label>
+        </fieldset>
+        <div class="cform-row">
+          <label class="field"><span class="mono">Your name</span>
+            <input type="text" name="name" autocomplete="name" required minlength="2" maxlength="80" /></label>
+          <label class="field"><span class="mono">Your email</span>
+            <input type="email" name="email" autocomplete="email" required maxlength="120" /></label>
+        </div>
+        <label class="field"><span class="mono">Message</span>
+          <textarea name="message" rows="5" required minlength="10" maxlength="3000"></textarea></label>
+        <!-- honeypot: real visitors never see or fill this -->
+        <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="cform-foot">
+          <p class="cform-status" id="cformStatus" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-accent magnetic" id="cformBtn">Send message <span class="arr">↗</span></button>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -3335,6 +4013,199 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Lenis smooth scroll (the page works without it) -->
+  <!-- ============== ARABIC VERSION (runs before the motion engine splits text) ============== -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('langBtn');
+      var AR = root.lang === 'ar';
+      if (btn) {
+        btn.textContent = AR ? 'EN' : 'ع';
+        btn.setAttribute('aria-label', AR ? 'Switch to English' : 'التبديل إلى العربية');
+        btn.setAttribute('lang', AR ? 'en' : 'ar');
+        btn.addEventListener('click', function () {
+          try { localStorage.setItem('lang', AR ? 'en' : 'ar'); sessionStorage.setItem('introSeen', '1'); } catch (e) { }
+          location.reload();
+        });
+      }
+      window.__site = window.__site || {};
+      window.__site.lang = AR ? 'ar' : 'en';
+      if (!AR) return;
+
+      // English text (whitespace collapsed) -> Arabic HTML
+      var T = {
+        'About': 'نبذة',
+        'Capabilities': 'المهارات',
+        'Work': 'المشاريع',
+        'Experience': 'الخبرة',
+        'CV': 'السيرة الذاتية',
+        "Let's talk ↗": 'تواصل معي <span class="arr">↗</span>',
+        'Backend Developer — C# / .NET': 'مطوّر Backend — C# / .NET',
+        'Available for new opportunities': 'متاح لفرص عمل جديدة',
+        'Backend developer with 5 years of experience in C# and .NET. I build APIs that connect banks and government platforms with national authorities in Egypt, and backend systems for transportation apps.':
+          'مطوّر Backend بخبرة 5 سنوات في C# و.NET. أبني APIs تربط البنوك والمنصات الحكومية بالجهات الرسمية في مصر، وأنظمة Backend لتطبيقات النقل.',
+        'Scroll': '<i></i>مرّر',
+        'View CV': 'السيرة الذاتية',
+        'Download PDF ↓': 'تحميل PDF <span class="arr">↓</span>',
+        '(01) Intro': '<b>(01)</b> مقدمة',
+        "I'm Mohamed, a backend developer at iScore. I build secure APIs that connect banks and the Digital Egypt Platform with government authorities. Before that, I built real-time backends for transportation apps.":
+          'أنا محمد، مطوّر Backend في iScore. أبني <span class="hl">APIs آمنة</span> تربط البنوك ومنصة مصر الرقمية بالجهات الحكومية. وقبل ذلك بنيت <span class="hl">أنظمة لحظية</span> لتطبيقات النقل.',
+        'Years of professional experience': 'سنوات خبرة عملية',
+        'Systems shipped to production': 'نظام يعمل فعليًا (Production)',
+        'Government integrations built': 'ربط مع جهات حكومية',
+        '(02) Capabilities': '<b>(02)</b> المهارات',
+        'What I do.': 'ماذا أعمل<span class="o">.</span>',
+        'Backend Engineering': 'تطوير الـ Backend',
+        'I design and build REST APIs with ASP.NET Core on .NET 8 and .NET 6, with clear endpoints, input validation, and clean code that is easy to maintain.':
+          'أصمّم وأبني REST APIs باستخدام ASP.NET Core على .NET 8 و.NET 6، بـ endpoints واضحة وتحقق من المدخلات وكود نظيف سهل الصيانة.',
+        'Government & Financial Integration': 'الربط الحكومي والمالي',
+        'I connect systems securely with the Ministry of Interior, Public Prosecution, Administrative Control Authority, GAFI and the Digital Egypt Platform, and integrate payment gateways and the Egyptian Tax Authority.':
+          'أربط الأنظمة بشكل آمن مع وزارة الداخلية والنيابة العامة وهيئة الرقابة الإدارية وهيئة الاستثمار ومنصة مصر الرقمية، وأربط بوابات الدفع ومصلحة الضرائب المصرية.',
+        'Databases': 'قواعد البيانات',
+        'I design database schemas and work with SQL Server, Oracle and Entity Framework Core in production, including systems that run on private, restricted networks.':
+          'أصمّم قواعد البيانات وأعمل على SQL Server وOracle وEntity Framework Core في بيئة الإنتاج، ومنها أنظمة تعمل على شبكات خاصة ومغلقة.',
+        'Real-Time & Hardware': 'الأنظمة اللحظية والأجهزة',
+        'Live location tracking with SignalR and WebSockets, location-based driver matching with NetTopologySuite, and backends that control hardware: toll gates, tag readers, barriers and receipt printers.':
+          'تتبّع المواقع لحظيًا بـ SignalR وWebSockets، واختيار أقرب سائق حسب الموقع بـ NetTopologySuite، وأنظمة تتحكم في الأجهزة: بوابات الرسوم وقارئات الكروت والحواجز وطابعات الإيصالات.',
+        'Tech stack': 'التقنيات',
+        'Hover or tap a technology to see how I use it.': 'مرّر أو اضغط على أي تقنية لترى كيف أستخدمها.',
+        '(03) Work': '<b>(03)</b> المشاريع',
+        'Selected projects.': 'مشاريع مختارة<span class="o">.</span>',
+        'All 7': 'الكل <sup>7</sup>',
+        'Government 4': 'حكومي <sup>4</sup>',
+        'Transport 4': 'نقل <sup>4</sup>',
+        'Finance & payments 2': 'مالي ومدفوعات <sup>2</sup>',
+        'Real-time & hardware 2': 'لحظي وأجهزة <sup>2</sup>',
+        'Government Integrations': 'الربط الحكومي',
+        'At iScore: APIs that connect banks and the Digital Egypt Platform with the Ministry of Interior, Public Prosecution, Administrative Control Authority, and GAFI.':
+          'في iScore: APIs تربط البنوك ومنصة مصر الرقمية بوزارة الداخلية والنيابة العامة وهيئة الرقابة الإدارية وهيئة الاستثمار.',
+        'Capital Taxi': 'كابيتال تاكسي',
+        'Ride-hailing platform in the New Administrative Capital. Real-time driver tracking, zone-based driver selection, driver–passenger matching, full trip lifecycle, and dynamic fare pricing.':
+          'منصة طلب سيارات في العاصمة الإدارية الجديدة: تتبّع السائقين لحظيًا، واختيار السائق حسب المنطقة، وربط السائق بالراكب، ودورة الرحلة كاملة، وتسعير مرن للأجرة.',
+        'Baghdadi Toll Station': 'محطة رسوم البغدادي',
+        'Toll & gate management integrated with physical hardware — tag readers, barriers, automatic gate opening for subscribed vehicles, category-based fees, and Epson receipt printing.':
+          'إدارة الرسوم والبوابات مربوطة بأجهزة فعلية: قارئات الكروت والحواجز، وفتح البوابة تلقائيًا للمركبات المشتركة، ورسوم حسب الفئة، وطباعة الإيصالات على طابعات Epson.',
+        'Abela Sleeping Trains': 'قطارات النوم أبيلا',
+        'Cabin reservation and booking backend, National Bank of Egypt payment gateway, Egyptian Tax Authority integration, and a separate Crystal Reports reporting system.':
+          'Backend لحجز الكبائن، وبوابة دفع البنك الأهلي المصري، والربط مع مصلحة الضرائب، ونظام تقارير منفصل بـ Crystal Reports.',
+        'Bus Rapid Transit': 'الأتوبيس الترددي (BRT)',
+        'Trip booking and ticket purchase across a multi-station, multi-route network, with pre-boarding ticket validation and metro-style station / route logic.':
+          'حجز الرحلات وشراء التذاكر على شبكة متعددة المحطات والخطوط، مع التحقق من التذكرة قبل الركوب.',
+        'Advertising Permits': 'تصاريح الإعلانات',
+        'Permit approval and renewal workflows with configurable pricing by advertising location / zone and advertisement type.':
+          'إصدار وتجديد التصاريح، مع تسعير حسب موقع الإعلان ونوعه.',
+        'Ministry of Transport': 'وزارة النقل',
+        'Backend and admin dashboard / CMS for the official Ministry of Transport site, with a publishing workflow that reflects content changes on the public website.':
+          'Backend ولوحة تحكم لنشر الأخبار والمحتوى على الموقع الرسمي لوزارة النقل.',
+        '(04) How I work': '<b>(04)</b> طريقة عملي',
+        'My principles.': 'مبادئي<span class="o">.</span>',
+        'Principle one': 'المبدأ الأول',
+        'Principle two': 'المبدأ الثاني',
+        'Principle three': 'المبدأ الثالث',
+        'Simple, readable code.': 'كود بسيط وسهل القراءة.',
+        'I write code the next developer can understand quickly. Clear names and a simple structure come before clever tricks.':
+          'أكتب كودًا يفهمه المطوّر التالي بسرعة. الأسماء الواضحة والهيكل البسيط أهم من الحيل الذكية.',
+        'Measure before and after.': 'أقيس قبل وبعد.',
+        'When I fix a performance problem, I measure response time before and after the change, so the improvement is proven, not guessed.':
+          'عندما أحلّ مشكلة أداء، أقيس زمن الاستجابة قبل التعديل وبعده، فيكون التحسّن مُثبتًا لا مجرد تخمين.',
+        'Keep the architecture simple.': 'معمارية بسيطة.',
+        'I start with a well-organized single application and split it into separate services only when there is a real need.':
+          'أبدأ بتطبيق واحد منظّم جيدًا، ولا أقسّمه إلى خدمات منفصلة إلا عند وجود حاجة حقيقية.',
+        '(05) About': '<b>(05)</b> نبذة',
+        'About me.': 'نبذة عني<span class="o">.</span>',
+        'Backend developer focused on reliable APIs and integrations.': 'مطوّر Backend يركّز على <span class="o">APIs وعمليات ربط يمكن الاعتماد عليها.</span>',
+        "I'm Mohamed, a backend developer based in Cairo with 5 years of experience building production systems in C# and .NET for finance, government and transportation. I focus on clean APIs, solid data models and careful validation, because integrations between institutions have to work correctly every time.":
+          'أنا محمد، مطوّر Backend من القاهرة بخبرة 5 سنوات في بناء أنظمة حقيقية بـ C# و.NET لقطاعات المال والحكومة والنقل. أركّز على APIs نظيفة ونماذج بيانات قوية وتحقق دقيق من البيانات، لأن الربط بين المؤسسات يجب أن يعمل بشكل صحيح في كل مرة.',
+        "I'm currently a Senior Software Engineer at iScore (the Egyptian Credit Bureau), building APIs and integration services that connect banks and the Digital Egypt Platform with the Ministry of Interior, Public Prosecution, Administrative Control Authority and GAFI. Before that, I worked for four years at TransIT, a company associated with the Egyptian Ministry of Transport, where I built 6 production systems, from a ride-hailing app to a toll-gate management system.":
+          'أعمل حاليًا Senior Software Engineer في <strong>iScore</strong> (الشركة المصرية للاستعلام الائتماني)، وأبني APIs وخدمات ربط تصل البنوك ومنصة مصر الرقمية بوزارة الداخلية والنيابة العامة وهيئة الرقابة الإدارية وهيئة الاستثمار. وقبل ذلك عملت أربع سنوات في <strong>TransIT</strong>، وهي شركة تابعة لمنظومة وزارة النقل، وبنيت فيها <strong>6</strong> أنظمة تعمل فعليًا، من تطبيق لطلب السيارات إلى نظام لإدارة بوابات الرسوم.',
+        '(06) Experience': '<b>(06)</b> الخبرة',
+        "Where I've worked.": 'أين عملت<span class="o">.</span>',
+        'Nov 2025 — Present Cairo, Egypt': 'نوفمبر 2025 — حتى الآن<br>القاهرة، مصر',
+        'Developing REST APIs and integration services that connect financial institutions and government platforms with national authorities — secure request exchange, inquiry workflows, entity models, and validation for citizen- and institution-facing services.':
+          'أطوّر REST APIs وخدمات ربط تصل المؤسسات المالية والمنصات الحكومية بالجهات الرسمية: تبادل آمن للطلبات، ومسارات الاستعلام، ونماذج البيانات، والتحقق منها في خدمات موجّهة للمواطنين والمؤسسات.',
+        'Key projects': 'أهم المشاريع',
+        'Now': 'حاليًا',
+        'Sep 2021 — Nov 2025 Nasr City, Egypt': 'سبتمبر 2021 — نوفمبر 2025<br>مدينة نصر، مصر',
+        'Transportation-sector company associated with the Egyptian Ministry of Transport. Built backend systems for production transportation, government, and commercial platforms — real-time ride-hailing, hardware-integrated tolling, payment gateway and tax authority integrations.':
+          'شركة في قطاع النقل تابعة لمنظومة وزارة النقل. بنيت أنظمة Backend تعمل فعليًا لمنصات نقل وحكومية وتجارية: طلب سيارات لحظي، وبوابات رسوم مربوطة بالأجهزة، وربط مع بوابات الدفع ومصلحة الضرائب.',
+        '(07) Background': '<b>(07)</b> التعليم',
+        'Education & languages.': 'التعليم واللغات<span class="o">.</span>',
+        '2017 — 2021 · Zagazig, Egypt': '2017 — 2021 · الزقازيق، مصر',
+        'B.Sc. in Information Systems': 'بكالوريوس نظم المعلومات',
+        'Faculty of Computers and Informatics, Zagazig University': 'كلية الحاسبات والمعلومات، جامعة الزقازيق',
+        'Very Good with Honors. Graduation project: Lung and Colon Cancer Diagnosis System — a deep learning histopathology classifier (benign / malignant) with a Flask backend and Angular frontend. Grade A+.':
+          'تقدير جيد جدًا مع مرتبة الشرف. مشروع التخرج: <strong>نظام لتشخيص سرطان الرئة والقولون</strong> — نموذج deep learning يصنّف صور الأنسجة (حميد / خبيث)، بـ Flask للـ backend وAngular للواجهة. التقدير <span class="grade">A+</span>.',
+        'Languages': 'اللغات',
+        'Arabic Native': '<b>العربية</b><span class="mono">اللغة الأم</span><span class="lang-bar"><i style="--v:100%"></i></span>',
+        'English B1': '<b>الإنجليزية</b><span class="mono">B1</span><span class="lang-bar"><i style="--v:58%"></i></span>',
+        '(08) Contact · open to backend roles, remote or hybrid': '<b>(08)</b> تواصل · متاح لوظائف Backend عن بُعد أو بنظام هجين',
+        'Copy email': 'نسخ الإيميل',
+        'Work with me ↗': 'لنعمل معًا <span class="arr">↗</span>',
+        'Or send a message here': 'أو أرسل رسالة من هنا',
+        'Tell me about the role or project.': 'احكِ لي عن الوظيفة أو المشروع<span class="o">.</span>',
+        "A few lines are enough: what you're building, the role, and how to reach you. I reply within a day.":
+          'سطور قليلة تكفي: ماذا تبني، وما الدور، وكيف أتواصل معك. أردّ خلال يوم.',
+        "I'm reaching out about": 'أتواصل بخصوص',
+        'Full-time role': '<input type="radio" name="topic" value="Full-time role" checked><span>وظيفة بدوام كامل</span>',
+        'Contract / freelance': '<input type="radio" name="topic" value="Contract / freelance"><span>عقد / عمل حر</span>',
+        'Something else': '<input type="radio" name="topic" value="Something else"><span>شيء آخر</span>',
+        'Send message ↗': 'إرسال الرسالة <span class="arr">↗</span>',
+        'Contact': 'تواصل',
+        'Site': 'الموقع',
+        'CV / Resume': 'السيرة الذاتية',
+        'Download CV (PDF)': 'تحميل السيرة الذاتية (PDF)',
+        'Social': 'حساباتي',
+        'Availability': 'التفرّغ',
+        'Currently open to remote and hybrid backend roles, contract or full-time.': 'متاح حاليًا لوظائف Backend عن بُعد أو بنظام هجين، بعقد أو بدوام كامل.',
+        'Say hello ↗': 'قل مرحبًا <span class="arr">↗</span>',
+        'On GitHub': 'على GitHub',
+        'Visitors by country': 'الزوار حسب الدولة',
+        'Live global counter · privacy-friendly, no cookies stored.': 'عدّاد مباشر · يحترم الخصوصية ولا يحفظ cookies.',
+        "Citizen credit-score inquiries from the national portal, processed end-to-end against iScore": "استعلام المواطنين عن الجدارة الائتمانية من البوابة القومية، ومعالجته بالكامل على iScore",
+        "Verified citizen data by National ID for banks · Ministry of Interior": "بيانات المواطن الموثّقة بالرقم القومي للبنوك · وزارة الداخلية",
+        "Criminal-status inquiries for subscribed entities · Public Prosecution": "الاستعلام عن الحالة الجنائية للجهات المشتركة · النيابة العامة",
+        "Driver licenses, birth certificates, vehicles, and utility meters · Administrative Control Authority": "رخص القيادة وشهادات الميلاد والمركبات وعدادات المرافق · هيئة الرقابة الإدارية",
+        "Company incorporation, bank certificate registration, and retrieval APIs": "APIs لتأسيس الشركات وتسجيل الشهادات البنكية والاستعلام عنها",
+        "Real-time ride-hailing — SignalR tracking, zone-based matching, JWT": "طلب سيارات لحظي — تتبّع بـ SignalR، واختيار حسب المنطقة، وJWT",
+        "Toll & gate management integrated with tag readers, barriers, and printers": "إدارة الرسوم والبوابات مربوطة بقارئات الكروت والحواجز والطابعات",
+        "Reservations with NBE payment gateway and Tax Authority (ETA) integration": "حجوزات مع بوابة دفع البنك الأهلي والربط مع مصلحة الضرائب",
+        "Multi-station booking, ticketing, and pre-boarding validation": "حجز على محطات متعددة، وإصدار التذاكر، والتحقق قبل الركوب",
+        "Permit approval, renewal, and zone / type-based pricing": "إصدار وتجديد التصاريح، وتسعير حسب المنطقة والنوع",
+        "Backend, admin dashboard / CMS, and publishing workflow": "Backend ولوحة تحكم ونظام لنشر المحتوى",
+        'Back to top ↑': 'العودة للأعلى ↑'
+      };
+      var FIELDS = { 'Your name': 'اسمك', 'Your email': 'بريدك الإلكتروني', 'Message': 'الرسالة' };
+
+      var dec = document.createElement('textarea');
+      function keyOf(el) {
+        dec.innerHTML = el.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '');
+        return dec.value.replace(/\s+/g, ' ').trim();
+      }
+      var SKIP = 'script,style,svg,pre,#cmdk,noscript,.loader,.term,#skGrid,.marquee,.bands,.band,.hero-name,.work-meta,.tag-chip,.kp-name,.field';
+      // deepest elements first, so a wrapper never replaces its children's markup
+      var els = Array.prototype.slice.call(document.body.querySelectorAll('h1,h2,h3,h4,p,li,span,a,b,div,legend,label,button,small')).reverse();
+      els.forEach(function (el) {
+        if (el.closest(SKIP) && !el.closest('.cform-topics')) return;
+        var key = keyOf(el);
+        if (!key || !Object.prototype.hasOwnProperty.call(T, key)) return;
+        if (el.classList.contains('roll')) { el.textContent = T[key]; el.setAttribute('data-text', T[key]); return; }
+        el.innerHTML = T[key];
+      });
+      // short phrases that sit next to live values (clock etc.): translate the text nodes only
+      var PH = [['usually replies same day', 'يرد عادةً في نفس اليوم'], ['Cairo, EG', 'القاهرة'], ['Cairo, Egypt', 'القاهرة، مصر'], ['Cairo', 'القاهرة']];
+      var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, todo = [];
+      while ((n = tw.nextNode())) { if (!n.parentElement.closest(SKIP + ',.hero-name,a[href^="mailto"]')) todo.push(n); }
+      todo.forEach(function (t) {
+        var v = t.nodeValue;
+        PH.forEach(function (p) { if (v.indexOf(p[0]) > -1) v = v.split(p[0]).join(p[1]); });
+        if (v !== t.nodeValue) t.nodeValue = v;
+      });
+      document.querySelectorAll('.field > span').forEach(function (s) { var k = keyOf(s); if (FIELDS[k]) s.textContent = FIELDS[k]; });
+      document.title = 'محمد بشير — مطوّر Backend';
+      var ti = document.getElementById('termInput'); if (ti) ti.placeholder = 'اكتب help ثم Enter';
+    })();
+  </script>
+
   <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
 
   <!-- ============== MOTION ENGINE ============== -->
@@ -4030,6 +4901,336 @@
         });
       })();
 
+      /* Interactive terminal (About section) */
+      (function () {
+        var term = document.getElementById('term'), body = document.getElementById('termBody'),
+          log = document.getElementById('termLog'), input = document.getElementById('termInput'),
+          status = document.getElementById('termStatus');
+        if (!term || !log || !input) return;
+        var EMAIL = 'mohamed.basher.daoud@gmail.com';
+
+        function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+        function link(href, text) { return '<a href="' + href + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(text) + '</a>'; }
+        function go(h) { if (window.__site && window.__site.go) window.__site.go(h); else { var el = document.querySelector(h); if (el) el.scrollIntoView({ behavior: 'smooth' }); } }
+        function setStatus(ok, text) { status.textContent = text || (ok ? '200 OK' : '404 Not Found'); status.classList.toggle('err', !ok); }
+        function print(cmd, html, isErr) {
+          var c = document.createElement('div'); c.className = 't-cmd';
+          c.innerHTML = '<span class="t-ps">$</span> ' + esc(cmd);
+          log.appendChild(c);
+          if (html) {
+            var o = document.createElement('div'); o.className = 't-out' + (isErr ? ' err' : '');
+            o.innerHTML = html; log.appendChild(o);
+          }
+          while (log.childNodes.length > 120) log.removeChild(log.firstChild);
+          body.scrollTop = body.scrollHeight;
+        }
+        function rows(list, w) {
+          return list.map(function (r) { var k = r[0]; while (k.length < (w || 12)) k += ' '; return '<b>' + esc(k) + '</b>' + r[1]; }).join('\n');
+        }
+
+        var SECTIONS = { intro: '#intro', capabilities: '#capabilities', skills: '#capabilities', work: '#work', projects: '#work', principles: '#principles', about: '#about', experience: '#experience', education: '#education', contact: '#contact', top: '#top' };
+        var FILES = { 'about.md': 'about', 'skills.json': 'skills', 'experience.log': 'experience', 'projects/': 'projects', 'contact.txt': 'contact', 'cv.pdf': 'cv' };
+
+        var C = {
+          help: { d: 'list all commands', run: function () {
+            return rows(Object.keys(C).filter(function (k) { return !C[k].hidden; }).map(function (k) { return [k + (C[k].a ? ' ' + C[k].a : ''), '<span class="dim">' + C[k].d + '</span>']; }), 20);
+          } },
+          whoami: { d: 'who I am in one line', run: function () { return 'Mohamed Bashir — Backend Developer (C# / .NET), based in Cairo, Egypt.'; } },
+          about: { d: 'a short bio', run: function () {
+            return '5 years building production systems in C# and .NET.\nNow: Senior Software Engineer at <b>iScore</b> (Egyptian Credit Bureau) — APIs that connect banks\nand the Digital Egypt Platform with government authorities.\nBefore: 4 years at <b>TransIT</b> — 6 production systems for transportation.';
+          } },
+          skills: { d: 'tech I use', run: function () {
+            return rows([
+              ['backend', 'C#, .NET 8 / 6, ASP.NET Core Web API, REST, DI'],
+              ['data', 'SQL Server, Oracle, Entity Framework Core'],
+              ['real-time', 'SignalR, WebSockets, NetTopologySuite'],
+              ['security', 'JWT authentication & authorization'],
+              ['integration', 'government platforms, payment gateways, hardware'],
+              ['also', 'Python, Django, Flask, Angular, Git']
+            ]);
+          } },
+          experience: { d: 'where I have worked', run: function () {
+            return rows([
+              ['2025 → now', '<b>Senior Software Engineer</b> · iScore'],
+              ['2021 → 2025', '<b>Backend Developer</b> · TransIT']
+            ], 14) + '\n<span class="dim">run "goto experience" for details</span>';
+          } },
+          projects: { d: 'selected projects', run: function () {
+            return ['Government Integrations', 'Capital Taxi', 'Baghdadi Toll Station', 'Abela Sleeping Trains', 'Bus Rapid Transit', 'Advertising Permits', 'Ministry of Transport website']
+              .map(function (p, i) { return '<span class="dim">0' + i + '</span>  ' + p; }).join('\n') + '\n<span class="dim">run "goto work" to see them</span>';
+          } },
+          contact: { d: 'how to reach me', run: function () {
+            return rows([['email', link('mailto:' + EMAIL, EMAIL)], ['linkedin', link('https://linkedin.com/in/mohamed-basher', 'linkedin.com/in/mohamed-basher')], ['github', link('https://github.com/mohamedbashir', 'github.com/mohamedbashir')]], 10);
+          } },
+          email: { d: 'copy my email address', run: function () {
+            copy(EMAIL).then(function () { toast('Email copied ✓'); }).catch(function () { });
+            return 'Copied ' + esc(EMAIL) + ' to your clipboard ✓';
+          } },
+          cv: { d: 'open my CV', a: '[--pdf]', run: function (args) {
+            var pdf = args[0] === '--pdf' || args[0] === 'pdf';
+            setTimeout(function () { location.href = pdf ? 'cv.html#print' : 'cv.html'; }, 500);
+            return pdf ? 'Opening the PDF version…' : 'Opening cv.html…';
+          } },
+          goto: { d: 'scroll to a section', a: '<section>', run: function (args) {
+            var t = SECTIONS[(args[0] || '').toLowerCase()];
+            if (!t) return { err: true, out: 'usage: goto <span class="dim">' + Object.keys(SECTIONS).join(' | ') + '</span>' };
+            setTimeout(function () { go(t); }, 150);
+            return 'Scrolling to ' + esc(args[0]) + '…';
+          } },
+          open: { d: 'open github, linkedin or cv', a: '<link>', run: function (args) {
+            var m = { github: 'https://github.com/mohamedbashir', linkedin: 'https://linkedin.com/in/mohamed-basher', cv: 'cv.html' };
+            var u = m[(args[0] || '').toLowerCase()];
+            if (!u) return { err: true, out: 'usage: open <span class="dim">github | linkedin | cv</span>' };
+            window.open(u, /^https?:/.test(u) ? '_blank' : '_self', 'noopener');
+            return 'Opening ' + esc(args[0]) + '…';
+          } },
+          theme: { d: 'switch light / dark', a: '[light|dark]', run: function (args) {
+            var cur = document.documentElement.getAttribute('data-theme') || 'light';
+            var want = (args[0] || '').toLowerCase();
+            if (want && want !== 'light' && want !== 'dark') return { err: true, out: 'usage: theme <span class="dim">light | dark</span>' };
+            if (!want || want !== cur) { var b = document.getElementById('themeToggle'); if (b) b.click(); }
+            return 'Theme: ' + (want || (cur === 'dark' ? 'light' : 'dark'));
+          } },
+          ls: { d: 'list files', run: function () { return Object.keys(FILES).map(function (f) { return /\/$/.test(f) ? '<b>' + f + '</b>' : f; }).join('   '); } },
+          cat: { d: 'print a file', a: '<file>', run: function (args) {
+            var f = FILES[args[0]];
+            if (!f) return { err: true, out: 'cat: ' + esc(args[0] || '') + ': No such file. Try "ls".' };
+            if (f === 'cv') return 'cv.pdf is binary. Run "cv --pdf" instead.';
+            return C[f].run([]);
+          } },
+          curl: { d: 'call my API', a: '/api/mohamed', hidden: true, run: function (args) {
+            if (!/\/api\/mohamed\/?$/.test(args[0] || '')) return { err: true, out: 'curl: (6) Could not resolve "' + esc(args[0] || '') + '". Try "curl /api/mohamed".' };
+            return document.querySelector('.term pre').textContent.trim().split('\n').map(esc).join('\n');
+          } },
+          date: { d: 'time in Cairo', run: function () {
+            try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', dateStyle: 'full', timeStyle: 'short' }).format(new Date()) + ' (Cairo)'; } catch (e) { return new Date().toString(); }
+          } },
+          echo: { d: 'print text', a: '<text>', hidden: true, run: function (args) { return esc(args.join(' ')); } },
+          history: { d: 'commands you ran', hidden: true, run: function () { return hist.length ? hist.map(function (h, i) { return '<span class="dim">' + (i + 1) + '</span>  ' + esc(h); }).join('\n') : '<span class="dim">empty</span>'; } },
+          ping: { d: 'check I am online', hidden: true, run: function () { return 'PONG from Cairo — ' + (12 + Math.round(Math.random() * 20)) + 'ms. Replies usually within a day.'; } },
+          hire: { d: 'start a conversation', run: function () { setTimeout(function () { go('#contact'); }, 400); return 'Great choice ✓ Taking you to the contact section…'; } },
+          sudo: { d: '', hidden: true, run: function (args) {
+            if (args.join(' ') === 'hire-me' || args[0] === 'hire') return C.hire.run([]);
+            return { err: true, out: 'Nice try. You are not in the sudoers file 😄' };
+          } },
+          exit: { d: '', hidden: true, run: function () { return 'There is no exit. Only "hire". 😉'; } },
+          clear: { d: 'clear the screen', run: function () { log.innerHTML = ''; return null; } }
+        };
+
+        var hist = [], hi = 0;
+        function run(raw) {
+          var line = raw.trim();
+          if (!line) return;
+          hist.push(line); if (hist.length > 50) hist.shift(); hi = hist.length;
+          var parts = line.split(/\s+/), name = parts[0].toLowerCase(), args = parts.slice(1);
+          var cmd = C[name];
+          if (!cmd) {
+            setStatus(false, '127 Not Found');
+            print(line, 'command not found: ' + esc(name) + '. Type <b>help</b> to see what you can run.', true);
+            return;
+          }
+          var res = cmd.run(args);
+          if (name === 'clear') { setStatus(true); return; }
+          var err = res && typeof res === 'object' && res.err;
+          setStatus(!err, err ? '400 Bad Request' : '200 OK');
+          print(line, err ? res.out : res, err);
+        }
+
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); var v = input.value; input.value = ''; run(v); }
+          else if (e.key === 'ArrowUp') { if (!hist.length) return; e.preventDefault(); hi = Math.max(0, hi - 1); input.value = hist[hi]; }
+          else if (e.key === 'ArrowDown') { if (!hist.length) return; e.preventDefault(); hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ''; }
+          else if (e.key === 'Tab') {
+            var v = input.value.trim().toLowerCase();
+            if (!v || /\s/.test(v)) return;
+            var m = Object.keys(C).filter(function (k) { return k.indexOf(v) === 0 && !C[k].hidden; });
+            if (m.length) { e.preventDefault(); }
+            if (m.length === 1) input.value = m[0] + ' ';
+            else if (m.length > 1) print(input.value, m.join('   '));
+          }
+          else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); log.innerHTML = ''; }
+        });
+        // click anywhere in the terminal focuses the prompt (but keep text selection and links working)
+        body.addEventListener('mouseup', function (e) {
+          if (e.target.closest('a') || String(window.getSelection())) return;
+          input.focus({ preventScroll: true });
+        });
+      })();
+
+      /* Contact form */
+      (function () {
+        // Paste your Web3Forms access key here to receive messages directly (web3forms.com → "Create Access Key").
+        var FORM_KEY = '';
+        var EMAIL = 'mohamed.basher.daoud@gmail.com';
+        var form = document.getElementById('cform');
+        if (!form) return;
+        var status = document.getElementById('cformStatus'), btn = document.getElementById('cformBtn');
+        var AR = (window.__site && window.__site.lang) === 'ar';
+        var MSG = AR ? {
+          name: 'من فضلك اكتب اسمك.',
+          email: 'من فضلك اكتب بريدًا إلكترونيًا صحيحًا لأتمكن من الرد.',
+          message: 'من فضلك اكتب رسالة قصيرة (10 أحرف على الأقل).'
+        } : {
+          name: 'Please enter your name.',
+          email: 'Please enter a valid email so I can reply.',
+          message: 'Please write at least a short message (10+ characters).'
+        };
+        var L = AR ? {
+          fix: 'من فضلك صحّح الحقول المحددة.', mail: 'سيفتح تطبيق البريد والرسالة جاهزة للإرسال.', sending: 'جارٍ الإرسال…',
+          sent: function (n) { return 'شكرًا يا ' + n + '! وصلتني رسالتك وسأرد قريبًا.'; }, fail: 'تعذّر الإرسال. راسلني مباشرة على '
+        } : {
+          fix: 'Please fix the highlighted fields.', mail: 'Your mail app should open with the message ready to send.', sending: 'Sending…',
+          sent: function (n) { return 'Thanks, ' + n + '! Your message was sent. I\'ll reply soon.'; }, fail: 'Sending failed. Please email me directly at '
+        };
+        function setStatus(text, cls) { status.textContent = text; status.className = 'cform-status' + (cls ? ' ' + cls : ''); }
+        function check(el) {
+          var f = el.closest('.field'); if (!f) return true;
+          var ok = el.checkValidity();
+          f.classList.toggle('invalid', !ok);
+          var m = f.querySelector('.err-msg');
+          if (!ok && !m) { m = document.createElement('span'); m.className = 'err-msg'; f.appendChild(m); }
+          if (m) m.textContent = ok ? '' : MSG[el.name];
+          el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+          return ok;
+        }
+        ['name', 'email', 'message'].forEach(function (n) {
+          var el = form.elements[n];
+          el.addEventListener('blur', function () { if (el.value) check(el); });
+          el.addEventListener('input', function () { if (el.closest('.field').classList.contains('invalid')) check(el); });
+        });
+        // keep an unfinished draft if the visitor navigates away
+        try {
+          var d = JSON.parse(localStorage.getItem('cform_draft') || 'null');
+          if (d) ['name', 'email', 'message'].forEach(function (n) { if (d[n]) form.elements[n].value = d[n]; });
+        } catch (e) { }
+        form.addEventListener('input', function () {
+          try { localStorage.setItem('cform_draft', JSON.stringify({ name: form.elements.name.value, email: form.elements.email.value, message: form.elements.message.value })); } catch (e) { }
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (form.elements.botcheck.value) return;      // bot
+          var bad = ['name', 'email', 'message'].filter(function (n) { return !check(form.elements[n]); });
+          if (bad.length) { form.elements[bad[0]].focus(); setStatus(L.fix, 'bad'); return; }
+          var data = {
+            name: form.elements.name.value.trim(),
+            email: form.elements.email.value.trim(),
+            message: form.elements.message.value.trim(),
+            topic: (form.querySelector('input[name=topic]:checked') || {}).value || ''
+          };
+          var subject = 'Portfolio: ' + data.topic + ' — ' + data.name;
+          function done() {
+            form.reset();
+            try { localStorage.removeItem('cform_draft'); } catch (e) { }
+          }
+          if (!FORM_KEY) {
+            // No key yet: hand the message to the visitor's mail app, pre-filled.
+            var body = data.message + '\n\n— ' + data.name + ' (' + data.email + ')';
+            location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+            setStatus(L.mail, 'ok');
+            return;
+          }
+          btn.disabled = true; setStatus(L.sending);
+          fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ access_key: FORM_KEY, subject: subject, from_name: data.name, email: data.email, topic: data.topic, message: data.message, botcheck: '' })
+          }).then(function (r) { return r.json(); }).then(function (res) {
+            if (!res.success) throw new Error(res.message || 'failed');
+            done(); setStatus(L.sent(data.name.split(' ')[0]), 'ok');
+          }).catch(function () {
+            setStatus(L.fail + EMAIL + '.', 'bad');
+          }).then(function () { btn.disabled = false; });
+        });
+      })();
+
+      /* Skills matrix */
+      (function () {
+        var grid = document.getElementById('skGrid'), panel = document.getElementById('skPanel');
+        if (!grid || !panel) return;
+        // lvl: 3 = daily, 2 = in production, 1 = used on a project
+        var SK = [
+          ['C# / .NET', 'Backend', 3, 'My main language since 2021. Every backend I have built for work runs on .NET (8, 6 and Framework).', 'All projects'],
+          ['ASP.NET Core Web API', 'Backend', 3, 'REST APIs with clear endpoints, validation and dependency injection. The base of my government and transport services.', 'iScore integrations · Capital Taxi · BRT'],
+          ['EF Core', 'Data', 3, 'Data access in my .NET services: entity models, relations and migrations.', 'iScore integrations · TransIT systems'],
+          ['SQL Server', 'Data', 3, 'Main database for most systems I have built: schema design, queries and performance.', 'TransIT systems · iScore'],
+          ['Oracle', 'Data', 2, 'Used in production at iScore, including systems on private, restricted networks.', 'iScore integrations'],
+          ['SignalR / WebSockets', 'Real-time', 2, 'Live updates between server and apps: driver locations and trip status in real time.', 'Capital Taxi'],
+          ['NetTopologySuite', 'Real-time', 2, 'Geospatial queries to find drivers inside a zone and pick the nearest ones.', 'Capital Taxi'],
+          ['JWT auth', 'Security', 3, 'Login, tokens and role-based permissions for my APIs.', 'Most APIs I have built'],
+          ['Integrations', 'Integration', 3, 'Connecting systems securely with government bodies, payment gateways, the Tax Authority and physical hardware.', 'iScore · Abela · Baghdadi Toll Station'],
+          ['Django / Python', 'Additional', 2, 'Built the cabin booking backend of a sleeping-train reservation system in Django.', 'Abela'],
+          ['Crystal Reports', 'Additional', 1, 'Reporting system with ASP.NET Web Forms and Crystal Reports.', 'Abela'],
+          ['Angular / Flask', 'Additional', 1, 'Frontend and API for my graduation project, a deep learning diagnosis system.', 'Graduation project'],
+          ['Git', 'Tools', 3, 'Version control for everything I build, every day.', 'Daily']
+        ];
+        var AR = (window.__site && window.__site.lang) === 'ar';
+        if (AR) {
+          var SKA = [
+            ['Backend', 'لغتي الأساسية منذ 2021. كل أنظمة الـ Backend التي بنيتها في العمل تعمل على .NET (8 و6 وFramework).', 'كل المشاريع'],
+            ['Backend', 'REST APIs بـ endpoints واضحة وتحقق من المدخلات وDependency Injection. أساس خدماتي الحكومية وخدمات النقل.', 'ربط iScore · كابيتال تاكسي · BRT'],
+            ['البيانات', 'الوصول للبيانات في خدمات .NET: نماذج الكيانات والعلاقات والـ migrations.', 'ربط iScore · أنظمة TransIT'],
+            ['البيانات', 'قاعدة البيانات الأساسية لمعظم أنظمتي: تصميم الجداول والاستعلامات والأداء.', 'أنظمة TransIT · iScore'],
+            ['البيانات', 'أستخدمها في بيئة الإنتاج في iScore، ومنها أنظمة على شبكات خاصة ومغلقة.', 'ربط iScore'],
+            ['لحظي', 'تحديثات فورية بين السيرفر والتطبيقات: مواقع السائقين وحالة الرحلة لحظة بلحظة.', 'كابيتال تاكسي'],
+            ['لحظي', 'استعلامات جغرافية لإيجاد السائقين داخل منطقة واختيار الأقرب.', 'كابيتال تاكسي'],
+            ['الأمان', 'تسجيل الدخول والـ tokens والصلاحيات حسب الدور في الـ APIs.', 'معظم الـ APIs التي بنيتها'],
+            ['الربط', 'ربط الأنظمة بأمان مع الجهات الحكومية وبوابات الدفع ومصلحة الضرائب والأجهزة الفعلية.', 'iScore · أبيلا · محطة البغدادي'],
+            ['إضافي', 'بنيت Backend حجز الكبائن لنظام حجز قطارات النوم بـ Django.', 'أبيلا'],
+            ['إضافي', 'نظام تقارير بـ ASP.NET Web Forms وCrystal Reports.', 'أبيلا'],
+            ['إضافي', 'الواجهة والـ API لمشروع تخرجي، نظام تشخيص بالـ deep learning.', 'مشروع التخرج'],
+            ['أدوات', 'إدارة الإصدارات لكل ما أبنيه، يوميًا.', 'يوميًا']
+          ];
+          SK.forEach(function (k, i) { k[1] = SKA[i][0]; k[3] = SKA[i][1]; k[4] = SKA[i][2]; });
+        }
+        var LV = AR ? { 3: ['يوميًا', '100%'], 2: ['في بيئة الإنتاج', '70%'], 1: ['في مشروع', '40%'] }
+          : { 3: ['Daily', '100%'], 2: ['In production', '70%'], 1: ['Used on a project', '40%'] };
+        grid.innerHTML = SK.map(function (k, i) {
+          var dots = '<span class="dots" aria-hidden="true">' + [1, 2, 3].map(function (n) { return '<i' + (n <= k[2] ? ' class="f"' : '') + '></i>'; }).join('') + '</span>';
+          return '<button type="button" class="sk-tile" role="listitem" data-i="' + i + '" aria-label="' + k[0] + ': ' + LV[k[2]][0] + '">' + dots + '<small>' + k[1] + '</small><b>' + k[0] + '</b></button>';
+        }).join('');
+        var tiles = grid.querySelectorAll('.sk-tile'), cur = -1;
+        function show(i) {
+          if (i === cur) return; cur = i;
+          var k = SK[i];
+          tiles.forEach(function (t) { t.classList.toggle('on', +t.dataset.i === i); });
+          document.getElementById('skGroup').textContent = k[1];
+          document.getElementById('skName').textContent = k[0];
+          document.getElementById('skLevel').innerHTML = '<span class="bar"><i style="width:' + LV[k[2]][1] + '"></i></span>' + LV[k[2]][0];
+          document.getElementById('skText').textContent = k[3];
+          document.getElementById('skUsed').textContent = (AR ? 'استُخدمت في ← ' : 'Used in → ') + k[4];
+          panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
+        }
+        tiles.forEach(function (t) {
+          var i = +t.dataset.i;
+          t.addEventListener('mouseenter', function () { show(i); });
+          t.addEventListener('focus', function () { show(i); });
+          t.addEventListener('click', function () { show(i); });
+        });
+        show(0);
+      })();
+
+      /* Project filter */
+      (function () {
+        var bar = document.getElementById('workFilter');
+        if (!bar) return;
+        var rows = document.querySelectorAll('#workList .work-row');
+        bar.addEventListener('click', function (e) {
+          var b = e.target.closest('.wf-btn'); if (!b) return;
+          var f = b.dataset.f;
+          bar.querySelectorAll('.wf-btn').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+          var n = 0;
+          rows.forEach(function (r) {
+            var show = f === 'all' || (' ' + r.dataset.cat + ' ').indexOf(' ' + f + ' ') > -1;
+            r.classList.toggle('wf-hide', !show);
+            r.classList.remove('wf-in');
+            if (show) { r.classList.add('visible'); r.style.animationDelay = (n++ * 60) + 'ms'; void r.offsetWidth; r.classList.add('wf-in'); }
+          });
+          if (window.__site && window.__site.lenis) window.__site.lenis.resize && window.__site.lenis.resize();
+          window.dispatchEvent(new Event('resize'));
+        });
+      })();
+
       /* GitHub live stats */
       (function () {
         var USER = 'mohamedbashir', TTL = 6 * 3600e3;
@@ -4175,6 +5376,11 @@
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "REPLACE_WITH_YOUR_TOKEN"}'></script>
   -->
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', function () { navigator.serviceWorker && navigator.serviceWorker.register('sw.js').catch(function () { }); });
+    }
+  </script>
 </body>
 
 </html>
