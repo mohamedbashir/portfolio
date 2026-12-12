@@ -4447,6 +4447,7 @@
         'Say hello ↗': 'قل مرحبًا <span class="arr">↗</span>',
         'On GitHub': 'على GitHub',
         'Visitors by country': 'الزوار حسب الدولة',
+        'Counting visitors…': 'جارٍ عدّ الزوار…',
         'Live global counter · privacy-friendly, no cookies stored.': 'عدّاد مباشر · يحترم الخصوصية ولا يحفظ cookies.',
         "Citizen credit-score inquiries from the national portal, processed end-to-end against iScore": "استعلام المواطنين عن الجدارة الائتمانية من البوابة القومية، ومعالجته بالكامل على iScore",
         "Verified citizen data by National ID for banks · Ministry of Interior": "بيانات المواطن الموثّقة بالرقم القومي للبنوك · وزارة الداخلية",
@@ -5639,13 +5640,18 @@
         countEveryHours: 12,
         cacheHours: 6,
         maxRows: 12,
-        seed: ['EG', 'SO', 'SA', 'AE', 'QA', 'KW', 'JO', 'LB', 'US', 'GB', 'CA', 'DE',
-          'FR', 'NL', 'SE', 'IE', 'CH', 'ES', 'IT', 'PL', 'TR', 'RU', 'UA', 'IN',
-          'PK', 'BD', 'ID', 'PH', 'MY', 'SG', 'CN', 'JP', 'KR', 'AU', 'BR', 'MX',
-          'NG', 'KE', 'ZA', 'GH', 'ET', 'SD', 'MA', 'DZ', 'TN']
+        // Countries already on the counter. Asking for one that is not there returns a 404,
+        // so anything else is summed into "Other countries" (total minus these).
+        known: ['EG', 'US', 'CN', 'SA']
       };
       var el = { you: document.getElementById('visitorsYou'), total: document.getElementById('visitorsTotal'), list: document.getElementById('visitorsList') };
       if (!el.list) return;
+      var box = document.getElementById('visitors');
+      var AR = document.documentElement.lang === 'ar';
+      var TX = AR ? { from: 'تزور الموقع من ', total: 'زيارة من حول العالم', other: 'دول أخرى' }
+        : { from: 'You\'re visiting from ', total: 'total visits from around the world', other: 'Other countries' };
+      // local previews are not visits
+      var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
       function ls(k, v) {
         try {
           if (v === undefined) return localStorage.getItem(k);
@@ -5657,64 +5663,61 @@
         if (!cc || cc.length !== 2) return '🏳️';
         return cc.toUpperCase().replace(/./g, function (c) { return String.fromCodePoint(127397 + c.charCodeAt(0)); });
       }
-      var _names; try { _names = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { _names = null; }
+      var _names; try { _names = new Intl.DisplayNames([AR ? 'ar' : 'en'], { type: 'region' }); } catch (e) { _names = null; }
       function name(cc) { try { return (_names && _names.of(cc)) || cc; } catch (e) { return cc; } }
       function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
       function j(url) { return fetch(url).then(function (r) { return r.json(); }); }
       function hit(key) { return j(CFG.base + '/hit/' + key).then(function (d) { return d && d.value; }); }
-      function get(key) { return j(CFG.base + '/get/' + key).then(function (d) { return (d && typeof d.value === 'number') ? d.value : 0; }).catch(function () { return 0; }); }
-      function seen(cc) {
-        var arr = []; try { arr = JSON.parse(ls('vc_seen') || '[]'); } catch (e) { }
-        if (cc && arr.indexOf(cc) === -1) { arr.push(cc); ls('vc_seen', JSON.stringify(arr)); }
-        return arr;
-      }
-      function knownCodes(cc) {
-        var set = {}, out = [];
-        CFG.seed.concat(seen(), cc ? [cc] : []).forEach(function (c) { if (c && !set[c]) { set[c] = 1; out.push(c); } });
-        return out;
+      function get(key) { return j(CFG.base + '/get/' + key).then(function (d) { return (d && typeof d.value === 'number') ? d.value : 0; }); }
+      function codes(cc) {
+        return CFG.known.concat(cc && CFG.known.indexOf(cc) < 0 && ls('vc_last') ? [cc] : []);
       }
       function paint(entries) {
-        entries.sort(function (a, b) { return b.count - a.count; });
+        entries.sort(function (a, b) { return (!a.cc - !b.cc) || b.count - a.count; });
         entries = entries.slice(0, CFG.maxRows);
         if (!entries.length) { el.list.innerHTML = ''; return; }
-        var max = entries[0].count || 1;
+        var max = Math.max.apply(null, entries.map(function (e) { return e.count; })) || 1;
         el.list.innerHTML = entries.map(function (e, i) {
           var w = Math.max(8, Math.round(e.count / max * 100));
           return '<li style="animation-delay:' + (i * 45) + 'ms">' +
-            '<span class="flag">' + flag(e.cc) + '</span>' +
-            '<span class="name">' + esc(name(e.cc)) + '</span>' +
+            '<span class="flag">' + (e.cc ? flag(e.cc) : '🌍') + '</span>' +
+            '<span class="name">' + esc(e.cc ? name(e.cc) : TX.other) + '</span>' +
             '<span class="bar"><i style="width:' + w + '%"></i></span>' +
             '<span class="count">' + e.count.toLocaleString() + '</span></li>';
         }).join('');
       }
-      function board(cc) {
+      function board(cc, total) {
         var cached = null;
-        try { var raw = JSON.parse(ls('vc_board') || 'null'); if (raw && (Date.now() - raw.t) < CFG.cacheHours * 3600e3) cached = raw.data; } catch (e) { }
+        try { var raw = JSON.parse(ls('vc_board2') || 'null'); if (raw && (Date.now() - raw.t) < CFG.cacheHours * 3600e3) cached = raw.data; } catch (e) { }
         if (cached) { paint(cached); return; }
-        Promise.all(knownCodes(cc).map(function (c) {
-          return get(CFG.prefix + c).then(function (v) { return v > 0 ? { cc: c, count: v } : null; });
-        })).then(function (res) {
-          var data = res.filter(Boolean);
-          ls('vc_board', JSON.stringify({ t: Date.now(), data: data }));
+        Promise.all(codes(cc).map(function (c) {
+          return get(CFG.prefix + c).then(function (v) { return { cc: c, count: v }; });
+        })).then(function (data) {
+          var rest = total - data.reduce(function (n, e) { return n + e.count; }, 0);
+          data = data.filter(function (e) { return e.count > 0; });
+          if (rest > 0) data.push({ cc: '', count: rest });
+          ls('vc_board2', JSON.stringify({ t: Date.now(), data: data }));
           paint(data);
-        }).catch(function () { });
+        }).catch(function () { });   // the total alone is still worth showing
       }
       j('https://ipwho.is/').catch(function () { return null; }).then(function (geo) {
         var cc = (geo && geo.success && geo.country_code) ? String(geo.country_code).toUpperCase() : null;
-        var cname = (geo && geo.country) || (cc ? name(cc) : null);
-        if (cc && el.you) el.you.innerHTML = '<span class="flag">' + flag(cc) + '</span> You\'re visiting from ' + esc(cname);
+        var cname = cc ? name(cc) : null;
+        if (cc && el.you) el.you.innerHTML = '<span class="flag">' + flag(cc) + '</span> ' + esc(TX.from + cname);
         var now = Date.now(), last = parseInt(ls('vc_last') || '0', 10) || 0;
-        var shouldCount = cc && (now - last > CFG.countEveryHours * 3600e3);
+        var shouldCount = !LOCAL && cc && (now - last > CFG.countEveryHours * 3600e3);
         var totalP;
         if (shouldCount) {
-          ls('vc_last', String(now)); ls('vc_board', null);
+          ls('vc_last', String(now)); ls('vc_board2', null);
           totalP = hit(CFG.prefix + cc).then(function () { return hit(CFG.totalKey); });
         } else {
           totalP = get(CFG.totalKey);
         }
         totalP.then(function (total) {
-          if (el.total) el.total.innerHTML = (total != null && total > 0) ? '<b>' + Number(total).toLocaleString() + '</b> total visits from around the world' : 'Live visitor counter';
-        }).catch(function () { if (el.total) el.total.textContent = 'Live visitor counter'; }).then(function () { board(cc); });
+          if (!(total > 0)) throw new Error('no total');
+          el.total.innerHTML = '<b>' + Number(total).toLocaleString() + '</b> ' + TX.total;
+          board(cc, total);
+        }).catch(function () { box.hidden = true; });   // counter unreachable: show nothing instead of an empty block
       });
     })();
   </script>
