@@ -8,9 +8,11 @@ Live: _add your GitHub Pages URL here once deployed_
 
 Single-file static site. Pure HTML + CSS + vanilla JavaScript. No build step, no dependencies.
 
-- Typography: **Fraunces** (editorial serif) + **Inter** (sans body) from Google Fonts
-- Editorial light theme — warm cream background `#F2EFE8`, deep-sage accent `#3F4F2E`
-- Two-row scrolling marquee of capabilities
+- "Swiss Signal" design: **Archivo** condensed (display, fitted to the viewport width) + **Inter Tight** (body) + **JetBrains Mono** (labels)
+- Palette: paper `#ECEAE4`, ink `#111111`, and a single international-orange accent `#FF4D00`; light-first, with a warm-black dark theme
+- `cv.html` shares the same identity on screen and prints as a clean two-page A4 PDF
+- Motion: Lenis smooth scroll, orange intro counter, per-letter hero reveal, tilted portrait following the mouse, scroll-lit statement text, work list with a cursor-following preview card, sticky stacking principle cards, rows that flood orange on hover, clip-reveal About photo, scramble labels, rotating "open for work" badge, circular theme-switch wipe
+- Two crossing marquee bands whose speed follows scroll velocity
 - Numbered capability sections (01–04)
 - Featured work cards with cursor-following gradient
 - Editorial experience timeline
