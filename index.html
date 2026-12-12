@@ -511,9 +511,14 @@
 
     @media (max-width: 560px) {
 
-      .kbd,
+      .kbd .kbd-label,
       .brand sup {
         display: none;
+      }
+
+      .kbd {
+        width: 40px;
+        padding: 0;
       }
 
       .nav-inner {
@@ -2445,6 +2450,7 @@
       transform: translate(-50%, 0);
     }
 
+    /* ---------- Quick nav (⌘K / Ctrl K) ---------- */
     .cmdk {
       position: fixed;
       inset: 0;
@@ -2452,29 +2458,48 @@
       display: none;
       align-items: flex-start;
       justify-content: center;
-      padding: 14vh 20px 20px;
-      background: rgba(17, 17, 17, 0.45);
-      backdrop-filter: blur(4px);
+      padding: 12vh 20px 20px;
+      background: rgba(17, 17, 17, 0.5);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
 
     .cmdk.open {
       display: flex;
+      animation: cmdkFade 0.25s ease;
+    }
+
+    @keyframes cmdkFade {
+      from {
+        opacity: 0;
+      }
     }
 
     .cmdk-box {
-      width: min(580px, 100%);
+      position: relative;
+      width: min(640px, 100%);
       background: var(--card);
       color: var(--ink);
       border: 1px solid var(--line);
       border-radius: 18px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.45);
       overflow: hidden;
-      animation: pop 0.4s var(--ease);
+      animation: pop 0.45s var(--ease);
+    }
+
+    .cmdk-box::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 4px;
+      background: var(--accent);
     }
 
     @keyframes pop {
       from {
-        transform: translateY(14px) scale(0.97);
+        transform: translateY(18px) scale(0.97);
         opacity: 0;
       }
     }
@@ -2482,101 +2507,224 @@
     .cmdk-input-wrap {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 16px 18px;
+      gap: 14px;
+      padding: 22px 22px 18px;
       border-bottom: 1px solid var(--line);
     }
 
     .cmdk-input-wrap svg {
-      width: 18px;
-      height: 18px;
-      color: var(--muted);
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex: 0 0 auto;
     }
 
     .cmdk-input {
       flex: 1;
+      min-width: 0;
       border: none;
       background: transparent;
       color: var(--ink);
-      font: inherit;
-      font-size: 1rem;
+      font-family: var(--body);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
       outline: none;
     }
 
-    .cmdk-esc {
+    .cmdk-input::placeholder {
+      color: var(--muted);
+      opacity: 0.8;
+    }
+
+    .key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
       color: var(--muted);
       border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 3px 6px;
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      background: var(--bg);
+    }
+
+    .cmdk-esc {
+      cursor: pointer;
     }
 
     .cmdk-list {
       list-style: none;
-      max-height: 340px;
+      max-height: min(420px, 58vh);
       overflow-y: auto;
-      padding: 8px;
+      overscroll-behavior: contain;
+      padding: 6px 10px 10px;
+      scrollbar-width: thin;
+    }
+
+    .cmdk-group {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 14px 12px 6px;
     }
 
     .cmdk-item {
-      display: flex;
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
       align-items: center;
-      gap: 13px;
-      padding: 11px 12px;
+      gap: 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 0.92rem;
+      position: relative;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .cmdk-item .ico {
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--bg-2);
-      border-radius: 8px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .cmdk-item .ico svg {
       width: 15px;
       height: 15px;
-      color: var(--accent);
     }
 
     .cmdk-item .meta {
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .cmdk-item .meta b {
-      font-weight: 500;
+      font-family: var(--display);
+      font-stretch: 80%;
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
     }
 
     .cmdk-item .meta span {
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cmdk-item mark {
+      background: none;
+      color: var(--accent);
+    }
+
+    .cmdk-item .hint {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.2s ease, transform 0.3s var(--ease);
     }
 
     .cmdk-item[aria-selected="true"] {
-      background: var(--accent);
-      color: var(--on-accent);
+      background: var(--ink);
+      color: var(--bg);
     }
 
     .cmdk-item[aria-selected="true"] .meta span {
-      color: var(--on-accent);
-      opacity: 0.7;
+      color: var(--bg);
+      opacity: 0.65;
     }
 
-    .cmdk-item[aria-selected="true"] .ico svg {
+    .cmdk-item[aria-selected="true"] .ico {
+      background: var(--accent);
+      border-color: var(--accent);
       color: var(--on-accent);
+    }
+
+    .cmdk-item[aria-selected="true"] .hint {
+      color: var(--accent);
+      opacity: 1;
+      transform: none;
     }
 
     .cmdk-empty {
-      padding: 26px 16px;
+      padding: 34px 16px;
       text-align: center;
       color: var(--muted);
+    }
+
+    .cmdk-empty b {
+      display: block;
+      font-family: var(--display);
+      font-stretch: 75%;
+      font-weight: 800;
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .cmdk-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 22px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cmdk-foot .keys {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cmdk-foot .keys span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 560px) {
+      .cmdk {
+        padding: 70px 10px 10px;
+      }
+
+      .cmdk-list {
+        max-height: 62vh;
+      }
+
+      .cmdk-foot .brand-mini,
+      .cmdk-foot .k-nav {
+        display: none;
+      }
     }
 
     ::view-transition-old(root),
@@ -2643,12 +2791,12 @@
         <li><a href="cv.html"><span class="roll" data-text="CV">CV</span></a></li>
       </ul>
       <div class="nav-right">
-        <button type="button" id="cmdkBtn" class="icon-btn kbd" aria-label="Open command palette" title="Quick nav (⌘K)">
+        <button type="button" id="cmdkBtn" class="icon-btn kbd" aria-label="Open quick navigation" aria-haspopup="dialog" title="Quick nav">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
             stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path d="M21 21l-4.3-4.3" />
-          </svg>⌘K
+          </svg><span class="kbd-label">Ctrl K</span>
         </button>
         <button type="button" id="themeToggle" class="icon-btn theme-toggle" aria-label="Toggle dark mode"
           title="Toggle theme">
@@ -3159,20 +3307,29 @@
     </div>
   </div>
 
-  <!-- COMMAND PALETTE (⌘K) -->
-  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Command palette">
+  <!-- QUICK NAV (⌘K / Ctrl K) -->
+  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Quick navigation">
     <div class="cmdk-box" role="document">
       <div class="cmdk-input-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <path d="M21 21l-4.3-4.3" />
         </svg>
-        <input type="text" class="cmdk-input" id="cmdkInput" placeholder="Jump to a section, copy email, open CV…"
-          autocomplete="off" spellcheck="false" aria-label="Search commands" />
-        <span class="cmdk-esc">ESC</span>
+        <input type="text" class="cmdk-input" id="cmdkInput" placeholder="Where to? Try “work” or “cv”"
+          autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdkList"
+          aria-autocomplete="list" aria-label="Search sections and actions" />
+        <button type="button" class="key cmdk-esc" id="cmdkEsc" aria-label="Close quick nav">ESC</button>
       </div>
-      <ul class="cmdk-list" id="cmdkList" role="listbox" aria-label="Commands"></ul>
+      <ul class="cmdk-list" id="cmdkList" role="listbox" aria-label="Results" data-lenis-prevent></ul>
+      <div class="cmdk-foot" aria-hidden="true">
+        <div class="keys">
+          <span class="k-nav"><i class="key">↑</i><i class="key">↓</i> Move</span>
+          <span><i class="key">↵</i> Open</span>
+          <span><i class="key">Esc</i> Close</span>
+        </div>
+        <span class="brand-mini">Mohamed Bashir ©26</span>
+      </div>
     </div>
   </div>
 
@@ -3731,66 +3888,146 @@
         update(); setInterval(update, 60000);
       })();
 
-      /* Command palette */
+      /* Quick nav (⌘K on Mac, Ctrl K elsewhere) */
       (function () {
         var modal = document.getElementById('cmdk'), input = document.getElementById('cmdkInput'),
-          list = document.getElementById('cmdkList'), btn = document.getElementById('cmdkBtn');
+          list = document.getElementById('cmdkList'), btn = document.getElementById('cmdkBtn'),
+          escBtn = document.getElementById('cmdkEsc');
         if (!modal || !input || !list) return;
-        function ic(svg) { return '<span class="ico">' + svg + '</span>'; }
-        var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-        var mail = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
-        var doc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 21H5V3h9l5 5v13z"/></svg>';
-        var ext = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
-        var sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>';
+
+        var isMac = /Mac|iPhone|iPad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent);
+        var combo = isMac ? '⌘K' : 'Ctrl K';
+        if (btn) {
+          var lbl = btn.querySelector('.kbd-label');
+          if (lbl) lbl.textContent = combo;
+          btn.title = 'Quick nav (' + combo + ')';
+        }
+
+        var I = {
+          mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+          doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 21H5V3h9l5 5v13z"/></svg>',
+          down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>',
+          ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+          sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>',
+          up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V6M6 12l6-6 6 6"/></svg>'
+        };
         function go(h) { if (window.__site && window.__site.go) window.__site.go(h); else { var el = document.querySelector(h); if (el) el.scrollIntoView({ behavior: 'smooth' }); } }
+        function sec(n, t, s, id, k) { return { g: 'Navigate', num: n, t: t, s: s, k: k || '', hint: '↵', run: function () { go(id); } }; }
+        var EMAIL = 'mohamed.basher.daoud@gmail.com';
         var CMDS = [
-          { t: 'About', s: 'Who I am', ic: arrow, run: function () { go('#about'); } },
-          { t: 'Capabilities', s: 'What I bring', ic: arrow, run: function () { go('#capabilities'); } },
-          { t: 'Work', s: 'Selected projects', ic: arrow, run: function () { go('#work'); } },
-          { t: 'Principles', s: 'How I work', ic: arrow, run: function () { go('#principles'); } },
-          { t: 'Experience', s: 'Career timeline', ic: arrow, run: function () { go('#experience'); } },
-          { t: 'Contact', s: 'Get in touch', ic: arrow, run: function () { go('#contact'); } },
-          { t: 'Copy email', s: 'mohamed.basher.daoud@gmail.com', ic: mail, run: function () { copy('mohamed.basher.daoud@gmail.com').then(function () { toast('Email copied ✓'); }); } },
-          { t: 'View CV', s: 'Open the web résumé', ic: doc, run: function () { location.href = 'cv.html'; } },
-          { t: 'Download CV (PDF)', s: 'Save the résumé', ic: doc, run: function () { location.href = 'cv.html#print'; } },
-          { t: 'GitHub', s: 'github.com/mohamedbashir', ic: ext, run: function () { open('https://github.com/mohamedbashir', '_blank', 'noopener'); } },
-          { t: 'LinkedIn', s: 'linkedin.com/in/mohamed-basher', ic: ext, run: function () { open('https://linkedin.com/in/mohamed-basher', '_blank', 'noopener'); } },
-          { t: 'Toggle theme', s: 'Light / dark', ic: sun, run: function () { var b = document.getElementById('themeToggle'); if (b) b.click(); } }
+          sec('01', 'Intro', 'Who I am in one sentence', '#intro', 'home start summary'),
+          sec('02', 'Capabilities', 'What I bring to your team', '#capabilities', 'skills services'),
+          sec('03', 'Work', 'Selected projects', '#work', 'projects portfolio case'),
+          sec('04', 'Principles', 'How I think about shipping', '#principles', 'values'),
+          sec('05', 'About', 'Who I am', '#about', 'bio story'),
+          sec('06', 'Experience', 'iScore · TransIT', '#experience', 'jobs career timeline history'),
+          sec('07', 'Education', 'Degree & languages', '#education', 'university background languages'),
+          sec('08', 'Contact', 'Let’s talk', '#contact', 'hire email reach'),
+          { g: 'Actions', ic: I.mail, t: 'Copy email', s: EMAIL, k: 'mail clipboard', hint: '↵', run: function () { copy(EMAIL).then(function () { toast('Email copied ✓'); }); } },
+          { g: 'Actions', ic: I.doc, t: 'View CV', s: 'Open the web résumé', k: 'resume', hint: '↵', run: function () { location.href = 'cv.html'; } },
+          { g: 'Actions', ic: I.down, t: 'Download CV', s: 'Two-page PDF', k: 'resume pdf print', hint: '↵', run: function () { location.href = 'cv.html#print'; } },
+          { g: 'Actions', ic: I.sun, t: 'Switch theme', s: 'Light ↔ dark', k: 'dark light mode toggle', hint: '↵', run: function () { var b = document.getElementById('themeToggle'); if (b) b.click(); } },
+          { g: 'Actions', ic: I.up, t: 'Back to top', s: 'Scroll to the start', k: 'top home', hint: '↵', run: function () { var l = window.__site && window.__site.lenis; l ? l.scrollTo(0) : scrollTo({ top: 0, behavior: 'smooth' }); } },
+          { g: 'Elsewhere', ic: I.ext, t: 'LinkedIn', s: 'linkedin.com/in/mohamed-basher', k: 'social', hint: '↗', run: function () { open('https://linkedin.com/in/mohamed-basher', '_blank', 'noopener'); } },
+          { g: 'Elsewhere', ic: I.ext, t: 'GitHub', s: 'github.com/mohamedbashir', k: 'code repos social', hint: '↗', run: function () { open('https://github.com/mohamedbashir', '_blank', 'noopener'); } },
+          { g: 'Elsewhere', ic: I.mail, t: 'Write an email', s: 'Opens your mail app', k: 'mailto contact hire', hint: '↗', run: function () { location.href = 'mailto:' + EMAIL; } }
         ];
-        var sel = 0, filtered = CMDS.slice();
+
+        function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+        function mark(text, q) {
+          if (!q) return esc(text);
+          var i = text.toLowerCase().indexOf(q);
+          if (i < 0) return esc(text);
+          return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+        }
+
+        var sel = 0, filtered = CMDS.slice(), q = '', opener = null;
+        function items() { return list.querySelectorAll('.cmdk-item'); }
+        function select(i, scroll) {
+          var els = items();
+          if (!els.length) { input.removeAttribute('aria-activedescendant'); return; }
+          sel = Math.max(0, Math.min(i, els.length - 1));
+          els.forEach(function (el, k) { el.setAttribute('aria-selected', k === sel ? 'true' : 'false'); });
+          input.setAttribute('aria-activedescendant', els[sel].id);
+          if (scroll) els[sel].scrollIntoView({ block: 'nearest' });
+        }
         function render() {
-          if (!filtered.length) { list.innerHTML = '<li class="cmdk-empty">No matches</li>'; return; }
-          list.innerHTML = filtered.map(function (c, i) {
-            return '<li class="cmdk-item" role="option" data-i="' + i + '" aria-selected="' + (i === sel) + '">' +
-              ic(c.ic) + '<span class="meta"><b>' + c.t + '</b><span>' + c.s + '</span></span></li>';
-          }).join('');
-          var cur = list.querySelector('[aria-selected="true"]');
-          if (cur) cur.scrollIntoView({ block: 'nearest' });
+          if (!filtered.length) {
+            list.innerHTML = '<li class="cmdk-empty"><b>Nothing here</b>Try “work”, “cv”, “email” or “dark”.</li>';
+            input.removeAttribute('aria-activedescendant');
+            return;
+          }
+          var html = '', group = '';
+          filtered.forEach(function (c, i) {
+            if (c.g !== group) { group = c.g; html += '<li class="cmdk-group" role="presentation">' + group + '</li>'; }
+            html += '<li class="cmdk-item" id="cmdk-opt-' + i + '" role="option" data-i="' + i + '" aria-selected="false">' +
+              '<span class="ico" aria-hidden="true">' + (c.num || c.ic) + '</span>' +
+              '<span class="meta"><b>' + mark(c.t, q) + '</b><span>' + mark(c.s, q) + '</span></span>' +
+              '<span class="hint" aria-hidden="true">' + c.hint + '</span></li>';
+          });
+          list.innerHTML = html;
+          list.scrollTop = 0;
+          select(0, false);
         }
         function filter() {
-          var q = input.value.trim().toLowerCase();
-          filtered = q ? CMDS.filter(function (c) { return (c.t + ' ' + c.s).toLowerCase().indexOf(q) !== -1; }) : CMDS.slice();
-          sel = 0; render();
+          q = input.value.trim().toLowerCase();
+          filtered = !q ? CMDS.slice() : CMDS.filter(function (c) {
+            return (c.t + ' ' + c.s + ' ' + c.k + ' ' + (c.num || '')).toLowerCase().indexOf(q) !== -1;
+          }).sort(function (a, b) {   // titles that start with the query first
+            return (a.t.toLowerCase().indexOf(q) === 0 ? 0 : 1) - (b.t.toLowerCase().indexOf(q) === 0 ? 0 : 1);
+          });
+          render();
         }
-        var lenis = function () { return window.__site && window.__site.lenis; };
-        function openM() { modal.classList.add('open'); if (lenis()) lenis().stop(); input.value = ''; filter(); setTimeout(function () { input.focus(); }, 20); }
-        function closeM() { modal.classList.remove('open'); if (lenis()) lenis().start(); }
-        function exec() { var c = filtered[sel]; if (c) { closeM(); setTimeout(c.run, 60); } }
+        function lenis() { return window.__site && window.__site.lenis; }
+        function isOpen() { return modal.classList.contains('open'); }
+        function openM() {
+          if (isOpen()) return;
+          opener = document.activeElement;
+          modal.classList.add('open');
+          if (lenis()) lenis().stop();
+          document.documentElement.style.overflow = 'hidden';
+          input.value = ''; filter();
+          setTimeout(function () { input.focus(); }, 20);
+        }
+        function closeM() {
+          if (!isOpen()) return;
+          modal.classList.remove('open');
+          document.documentElement.style.overflow = '';
+          if (lenis()) lenis().start();
+          if (opener && opener.focus) opener.focus({ preventScroll: true });
+        }
+        function exec(i) {
+          var c = filtered[i == null ? sel : i];
+          if (!c) return;
+          closeM();
+          setTimeout(c.run, 80);
+        }
+
         if (btn) btn.addEventListener('click', openM);
+        if (escBtn) escBtn.addEventListener('click', closeM);
         input.addEventListener('input', filter);
-        list.addEventListener('click', function (e) { var li = e.target.closest('.cmdk-item'); if (!li) return; sel = parseInt(li.getAttribute('data-i'), 10); exec(); });
+        list.addEventListener('click', function (e) {
+          var li = e.target.closest('.cmdk-item'); if (!li) return;
+          exec(parseInt(li.getAttribute('data-i'), 10));
+        });
         list.addEventListener('mousemove', function (e) {
           var li = e.target.closest('.cmdk-item'); if (!li) return;
-          var i = parseInt(li.getAttribute('data-i'), 10); if (i !== sel) { sel = i; render(); }
+          var i = parseInt(li.getAttribute('data-i'), 10);
+          if (i !== sel) select(i, false);
         });
         modal.addEventListener('click', function (e) { if (e.target === modal) closeM(); });
         document.addEventListener('keydown', function (e) {
-          if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); modal.classList.contains('open') ? closeM() : openM(); return; }
-          if (!modal.classList.contains('open')) return;
+          if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); isOpen() ? closeM() : openM(); return; }
+          if (!isOpen() && e.key === '/' && !/input|textarea|select/i.test((e.target.tagName || '')) && !e.target.isContentEditable) { e.preventDefault(); openM(); return; }
+          if (!isOpen()) return;
+          var n = filtered.length;
           if (e.key === 'Escape') { e.preventDefault(); closeM(); }
-          else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, filtered.length - 1); render(); }
-          else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); render(); }
+          else if (e.key === 'ArrowDown') { e.preventDefault(); if (n) select((sel + 1) % n, true); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); if (n) select((sel - 1 + n) % n, true); }
+          else if (e.key === 'Home' && !input.value) { e.preventDefault(); select(0, true); }
+          else if (e.key === 'End' && !input.value) { e.preventDefault(); select(n - 1, true); }
           else if (e.key === 'Enter') { e.preventDefault(); exec(); }
+          else if (e.key === 'Tab') { e.preventDefault(); if (n) select((sel + (e.shiftKey ? -1 + n : 1)) % n, true); }
         });
       })();
 
