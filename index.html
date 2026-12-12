@@ -958,7 +958,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 25%;
+      object-position: 50% 32%;
     }
 
     .stats {
@@ -1394,11 +1394,41 @@
     /* =====================================================================
        ABOUT
        ===================================================================== */
-    .about {
+    /* No photo here: headline sticks on the left, story on the right */
+    .about-body {
       display: grid;
       grid-template-columns: 1fr 1.25fr;
-      gap: clamp(30px, 6vw, 100px);
+      column-gap: clamp(30px, 6vw, 100px);
       align-items: start;
+    }
+
+    .about-body>* {
+      grid-column: 2;
+    }
+
+    .about-body>h3 {
+      grid-column: 1;
+      grid-row: 1 / span 5;
+      position: sticky;
+      top: 110px;
+      font-size: clamp(2.2rem, 4.4vw, 4.2rem) !important;
+    }
+
+    @media (max-width: 900px) {
+      .about-body {
+        grid-template-columns: 1fr;
+      }
+
+      .about-body>*,
+      .about-body>h3 {
+        grid-column: 1;
+        grid-row: auto;
+        position: static;
+      }
+    }
+
+    .about {
+      display: block;
     }
 
     .about>*,
@@ -1447,8 +1477,9 @@
       width: 100%;
       height: 116%;
       object-fit: cover;
+      object-position: 50% 30%;
       scale: 1.25;
-      filter: grayscale(1) contrast(1.05);
+      filter: saturate(0.92) contrast(1.03);
       transition: scale 1.8s var(--ease), filter 0.7s ease;
     }
 
@@ -2689,7 +2720,7 @@
     <div class="sec-head">
       <span class="sec-label mono"><b>(01)</b> Intro</span>
     </div>
-    <p class="statement" id="statement">I'm Mohamed <span class="chip-photo"><img src="photo.jpg" alt="" /></span>
+    <p class="statement" id="statement">I'm Mohamed
       — I build the <span class="hl">quiet systems</span> that connect banks and government platforms with national
       authorities, and the <span class="hl">real-time backends</span> behind Egypt's transport network.</p>
 
@@ -2867,11 +2898,6 @@
       <h2 class="sec-title reveal" data-words>Keeping the lights on<span class="o">.</span></h2>
     </div>
     <div class="about">
-      <div class="about-photo reveal" id="aboutPhoto">
-        <div class="clip"><img src="photo.jpg" alt="Portrait of Mohamed Bashir" decoding="async" data-speed="0.08" />
-        </div>
-        <span class="tag mono">Cairo, 2025</span>
-      </div>
       <div class="about-body">
         <h3 class="reveal">A backend engineer who quietly <span class="o">keeps the lights on.</span></h3>
         <p class="reveal">I'm Mohamed, a backend engineer based in Cairo with five years building production systems in C#
