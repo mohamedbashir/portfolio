@@ -80,7 +80,8 @@
     ticking = false;
     if (waiting.length) enter();
     var vh = innerHeight;
-    if (motion) {
+    if (small.matches) { hero.classList.remove('opened'); hero.style.setProperty('--p', 0); track.style.transform = ''; }   // phones: no zooming, no pinning
+    else if (motion) {
       var r = hero.getBoundingClientRect();
       if (r.bottom > -50) {
         var p = clamp(-r.top / (vh * 0.85)), e = p * p * (3 - 2 * p);
@@ -93,10 +94,8 @@
         var t = top + offs[i];
         if (t < vh * 1.2 && t > -vh * 1.6) pl.style.setProperty('--k', clamp(1 - t / vh).toFixed(3));
       });
-      if (!small.matches) {
-        var m = more.getBoundingClientRect(), q = clamp(-m.top / (m.height - vh));
-        track.style.transform = 'translate3d(' + (ar() ? 1 : -1) * q * (track.offsetWidth - root.clientWidth) + 'px,0,0)';
-      } else track.style.transform = '';
+      var m = more.getBoundingClientRect(), q = clamp(-m.top / (m.height - vh));
+      track.style.transform = 'translate3d(' + (ar() ? 1 : -1) * q * (track.offsetWidth - root.clientWidth) + 'px,0,0)';
     }
     var best = null, gap = vh * 0.4;
     rows.forEach(function (li) {
@@ -110,7 +109,11 @@
     li.addEventListener('pointerleave', function () { hovered = null; place(); });
   });
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(place); } }, { passive: true });
-  addEventListener('resize', measure);
+  var lastW = innerWidth;
+  addEventListener('resize', function () {
+    if (small.matches && innerWidth === lastW) return;   // only the address bar moved or the page was pinched
+    lastW = innerWidth; measure();
+  });
 
   /* ---------- the telegram: plain writing in, telegram style out ---------- */
   var form = $('#cform'), out = $('#sText'), prev = [];
