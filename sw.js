@@ -1,9 +1,9 @@
 /* Service worker: makes the portfolio load offline after the first visit.
    Pages use network-first (always fresh when online), static files use cache-first.
    Bump VERSION when you change files so returning visitors get the new ones. */
-var VERSION = 'v13';
+var VERSION = 'v14';
 var CACHE = 'mb-' + VERSION;
-var CORE = ['./', 'index.html', 'cv.html', '404.html', 'photo.jpg', 'assets/site.css?v=13', 'assets/site.js?v=13', 'assets/post.svg', 'favicon.svg', 'manifest.webmanifest', 'icons/icon-192.png'];
+var CORE = ['./', 'index.html', 'cv.html', '404.html', 'photo.jpg', 'assets/site.css?v=14', 'assets/site.js?v=14', 'assets/post.svg', 'favicon.svg', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));

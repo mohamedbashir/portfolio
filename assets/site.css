@@ -39,6 +39,10 @@ p{text-wrap:pretty}
 .btn:hover{background:var(--accent);color:var(--ink)}
 .side-b .btn:first-child{background:var(--accent);color:var(--ink)}
 .side-b .btn:first-child:hover{background:var(--ink);color:var(--paper)}
+/* only one rose button at a time: pointing at the CV swaps the two colours */
+.side-b:has([download]:hover) .btn:first-child,body:has(.side-b [download]:hover) #nav .go{background:var(--ink);color:var(--paper)}
+/* wide screens already have this button in the bar; phones keep it, their bar only says Menu */
+@media (min-width:821px){.side-b .btn:first-child{display:none}}
 .btn:active{transform:scale(.97)}
 .link{font-weight:500;display:inline-block;padding:6px 0;text-decoration:underline;transition:transform .25s var(--out)}
 .link:hover{transform:translateX(6px)}
