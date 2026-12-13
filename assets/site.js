@@ -130,6 +130,25 @@
     (function step(t) { var k = clamp((t - t0) / 2300); tookOff = 1 - Math.pow(1 - k, 3); flights[0].go(innerHeight); if (k < 1) requestAnimationFrame(step); })(t0);
   }
 
+  /* ---------- the pad in the corner: each question folds itself and flies to be answered ---------- */
+  var pad = $('#sheets'), sheets = $$('p', pad), thrown = 0, busy = false;
+  function deal() {
+    sheets.forEach(function (p, i) { var d = (i - thrown + sheets.length) % sheets.length; p.style.setProperty('--d', Math.min(d, 3)); p.classList.toggle('hid', d > 2); });
+  }
+  function toss() {
+    if (busy || !motion || small.matches) return;
+    var p = sheets[thrown]; busy = true; p.classList.add('folding');
+    setTimeout(function () {                                   // the pad closes up while the plane is still in the air
+      thrown = (thrown + 1) % sheets.length;
+      sheets.forEach(function (q, i) { if (q === p) return; var d = (i - thrown + sheets.length) % sheets.length; q.style.setProperty('--d', Math.min(d, 3)); q.classList.toggle('hid', d > 2); });
+      p.style.zIndex = 12;
+    }, 620);
+    setTimeout(function () { p.classList.add('hid'); p.classList.remove('folding'); p.style.zIndex = ''; deal(); busy = false; }, 2150);
+  }
+  deal();
+  pad.addEventListener('click', toss);
+  if (motion) setTimeout(function () { setInterval(function () { if (!document.hidden && scrollY < innerHeight * 0.6) toss(); }, 4200); toss(); }, 4200);
+
   /* ---------- the fold: a real paper plane in four creases, driven by reading ---------- */
   var fold = $('#fold'), F = {};
   'all l r a b c d t trail'.split(' ').forEach(function (k) { F[k] = $('.f-' + k, fold); });
@@ -157,6 +176,8 @@
   var links = $$('#nav a[href^="#"]'), spots = links.map(function (a) { return $(a.getAttribute('href')); });
   var railOn = matchMedia('(min-width:821px) and (hover:hover) and (pointer:fine)'), rail = document.createElement('div'), tag = document.createElement('span');
   var lastY = scrollY, here = -1, rw = {};
+  $$('.mark, #nav a, #menu', bar).forEach(function (el, i) { el.classList.add('lift'); el.style.setProperty('--i', i); });
+  menu.style.setProperty('--i', 2);
   rail.className = 'rail'; rail.setAttribute('aria-hidden', 'true');       // a picture of the scroll position; the links are in the menu
   var rsvg = node('svg', '', rail), way = node('path', 'way', rsvg), gone = node('path', 'trail', rsvg), kite = node('g', '', rsvg);
   [['p2', 'M0 0L-30 12L-23 0Z'], ['p3', 'M0 0L-28 3.4L-23 0Z'], ['p1', 'M0 0L-30 -12L-23 0Z']].forEach(function (f) { node('path', f[0], kite).setAttribute('d', f[1]); });
@@ -188,10 +209,11 @@
       here = now;
       links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     }
-    bar.classList.toggle('on', y > innerHeight * 0.5);
-    if (y < innerHeight * 0.5 || y < lastY - 6) bar.classList.remove('away');
-    else if (y > lastY + 2) bar.classList.add('away');
-    if (Math.abs(y - lastY) > 2) lastY = y;
+    // it leaves with the first move down from the top; further down it takes a real move of the hand, not the page settling by itself
+    if (y < 3 || y < lastY - 12) { bar.classList.remove('away'); lastY = y; }
+    else if (y > lastY + (bar.classList.contains('on') ? 24 : 2)) { bar.classList.add('away'); lastY = y; }
+    else if (bar.classList.contains('away') ? y > lastY : y < lastY) lastY = y;
+    bar.classList.toggle('on', y >= 3);
     if (!rw.len || !railOn.matches) return;
     var at = 30 + p * (rw.h - 48), l = rw.len * at / rw.end, a = way.getPointAtLength(Math.max(0, l - 5)), b = way.getPointAtLength(l);
     gone.setAttribute('stroke-dasharray', Math.max(0, l - 20).toFixed(1) + ' ' + (rw.len + 9).toFixed(0));
