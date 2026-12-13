@@ -52,6 +52,39 @@ p{text-wrap:pretty}
 .bar nav a:hover,.lang:hover{text-decoration:underline}
 .menu-btn{display:none}
 
+/* the page's own bar: leaves while reading down, returns on the way up, and underlines where you are */
+#bar{position:fixed;inset-inline-end:var(--rail,0px);transition:transform .45s var(--out),background-color .25s}
+#bar.on:not(.open){background:var(--paper);min-height:var(--barh,60px);padding-block:8px}
+#bar.away:not(.open):not(:has(:focus-visible)){transform:translateY(-102%)}
+#nav a{position:relative;white-space:nowrap}
+#nav a:hover{text-decoration:none}
+#nav a:not(.go)::after{content:"";position:absolute;inset-inline:0;bottom:3px;height:7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='7'%3E%3Cpath d='M0 3.5Q5.5-1 11 3.5T22 3.5' fill='none' stroke='%23ff3d63' stroke-width='2.6'/%3E%3C/svg%3E") 0 50% repeat-x;clip-path:inset(0 100% 0 0);transition:clip-path .45s var(--out)}
+[dir=rtl] #nav a:not(.go)::after{clip-path:inset(0 0 0 100%)}
+#nav a:not(.go):is(:hover,[aria-current])::after{clip-path:inset(0)!important}
+#nav .go{background:var(--accent);color:var(--ink);padding:10px 18px;transition:background-color .2s,color .2s}
+#nav .go:hover{background:var(--ink);color:var(--paper)}
+@media (min-width:821px) and (max-width:1240px){#nav .wide{display:none}}
+
+/* the scrollbar: the plane is the handle and the rose line is what has been read */
+html{scrollbar-color:var(--accent) var(--sand)}
+.railed{--rail:28px;scrollbar-width:none}
+.railed::-webkit-scrollbar{display:none}
+.railed body{margin-inline-end:var(--rail)}
+.rail{position:fixed;inset-block:0;inset-inline-end:0;width:28px;background:var(--sand);z-index:45;cursor:grab;touch-action:none;user-select:none;display:none}
+.railed .rail{display:block}
+.rail.drag{cursor:grabbing}
+.rail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.rail .way,.rail .trail{fill:none;stroke-width:4;stroke-linecap:round}
+.rail .way{stroke:#c9d1e3}.rail .trail{stroke:var(--accent)}
+.rail .p1{fill:var(--ink)}.rail .p2{fill:#4a5270}.rail .p3{fill:#2c3454}
+.rail a{position:absolute;inset-inline:0;height:24px;margin-top:-12px}
+.rail a::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--paper);border:3px solid #9aa5c2;box-sizing:border-box;transition:transform .25s var(--out),border-color .25s}
+.rail a.past::before{border-color:var(--accent)}
+.rail a:hover::before{transform:scale(1.5)}
+.rail span{position:absolute;inset-inline-end:34px;top:50%;translate:0 -50%;white-space:nowrap;background:var(--ink);color:var(--paper);font-size:.9375rem;font-weight:500;line-height:1;padding:9px 12px;opacity:0;visibility:hidden;transition:opacity .2s;pointer-events:none}
+.rail a:hover span,.rail.drag > span{opacity:1;visibility:visible}
+.rail.drag a span{opacity:0}
+
 /* the flight: a rose line drawn behind a paper plane. The script sizes the path to its box, so nothing is ever stretched */
 .fly{position:relative;height:clamp(190px,25vw,400px);overflow:hidden;--plane:var(--ink);--plane-2:#4a5270}
 .fly svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -211,7 +244,7 @@ fieldset{border:0;min-width:0}
 .direct{display:flex;flex-wrap:wrap;gap:8px 36px;justify-content:space-between;margin-top:clamp(36px,4vw,56px)}
 
 /* close */
-footer{background:var(--ink);color:var(--paper);padding:clamp(56px,7vw,104px) var(--m) var(--m);position:relative;z-index:2}
+footer{overflow:clip;background:var(--ink);color:var(--paper);padding:clamp(56px,7vw,104px) var(--m) var(--m);position:relative;z-index:2}
 .close-top{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(32px,5vw,80px);align-items:start}
 .close-top ul{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:flex-end}
 .bashir{font-family:'Alexandria',sans-serif;font-weight:800;color:var(--accent);font-size:min(37vw,78svh);line-height:1.28;text-align:center;display:block;margin-bottom:.13em}
@@ -220,7 +253,8 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(56px,7vw,104px) va
 /* entrances: only when script and motion are both available */
 .motion [data-in]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--out),transform .9s var(--out);transition-delay:calc(var(--i,0)*80ms)}
 .motion [data-in].in{opacity:1;transform:none}
-.motion .hero h1 .c{display:inline-block;text-align:center;backface-visibility:hidden}
+.motion .hero h1 .c{display:inline-block;transform-origin:0 100%}
+.hero h1.rising .w{clip-path:inset(-.1em -.2em -.01em)}
 html[lang=en].motion .hero h1:not(.up){opacity:0}
 html[lang=ar].motion .hero h1 .w{animation:rise .95s var(--out) both}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -231,9 +265,6 @@ h2 .wd{overflow:hidden;vertical-align:top}
 .up1{display:inline-block;translate:0 108%;rotate:5deg;transform-origin:0 100%;transition:translate .95s var(--out),rotate .95s var(--out);transition-delay:calc(var(--n)*75ms)}
 [dir=rtl] .up1{translate:0 40%;rotate:0deg;opacity:0;transition-property:translate,opacity}
 .in .up1,[dir=rtl] .in .up1{translate:0 0;rotate:0deg;opacity:1}
-.fl{display:inline-block;opacity:0}
-.in .fl{opacity:1;animation:turn .55s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--n)*26ms)}
-@keyframes turn{from{transform:perspective(500px) rotateX(-92deg)}}
 /* pictures are uncovered from alternating sides, like something passing in front of them */
 .wipe img{clip-path:inset(0 100% 0 0);transition:clip-path 1.25s var(--out)}
 .wipe.alt img{clip-path:inset(0 0 0 100%)}
@@ -256,8 +287,9 @@ h2 .wd{overflow:hidden;vertical-align:top}
   .menu-btn{display:block;font-weight:500;padding:10px 0;min-height:44px}
   .bar .btn{display:none}
   .bar.open{position:fixed;inset:0;background:var(--ink);color:var(--paper);align-items:flex-start;flex-wrap:wrap;align-content:flex-start;z-index:80}
-  .bar.open nav{display:grid;gap:6px;order:5;width:100%;margin-top:10vh}
-  .bar.open nav a{font:800 var(--head)/1.5 var(--display)}
+  .bar.open nav{display:grid;gap:6px;order:5;width:100%;margin-top:5vh}
+  .bar.open nav a{font:800 clamp(1.5rem,7.6vw,2.4rem)/1.35 var(--display);justify-self:start}
+  #nav .go{padding:8px 16px;margin-top:14px;background:var(--accent);color:var(--ink)}
   .hero{min-height:max(100svh,560px);height:auto;display:flex;flex-direction:column;padding:76px var(--m) var(--m)}
   .hero h1,[dir=rtl] .hero h1{position:relative;top:auto;inset-inline:auto;font-size:15.4vw;white-space:normal;line-height:.95}
   [dir=rtl] .hero h1{font-size:25vw;line-height:1.12}

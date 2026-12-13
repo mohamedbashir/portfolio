@@ -46,39 +46,33 @@
       w.innerHTML = w.textContent.split('').map(function (c) { return '<span class="c" data-c="' + c + '">' + c + '</span>'; }).join('');
     });
   }
-  // the name arrives like a departure board: every letter turns over a few times, then stays
+  // the name glides up out of the line it stands on, one letter after the other, while the plane passes under it
   var played = false;
-  function flip(c, left) {
-    c.textContent = left && c.getAttribute('data-c') !== 'I' ? 'ABDEHNORS'.charAt(Math.random() * 9 | 0) : c.getAttribute('data-c');
-    c.animate([{ transform: 'rotateX(-92deg)' }, { transform: 'rotateX(0)' }], { duration: left ? 95 : 420, easing: left ? 'linear' : 'cubic-bezier(.2,1.5,.4,1)' })
-      .onfinish = function () { if (left) flip(c, left - 1); };
-  }
   function board() {
     if (played) return;
     played = true;
-    var cs = $$('.c', name);
-    if (!cs.length || scrollY > innerHeight) { name.classList.add('up'); return; }
-    var size = parseFloat(getComputedStyle(name).fontSize), wide = cs.map(function (c) { return c.offsetWidth / size; });
-    cs.forEach(function (c, i) { c.style.width = wide[i] + 'em'; });
     name.classList.add('up');
-    cs.forEach(function (c, i) { flip(c, 3 + i); });
-    setTimeout(function () { cs.forEach(function (c) { c.textContent = c.getAttribute('data-c'); c.style.width = ''; }); measure(); }, 2600);
+    var cs = $$('.c', name);
+    if (!cs.length || scrollY > innerHeight) return;
+    name.classList.add('rising');
+    cs.forEach(function (c, i) {
+      c.animate([{ transform: 'translateY(112%) rotate(7deg)' }, { transform: 'none' }], { duration: 1500, delay: i * 70, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+    });
+    setTimeout(function () { name.classList.remove('rising'); }, 1500 + cs.length * 70);
   }
-  // headings rise word by word, project names turn over letter by letter (whole words in Arabic, whose letters join)
+  // headings rise word by word
   function dress() {
     if (!motion) return;
     $$('h2, main h3').forEach(function (h) {
-      var flap = h.tagName === 'H3' && !ar(), n = 0, text = h.textContent;
+      var n = 0, text = h.textContent;
       h.textContent = '';
       var say = document.createElement('span'), box = document.createElement('span');
       say.className = 'sr'; say.textContent = text; box.setAttribute('aria-hidden', 'true');
       text.split(' ').forEach(function (w, i) {
         if (i) box.appendChild(document.createTextNode(' '));
         var o = document.createElement('span'); o.className = 'wd';
-        (flap ? w.split('') : [w]).forEach(function (t) {
-          var c = document.createElement('span');
-          c.className = flap ? 'fl' : 'up1'; c.style.setProperty('--n', n++); c.textContent = t; o.appendChild(c);
-        });
+        var c = document.createElement('span');
+        c.className = 'up1'; c.style.setProperty('--n', n++); c.textContent = w; o.appendChild(c);
         box.appendChild(o);
       });
       h.appendChild(say); h.appendChild(box); h.classList.add('dressed');
@@ -94,6 +88,7 @@
     }
     if (used) name.style.fontSize = Math.min(size * room / used * 0.995, innerHeight * (ar() ? 0.3 : 0.24)) + 'px';
     flights.forEach(function (f) { f.fit(); });
+    bar.style.setProperty('--barh', small.matches ? '60px' : $('h3', plates[0]).parentNode.offsetHeight + 'px');
     var sum = 0;
     offs = plates.map(function (pl) { var o = sum; sum += pl.offsetHeight; return o; });
     place();
@@ -158,6 +153,63 @@
     F.trail.setAttribute('stroke-dasharray', shown.toFixed(1) + ' ' + (n + 50).toFixed(0));
   }
 
+  /* ---------- where you are: the bar, and the scrollbar with a plane for a handle ---------- */
+  var links = $$('#nav a[href^="#"]'), spots = links.map(function (a) { return $(a.getAttribute('href')); });
+  var railOn = matchMedia('(min-width:821px) and (hover:hover) and (pointer:fine)'), rail = document.createElement('div'), tag = document.createElement('span');
+  var lastY = scrollY, here = -1, rw = {};
+  rail.className = 'rail'; rail.setAttribute('aria-hidden', 'true');       // a picture of the scroll position; the links are in the menu
+  var rsvg = node('svg', '', rail), way = node('path', 'way', rsvg), gone = node('path', 'trail', rsvg), kite = node('g', '', rsvg);
+  [['p2', 'M0 0L-30 12L-23 0Z'], ['p3', 'M0 0L-28 3.4L-23 0Z'], ['p1', 'M0 0L-30 -12L-23 0Z']].forEach(function (f) { node('path', f[0], kite).setAttribute('d', f[1]); });
+  var ticks = links.map(function (a) {
+    var t = document.createElement('a'); t.href = a.getAttribute('href'); t.tabIndex = -1; t.draggable = false;
+    t.appendChild(document.createElement('span')); rail.appendChild(t); return t;
+  });
+  rail.appendChild(tag); document.body.appendChild(rail);
+  function trip() { return Math.max(1, root.scrollHeight - innerHeight); }
+  function fitRail() {
+    root.classList.toggle('railed', railOn.matches);
+    if (railOn.matches) {
+      var h = innerHeight, d = 'M14 0', y = 0, side = 1, step = 44;
+      while (y < h) { d += 'Q' + (14 + 9 * side) + ' ' + (y + step / 2) + ' 14 ' + (y + step); y += step; side = -side; }
+      way.setAttribute('d', d); gone.setAttribute('d', d);
+      rw = { h: h, len: way.getTotalLength(), end: y };
+      ticks.forEach(function (t, i) {
+        t.style.top = (30 + clamp((spots[i].getBoundingClientRect().top + scrollY) / trip()) * (h - 48)).toFixed(1) + 'px';
+        t.firstChild.textContent = links[i].textContent;
+      });
+    }
+    whereAmI();
+  }
+  function whereAmI() {
+    var y = scrollY, now = -1, p = clamp(y / trip());
+    spots.forEach(function (s, i) { if (s.getBoundingClientRect().top <= innerHeight * 0.45) now = i; });
+    if (p > 0.995) now = links.length - 1;
+    if (now !== here) {
+      here = now;
+      links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    bar.classList.toggle('on', y > innerHeight * 0.5);
+    if (y < innerHeight * 0.5 || y < lastY - 6) bar.classList.remove('away');
+    else if (y > lastY + 2) bar.classList.add('away');
+    if (Math.abs(y - lastY) > 2) lastY = y;
+    if (!rw.len || !railOn.matches) return;
+    var at = 30 + p * (rw.h - 48), l = rw.len * at / rw.end, a = way.getPointAtLength(Math.max(0, l - 5)), b = way.getPointAtLength(l);
+    gone.setAttribute('stroke-dasharray', Math.max(0, l - 20).toFixed(1) + ' ' + (rw.len + 9).toFixed(0));
+    kite.setAttribute('transform', 'translate(' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + ') rotate(' + (Math.atan2(b.y - a.y, b.x - a.x) * 57.2958).toFixed(1) + ')');
+    tag.style.top = b.y - 12 + 'px'; tag.textContent = now < 0 ? (ar() ? 'البداية' : 'Top') : links[now].textContent;
+    ticks.forEach(function (t) { t.classList.toggle('past', parseFloat(t.style.top) <= b.y); });
+  }
+  function grab(e) { scrollTo({ top: clamp((e.clientY - 30) / (rw.h - 48)) * trip(), behavior: 'instant' }); }
+  rail.addEventListener('pointerdown', function (e) {
+    if (e.button || e.target.closest('a')) return;
+    e.preventDefault(); rail.setPointerCapture(e.pointerId); rail.classList.add('drag'); grab(e);
+  });
+  rail.addEventListener('pointermove', function (e) { if (rail.classList.contains('drag')) grab(e); });
+  ['pointerup', 'pointercancel'].forEach(function (n) { rail.addEventListener(n, function () { rail.classList.remove('drag'); }); });
+  railOn.addEventListener('change', fitRail);
+  if (window.ResizeObserver) new ResizeObserver(fitRail).observe(document.body);
+  addEventListener('resize', fitRail);
+
   /* ---------- scroll ---------- */
   var plates = $$('.plate'), more = $('.more'), track = $('#track'), rows = $$('#questions > li'), ticking = false, hovered = null;
   var offs = [];
@@ -191,6 +243,7 @@
     ticking = false;
     if (waiting.length) enter();
     var vh = innerHeight;
+    whereAmI();
     flights.forEach(function (f) { f.go(vh); });
     if (!motion) crease(1);
     else if (small.matches) crease(clamp((vh * 0.72 - fold.getBoundingClientRect().top) / (vh * 0.62)));
@@ -203,7 +256,7 @@
         if (t < vh * 1.2 && t > -vh * 1.6) pl.style.setProperty('--k', clamp(1 - t / vh).toFixed(3));
       });
       var m = more.getBoundingClientRect(), q = clamp(-m.top / (m.height - vh));
-      track.style.transform = 'translate3d(' + (ar() ? 1 : -1) * q * (track.offsetWidth - root.clientWidth) + 'px,0,0)';
+      track.style.transform = 'translate3d(' + (ar() ? 1 : -1) * q * (track.offsetWidth - document.body.clientWidth) + 'px,0,0)';
     }
     if (waiting.length) enter();                               // again, now that the cards have moved
     var best = null, gap = vh * 0.4;
