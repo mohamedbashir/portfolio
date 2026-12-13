@@ -1422,17 +1422,13 @@
             <div class="xp-company">The Egyptian Credit Bureau S.A.E · iScore <span class="loc">Cairo, Egypt</span>
             </div>
             <ul class="xp-bullets">
-              <li><strong>Digital Egypt Platform:</strong> built the full credit score inquiry flow: the service receives
-                a citizen's request from the national portal, checks it against iScore, and returns the result
-                securely.</li>
-              <li><strong>NID — National ID Data Service:</strong> built APIs that let banks and subscribed institutions
-                get verified citizen data by National ID, through an integration with the Ministry of Interior.</li>
-              <li><strong>PPO — Criminal Status Inquiry:</strong> built backend services and APIs that return a person's
-                criminal status through an integration with the Egyptian Public Prosecution.</li>
-              <li><strong>DVS — Document Verification Service:</strong> integrated with the Administrative Control
-                Authority to verify driver licenses, birth certificates, vehicle data, and water / electricity meters.</li>
-              <li><strong>GAFI:</strong> built APIs for company incorporation and bank certificate registration, including
-                the data model, validation rules, and lookup by Request ID or Certificate ID.</li>
+              <li><strong>Credit score inquiry:</strong> built the end-to-end flow for the Digital Egypt portal: validates citizen identity and permissions, queries the iScore credit engine and returns encrypted results.</li>
+              <li><strong>Returned cheques:</strong> built APIs to track and query returned cheques across Egyptian banks, for both the iScore portal and the Digital Egypt portal.</li>
+              <li><strong>Financial claims and alimony:</strong> integrated with the government-to-government network and the Administrative Control Authority to support bank credit risk assessment.</li>
+              <li><strong>Document and utility verification:</strong> built APIs that verify driver's licenses, birth certificates, vehicle data, and electricity and water meters, and return a citizen's linked records by National ID.</li>
+              <li><strong>National ID verification:</strong> built real-time APIs that let banks verify citizen records with the Ministry of Interior.</li>
+              <li><strong>Criminal status inquiry:</strong> integrated with the Public Prosecution to answer automated inquiries from subscribed institutions.</li>
+              <li><strong>Company incorporation and bank certificates:</strong> designed the data model, validation rules and APIs with the investment authority (GAFI).</li>
             </ul>
             <div class="xp-tags">
               <span class="xp-tag">.NET 8</span><span class="xp-tag">ASP.NET Core Web API</span><span class="xp-tag">EF
@@ -1443,16 +1439,15 @@
 
           <article class="xp-item">
             <div class="xp-row">
-              <div class="xp-title">Backend Developer</div>
+              <div class="xp-title">Backend Developer (.NET)</div>
               <div class="xp-period">Sep 2021 — Nov 2025</div>
             </div>
             <div class="xp-company">Transport Information Technology · TransIT <span class="loc">Nasr City, Egypt</span>
             </div>
             <ul class="xp-bullets">
-              <li>Built the backends of 6 production systems for a company associated with the Egyptian Ministry of
-                Transport, covering transportation, government and commercial clients (listed below).</li>
-              <li>Worked on real-time updates with SignalR / WebSockets, JWT login and permissions, payment gateway and
-                tax authority integrations, and software that controls physical gate hardware.</li>
+              <li>Improved API speed and capacity by tuning .NET code and SQL queries.</li>
+              <li>Strengthened testing and automated releases with CI/CD pipelines.</li>
+              <li>Built 9 production systems for transport and government clients (listed below).</li>
             </ul>
             <div class="xp-tags">
               <span class="xp-tag">.NET 6</span><span class="xp-tag">ASP.NET Core</span><span
@@ -1469,76 +1464,84 @@
 
           <article class="proj-item">
             <div class="proj-row">
-              <div class="proj-title"><a
-                  href="https://play.google.com/store/apps/details?id=com.capitalTaxiApp&amp;pcampaignid=web_share"
-                  target="_blank" rel="noopener">Capital Taxi — Ride-Hailing Platform</a></div>
-              <div class="proj-stack">SignalR · WebSockets · JWT</div>
+              <div class="proj-title"><a href="https://play.google.com/store/apps/details?id=com.capitalTaxiApp&amp;pcampaignid=web_share" target="_blank" rel="noopener">Capital Taxi — Ride-Hailing</a></div>
+              <div class="proj-stack">SignalR · NetTopologySuite</div>
             </div>
             <ul class="xp-bullets">
-              <li>Built live driver location tracking, driver availability, and selection of the nearest drivers by zone.</li>
-              <li>Built driver–passenger matching, the full trip flow (request → accept → track → complete), and
-                configurable fare pricing.</li>
+              <li>Built live GPS driver tracking, zone fencing, nearest-driver matching, the full trip lifecycle and automated fares.</li>
             </ul>
           </article>
 
           <article class="proj-item">
             <div class="proj-row">
-              <div class="proj-title">Baghdadi Toll Station — Toll &amp; Gate Management</div>
-              <div class="proj-stack">Roads &amp; Bridges Authority</div>
+              <div class="proj-title">Baghdadi Toll Station</div>
+              <div class="proj-stack">Django · C# · RFID</div>
             </div>
             <ul class="xp-bullets">
-              <li>Built the backend for vehicle subscriptions and toll collection.</li>
-              <li>Connected the system to vehicle tag readers and gate barriers, so subscribed vehicles are identified
-                and the gate opens automatically.</li>
-              <li>Built the payment flow: choose the vehicle type, calculate the fee, issue a ticket, and take
-                payment.</li>
-              <li>Integrated Epson printers to print receipts.</li>
+              <li>Built the backend in Django and a C# background service that syncs vehicle subscriptions with the station controllers.</li>
+              <li>Integrated RFID readers, license plate cameras, access controllers, cashier screens, receipt printers and gate barriers.</li>
+              <li>Built a manager dashboard with role permissions and daily and per-shift collection reports.</li>
             </ul>
           </article>
 
           <article class="proj-item">
             <div class="proj-row">
-              <div class="proj-title"><a href="https://abelatrains.com/#/" target="_blank" rel="noopener">Abela —
-                  Sleeping Train Reservations</a></div>
+              <div class="proj-title"><a href="https://abelatrains.com/#/" target="_blank" rel="noopener">Abela Sleeping Trains</a></div>
               <div class="proj-stack">Django · .NET · Crystal Reports</div>
             </div>
             <ul class="xp-bullets">
-              <li>Built the cabin booking backend in Django, the National Bank of Egypt payment gateway, and the Egyptian
-                Tax Authority (ETA) integration in .NET.</li>
-              <li>Built a separate reporting system with ASP.NET Web Forms and Crystal Reports.</li>
+              <li>Built cabin booking in Django, and a reporting portal with Web Forms, Crystal Reports and stored procedures.</li>
+              <li>Integrated the National Bank of Egypt payment gateway and the Egyptian Tax Authority in .NET.</li>
             </ul>
           </article>
 
           <article class="proj-item">
             <div class="proj-row">
-              <div class="proj-title">BRT — Bus Rapid Transit</div>
+              <div class="proj-title">Call Center Train Ticketing</div>
+              <div class="proj-stack">Fawry · Webhook · SMS</div>
+            </div>
+            <ul class="xp-bullets">
+              <li>Built remote seat booking by reference number: a Fawry payment webhook confirms the ticket and sends it by SMS.</li>
+            </ul>
+          </article>
+
+          <article class="proj-item">
+            <div class="proj-row">
+              <div class="proj-title">Bus Rapid Transit (BRT)</div>
               <div class="proj-stack">ASP.NET Core · SQL Server</div>
             </div>
             <ul class="xp-bullets">
-              <li>Built trip booking, ticket purchase and ticket checks before boarding, across many stations and routes.
-              </li>
+              <li>Built the ticketing and reservation backend, with fares calculated by the number of stations traveled.</li>
             </ul>
           </article>
 
           <article class="proj-item">
             <div class="proj-row">
-              <div class="proj-title">Advertising Permits Management System</div>
+              <div class="proj-title">Ticket Vending Machine</div>
+              <div class="proj-stack">.NET Desktop · POS</div>
+            </div>
+            <ul class="xp-bullets">
+              <li>Built a self-service kiosk app for railway stations: route selection, card payment and ticket printing.</li>
+            </ul>
+          </article>
+
+          <article class="proj-item">
+            <div class="proj-row">
+              <div class="proj-title">Outdoor Advertising Permits</div>
               <div class="proj-stack">Roads &amp; Bridges Authority</div>
             </div>
             <ul class="xp-bullets">
-              <li>Built permit approval and renewal, with prices set by location / zone and type of advertisement.</li>
+              <li>Built workflows for requests, pricing, field inspection, full or installment payments, and renewals.</li>
             </ul>
           </article>
 
           <article class="proj-item">
             <div class="proj-row">
-              <div class="proj-title"><a href="https://www.mot.gov.eg/Home" target="_blank" rel="noopener">Ministry of
-                  Transport Website</a></div>
+              <div class="proj-title"><a href="https://www.mot.gov.eg/Home" target="_blank" rel="noopener">Ministry of Transport</a> &amp; Egyptian National Railways</div>
               <div class="proj-stack">ASP.NET · CMS</div>
             </div>
             <ul class="xp-bullets">
-              <li>Built the backend and admin dashboard used to publish news and content on the ministry's public
-                website.</li>
+              <li>Built public portals and admin dashboards for publishing, users and role permissions.</li>
             </ul>
           </article>
         </section>
@@ -1551,10 +1554,8 @@
         <!-- PROFILE -->
         <section class="cv-section profile">
           <h2 class="cv-section-title">Profile</h2>
-          <p>Backend engineer with <strong>5 years</strong> of experience in C# and .NET. I build APIs and integrations
-            for banks and government bodies, and real-time backends for transportation apps.</p>
-          <p>I work with SQL Server, Oracle and EF Core in production, including systems on private, restricted
-            networks.</p>
+          <p>Senior backend engineer with <strong>5 years</strong> of experience in C# and .NET, and <strong>15+</strong> production systems and integrations for the financial, transport and public sectors.</p>
+          <p>I build secure REST APIs that connect Egyptian banks and the Digital Egypt Platform with national authorities, plus real-time ride-hailing, ticketing and toll systems.</p>
         </section>
 
         <!-- SKILLS -->
@@ -1563,35 +1564,27 @@
 
           <div class="skills-group">
             <div class="skills-label">Backend</div>
-            <div class="skills-list">C# · .NET 8 · .NET 6 · .NET Framework · ASP.NET Core Web API · ASP.NET Web API ·
-              REST APIs · Dependency Injection</div>
+            <div class="skills-list">C# · .NET 8 · .NET 6 · .NET Framework · ASP.NET Core Web API · REST APIs · LINQ · SignalR · WebSockets</div>
           </div>
           <div class="skills-group">
             <div class="skills-label">Data</div>
-            <div class="skills-list">SQL Server · Oracle · Entity Framework Core · relational design · entity modeling ·
-              validation</div>
+            <div class="skills-list">SQL Server · Oracle · EF Core · Stored Procedures · Query Optimization · Database Design</div>
           </div>
           <div class="skills-group">
-            <div class="skills-label">Security</div>
-            <div class="skills-list">JWT authentication · authorization</div>
+            <div class="skills-label">Architecture</div>
+            <div class="skills-list">Clean Architecture · Repository · Unit of Work · Dependency Injection · SOLID · OOP</div>
           </div>
           <div class="skills-group">
-            <div class="skills-label">Real-Time &amp; Geospatial</div>
-            <div class="skills-list">SignalR · WebSockets · NetTopologySuite · location-based services</div>
+            <div class="skills-label">Security &amp; Integration</div>
+            <div class="skills-list">JWT · RBAC · Mutual TLS · Payload Encryption · Webhooks · Payment Gateways · Government APIs</div>
           </div>
           <div class="skills-group">
-            <div class="skills-label">Integration</div>
-            <div class="skills-list">Government platforms · financial institutions · payment gateways · third-party APIs
-              · hardware / software</div>
+            <div class="skills-label">DevOps &amp; Testing</div>
+            <div class="skills-list">Docker · Azure · AWS · CI/CD · Unit Testing · Git · Agile/Scrum</div>
           </div>
           <div class="skills-group">
-            <div class="skills-label">Libraries &amp; Tools</div>
-            <div class="skills-list">AutoMapper · Firebase · ImageSharp · Crystal Reports · ASP.NET Web Forms · Git
-            </div>
-          </div>
-          <div class="skills-group">
-            <div class="skills-label">Additional</div>
-            <div class="skills-list">Python · Django · Flask · Angular</div>
+            <div class="skills-label">Also Used</div>
+            <div class="skills-list">Python · Django · Angular · NetTopologySuite · Crystal Reports</div>
           </div>
         </section>
 
