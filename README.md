@@ -8,7 +8,7 @@ Live: _add your GitHub Pages URL here once deployed_
 
 Static site. Pure HTML, CSS and vanilla JavaScript. No build step, no dependencies.
 
-- `index.html` holds the page and both languages: English in the markup, Arabic in `data-ar` attributes
+- `index.html` holds the page and both languages: English in the markup, Arabic in `data-ar` attributes. The Arabic button is hidden for now: remove `hidden` from `#lang` in `index.html` to bring it back, or open `?lang=ar`
 - `assets/site.css` and `assets/site.js` hold the design and the behaviour
 - The idea: *Bashir* is Arabic for the one who brings good news. A telegram the Egyptian government sent from Cairo in 1929 gives the site its colours (form paper, telegraph blue, signal orange) and its contact form, which rewrites your message as a telegram
 - Type: **Unbounded** (display), **Onest** (text), **Alexandria** (Arabic)

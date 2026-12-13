@@ -9,8 +9,8 @@
 <script>
 (function(){var r=document.documentElement;r.classList.add('js');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion');
-try{var q=/[?&]lang=(ar|en)/.exec(location.search);if(q)localStorage.setItem('lang',q[1]);
-if(localStorage.getItem('lang')==='ar'){r.lang='ar';r.dir='rtl'}}catch(e){}})();
+try{var q=/[?&]lang=(ar|en)/.exec(location.search);
+if(q&&q[1]==='ar'){r.lang='ar';r.dir='rtl'}}catch(e){}})();
 </script>
 <meta property="og:type" content="website" />
   <meta property="og:title" content="Mohamed Bashir — Senior .NET Backend Engineer" />
@@ -34,7 +34,7 @@ if(localStorage.getItem('lang')==='ar'){r.lang='ar';r.dir='rtl'}}catch(e){}})();
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Onest:wght@400;500&family=Alexandria:wght@400;500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=7">
 
 </head>
 <body>
@@ -48,7 +48,7 @@ if(localStorage.getItem('lang')==='ar'){r.lang='ar';r.dir='rtl'}}catch(e){}})();
 <a href="cv.html" data-ar="السيرة الذاتية">CV</a>
 <a href="#contact" data-ar="تواصل">Contact</a>
 </nav>
-<button type="button" class="lang" id="lang" lang="ar">العربية</button>
+<button type="button" class="lang" id="lang" lang="ar" hidden>العربية</button>
 <button type="button" class="menu-btn" id="menu" aria-expanded="false" aria-controls="nav" data-ar="القائمة">Menu</button>
 </header>
 
@@ -140,7 +140,7 @@ if(localStorage.getItem('lang')==='ar'){r.lang='ar';r.dir='rtl'}}catch(e){}})();
 <div class="portrait crop" data-in><img class="bw" src="photo.jpg" width="500" height="500" alt="Mohamed Bashir" data-ar-alt="محمد بشير" loading="lazy" decoding="async"></div>
 <div class="col">
 <div>
-<h2 id="h-me" data-in data-ar="محمد، من القاهرة">Mohamed, based in Cairo</h2>
+<h2 id="h-me" data-in data-ar="محمد، من القاهرة">Mohamed, working in Cairo</h2>
 <p class="lead" data-in data-ar="أهتم بالتفاصيل التي لا يراها أحد: endpoints واضحة، ونماذج بيانات متينة، وتحقق دقيق من المدخلات. الإجابة يجب أن تكون صحيحة في كل مرة.">I care about the unglamorous parts: clean endpoints, solid data models, careful validation. The answer has to be right every time.</p>
 <div class="ways">
 <p data-in data-ar="أكتب كودًا يفهمه المطور التالي بسرعة. الأسماء الواضحة والبنية البسيطة قبل الحيل الذكية.">I write code the next developer can understand quickly. Clear names and a simple structure come before clever tricks.</p>
@@ -174,7 +174,8 @@ if(localStorage.getItem('lang')==='ar'){r.lang='ar';r.dir='rtl'}}catch(e){}})();
 <h2 id="h-send" data-in data-ar="أرسل لي برقية">Send me a telegram</h2>
 <p class="lead" data-in style="--i:1" data-ar="أرحب بفرص الـ Backend، عن بُعد أو بنظام هجين، بعقد أو بدوام كامل. اكتب بطريقتك العادية وسيتولى النموذج الباقي.">I am open to backend roles, remote or hybrid, contract or full-time. Write normally and the form will do the rest.</p>
 </div>
-<div class="desk">
+<div class="desk" data-in>
+<div class="slip-head"><b data-ar="إلى: بشير، القاهرة">To: Bashir, Cairo</b><span id="sFrom"></span></div>
 <form id="cform" novalidate>
 <fieldset><legend data-ar="بخصوص ماذا؟">What is it about?</legend><div class="pick">
 <label><input type="radio" name="topic" value="Full-time role" checked><span data-ar="وظيفة بدوام كامل">A full-time role</span></label>
@@ -189,8 +190,8 @@ if(localStorage.getItem('lang')==='ar'){r.lang='ar';r.dir='rtl'}}catch(e){}})();
 <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="form-foot"><button class="btn" id="cbtn" data-ar="أرسل البرقية">Send the telegram</button><p id="cstatus" role="status"></p></div>
 </form>
-<div class="slip" data-ui data-in>
-<div class="slip-head"><b data-ar="إلى: بشير، القاهرة">To: Bashir, Cairo</b><span id="sFrom"></span></div>
+<div class="slip" data-ui>
+<p class="slip-title" id="sTitle">For example</p>
 <output class="big" id="sText" for="f-msg" aria-live="off">Backend role open STOP Can we talk STOP</output>
 <dl class="slip-foot">
 <div><dt data-ar="الكلمات">Words</dt><dd id="sWords">0</dd></div>
@@ -217,6 +218,6 @@ if(localStorage.getItem('lang')==='ar'){r.lang='ar';r.dir='rtl'}}catch(e){}})();
 <details><summary data-ar="مصادر الصور">Picture credits</summary><p class="credits" dir="ltr" lang="en"><a href="https://commons.wikimedia.org/w/index.php?curid=199344527">“Platform 1 at dawn at Ramses Station, Cairo”</a> by Slyronit, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=199344531">“Talgo train to Alexandria at Ramses Station, Cairo”</a> by Slyronit, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=21895438">“Ramses Station, Cairo 02”</a> by Faris knight, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=38374011">“Taxi in Cairo, Egypt O (9198220399)”</a> by someone10x, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=191251937">“Cairo Ring Road in Giza, Egypt”</a> by Quintin Soloviev, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=21735560">“Public Bus, Cairo 01”</a> by Faris knight, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=113220973">“Cairo bus ticket December 2021”</a> by Marsupium, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/">CC0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=42497183">“The Mogamma Cairo in May 2015”</a> by MusikAnimal, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=17493042">“Cairo 6th October Bridge”</a> by Al Jazeera English, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Eastern_Telegraph_Company_telegram_Cairo_to_Paris_Egyptian_Government_Education_Department_1929.JPG">“Eastern Telegraph Company telegram Cairo to Paris Egyptian Government Education Department, 1929”</a> by the Eastern Telegraph Company, <a href="https://creativecommons.org/publicdomain/mark/1.0/">public domain</a>; <a href="https://commons.wikimedia.org/wiki/File:Flickr_-_Gaspa_-_Cairo,_traffico_notturno.jpg">“Flickr - Gaspa - Cairo, traffico notturno”</a> by Francesco Gasparetti from Senigallia, Italy, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=16297670">“Egypt ENR EMD G22W AC 02”</a> by Ad Meskens, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Flickr_-_Daveness_98_-_Egyptian_billboard.jpg">“Flickr - Daveness 98 - Egyptian billboard”</a> by David Evers from Amsterdam, Netherlands, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>. All via Wikimedia Commons.</p></details>
 <div class="legal"><span>© 2026 Mohamed Bashir</span><a href="#top" data-ar="العودة للأعلى">Back to top</a></div>
 </footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=7"></script>
 </body>
 </html>

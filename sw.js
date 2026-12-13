@@ -1,9 +1,9 @@
 /* Service worker: makes the portfolio load offline after the first visit.
    Pages use network-first (always fresh when online), static files use cache-first.
    Bump VERSION when you change files so returning visitors get the new ones. */
-var VERSION = 'v6';
+var VERSION = 'v7';
 var CACHE = 'mb-' + VERSION;
-var CORE = ['./', 'index.html', 'cv.html', '404.html', 'photo.jpg', 'assets/site.css', 'assets/site.js', 'assets/platform.webp', 'favicon.svg', 'manifest.webmanifest', 'icons/icon-192.png'];
+var CORE = ['./', 'index.html', 'cv.html', '404.html', 'photo.jpg', 'assets/site.css?v=7', 'assets/site.js?v=7', 'assets/platform.webp', 'favicon.svg', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
@@ -21,7 +21,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   // only same-origin files, Google Fonts and the Lenis script; never APIs (GitHub stats, forms, analytics)
   var cacheable = url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) || url.hostname === 'unpkg.com';
-  if (!cacheable) return;
+  if (!cacheable || /\.pdf$/.test(url.pathname)) return;   // downloads always go straight to the network
 
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(function (res) {

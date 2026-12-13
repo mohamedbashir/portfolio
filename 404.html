@@ -33,7 +33,7 @@ h1{font:800 clamp(2rem,8.4vw,9rem)/1 'Unbounded','Alexandria',sans-serif;letter-
   var local = !/github\.io$/.test(location.hostname);
   if (local) ['home1', 'home2'].forEach(function (i) { document.getElementById(i).href = '/'; });
   try {
-    if (localStorage.getItem('lang') !== 'ar') return;
+    if (!/[?&]lang=ar/.test(location.search)) return;
     document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl';
     document.getElementById('h').textContent = 'العنوان غير معروف';
     document.getElementById('p').textContent = 'تعذّر تسليم هذه الصفحة. ربما نُقلت، أو أن في الرابط خطأ.';

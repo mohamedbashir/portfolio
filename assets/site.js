@@ -22,7 +22,6 @@
   }
   $('#lang').addEventListener('click', function () {
     var l = ar() ? 'en' : 'ar';
-    try { localStorage.setItem('lang', l); } catch (e) { }
     if (bar.classList.contains('open')) toggle(false);
     setLang(l);
   });
@@ -142,8 +141,10 @@
     });
     prev = shown;
     var n = shown.join(' ').length;
-    out.style.fontSize = 'clamp(' + (n < 70 ? 1.625 : 1.25) + 'rem,' + (n < 70 ? 3.7 : n < 110 ? 3 : n < 190 ? 2.3 : 1.7) + 'vw,' + (n < 70 ? 3.5 : n < 110 ? 2.75 : 2) + 'rem)';
-    $('#sWords').textContent = raw ? total : 0;
+    out.style.fontSize = 'clamp(' + (n < 70 ? 1.5 : 1.125) + 'rem,' + (n < 70 ? 3 : n < 110 ? 2.4 : n < 190 ? 1.9 : 1.4) + 'vw,' + (n < 70 ? 3 : n < 110 ? 2.4 : 1.8) + 'rem)';
+    $('#sWords').textContent = total;
+    $('#sTitle').textContent = raw ? (ar() ? 'هكذا ستصل' : 'How it will arrive') : (ar() ? 'مثال' : 'For example');
+    out.classList.toggle('sample', !raw);
     form.elements.message.placeholder = sample;
     var who = form.elements.name.value.trim();
     $('#sFrom').textContent = who ? (ar() ? 'من: ' : 'From: ') + who : '';

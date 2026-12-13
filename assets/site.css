@@ -15,6 +15,7 @@
 }
 html{background:var(--orange);color:var(--ink);font:400 var(--body)/1.5 var(--text);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{overflow-x:clip}
+[hidden]{display:none!important}
 img{display:block;max-width:100%;height:auto}
 .bw{filter:grayscale(1) contrast(1.12)}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}
@@ -64,6 +65,7 @@ p{text-wrap:pretty}
 .role{font-size:clamp(1.375rem,2.6vw,2.6rem);line-height:1.08;letter-spacing:-.02em;font-weight:500}
 .opened .side{visibility:hidden}
 .say{position:absolute;z-index:3;bottom:var(--m);inset-inline:var(--m);display:flex;justify-content:space-between;align-items:end;gap:40px;color:var(--paper);opacity:var(--s,0);transform:translateY(calc((1 - var(--s,0))*40px))}
+.say{pointer-events:none}
 .say .lead{max-width:24em;font-size:clamp(1.375rem,1rem + 1.6vw,2.25rem);line-height:1.2}
 .say .small{flex:none}
 .motion .hero{height:250svh}
@@ -145,36 +147,45 @@ html:not(.motion) .card{width:auto}
 .tools div + div{margin-top:14px}
 .ways{display:grid;gap:18px}
 
-/* send a telegram */
-.send{background:var(--orange);padding:clamp(72px,9vw,140px) var(--m) clamp(48px,5vw,80px);position:relative;z-index:2}
-.send-top{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(32px,5vw,80px);align-items:end;margin-bottom:clamp(36px,5vw,72px)}
-.desk{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,4vw,64px);align-items:stretch}
-form{display:grid;gap:22px;align-content:start;position:relative}
+/* send a telegram: one sheet, writing on one half, the wire copy on the other */
+.send{--pad:clamp(20px,2.8vw,46px);background:var(--orange);padding:clamp(72px,9vw,140px) var(--m) clamp(48px,5vw,80px);position:relative;z-index:2}
+.send-top{display:grid;grid-template-columns:1fr 1fr;align-items:end;margin-bottom:clamp(32px,4vw,60px)}
+.send-top .lead{padding-inline-start:var(--pad)}
+.desk{display:grid;grid-template-columns:1fr 1fr;background:var(--paper)}
+.slip-head{grid-column:1/-1;background:var(--ink);color:var(--paper);padding:18px var(--pad);display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;overflow-wrap:anywhere}
+.slip-head b{font-weight:500}
+form{display:grid;gap:24px;grid-template-rows:auto 1fr;position:relative;padding:var(--pad)}
 label,legend{font-weight:500;display:block;margin-bottom:8px}
 fieldset{border:0;min-width:0}
-.field input,.field textarea{width:100%;background:var(--paper);padding:15px 16px;min-height:54px;transition:background-color .2s}
-.field textarea{min-height:150px;resize:vertical;display:block}
-.field ::placeholder{color:#47536b;opacity:1}
-.field input:hover,.field textarea:hover,.field input:focus,.field textarea:focus{background:#fff}
-.field :focus-visible,.pick :focus-visible + span{outline:3px solid var(--ink);outline-offset:2px}
-.err{display:block;margin-top:8px;font-weight:500}
+.field{display:flex;flex-direction:column;min-width:0}
+.field input,.field textarea{width:100%;background:#fff;padding:15px 16px;min-height:54px;border:2px solid #78849a;transition:border-color .2s}
+.field textarea{min-height:170px;flex:1;resize:vertical;display:block}
+.field ::placeholder{color:#56627a;opacity:1}
+.field input:hover,.field textarea:hover{border-color:var(--ink)}
+.field input:focus,.field textarea:focus{border-color:var(--ink);outline:2px solid var(--ink);outline-offset:0}
+.field [aria-invalid=true]{border-color:var(--orange)}
+.pick :focus-visible + span{outline:3px solid var(--orange);outline-offset:2px}
+.err{display:block;margin-top:8px;font-weight:500;font-size:var(--small)}
 .err:empty{display:none}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
 .pick label{margin:0;position:relative;cursor:pointer}
 .pick input{position:absolute;opacity:0;inset:0}
-.pick span{display:block;padding:12px 18px;background:#ff7d45;transition:background-color .2s,color .2s}
-.pick span:hover{background:var(--paper)}
+.pick span{display:block;padding:12px 16px;background:var(--paper-2);transition:background-color .2s,color .2s}
+.pick span:hover{background:#fff}
 .pick input:checked + span{background:var(--ink);color:var(--paper)}
 .hp{position:absolute;inset-inline-start:0;width:1px;height:1px;clip-path:inset(50%)}
-.form-foot{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
-.slip{background:var(--paper);display:grid;grid-template-rows:auto 1fr auto;min-height:clamp(420px,40vw,600px)}
-.slip-head{background:var(--ink);color:var(--paper);padding:18px 28px;display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;overflow-wrap:anywhere}
-.slip-head b{font-weight:500}
-.slip .big{padding:28px;align-self:center;overflow-wrap:anywhere;text-wrap:wrap;line-height:1.1}
+.form-foot{display:grid;gap:14px}
+.form-foot .btn{width:100%;min-height:60px}
+.form-foot .btn:hover{background:var(--orange);color:var(--ink)}
+.form-foot p:empty{display:none}
+.slip{background:var(--paper-2);padding:var(--pad);display:grid;grid-template-rows:auto 1fr auto;gap:24px;min-width:0}
+.slip-title{font-weight:500}
+.slip .big{align-self:center;overflow-wrap:anywhere;text-wrap:wrap;line-height:1.12}
+.slip .big.sample{color:#56627a}
 .slip .big[dir=rtl]{line-height:1.4;letter-spacing:0}
 .slip .big span{display:inline-block}
-.slip-foot{background:var(--paper-2);padding:18px 28px;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:20px;font-variant-numeric:tabular-nums}
+.slip-foot{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:20px;font-variant-numeric:tabular-nums}
 .slip-foot dt{font-size:var(--small)}
 .slip-foot dd{font-weight:500}
 .direct{display:flex;flex-wrap:wrap;gap:8px 36px;justify-content:space-between;margin-top:clamp(36px,4vw,56px)}
@@ -238,9 +249,9 @@ summary:hover{text-decoration:underline}
   .card .crop{aspect-ratio:4/3}
   .card > div:last-child{grid-template-columns:1fr;gap:12px;padding:22px;align-items:start}
   .path li,.tools div{grid-template-columns:1fr}
-  .slip{min-height:380px}
-  .slip .big{padding:24px 20px}
-  .slip-head,.slip-foot{padding:16px 20px}
+  .send-top{gap:20px}
+  .send-top .lead{padding:0}
+  .slip{min-height:320px}
   .close-top ul{justify-content:flex-start}
   .credits{columns:1}
   .bashir{font-size:38vw}
