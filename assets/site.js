@@ -65,7 +65,7 @@
   }
 
   /* ---------- scroll ---------- */
-  var plates = $$('.plate'), more = $('.more'), track = $('#track'), rows = $$('#questions li'), ticking = false, hovered = null;
+  var plates = $$('.plate'), more = $('.more'), track = $('#track'), rows = $$('#questions > li'), ticking = false, hovered = null;
   var offs = [];
   // entrances: anything that has reached the screen, or has been scrolled past, is shown
   var waiting = $$('[data-in]');
