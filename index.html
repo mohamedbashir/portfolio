@@ -553,7 +553,8 @@
       }
     }
 
-    @media (max-width: 370px) {
+    /* no room next to the colour picker; the floating contact button stays */
+    @media (max-width: 440px) {
       .nav-right .btn {
         display: none;
       }
@@ -1666,7 +1667,7 @@
     }
 
     .term .k {
-      color: #FF8A57;
+      color: var(--accent-soft);
     }
 
     .term .s {
@@ -1770,7 +1771,7 @@
     }
 
     .t-out a {
-      color: #FF8A57;
+      color: var(--accent-soft);
       border-bottom: 1px solid rgba(255, 138, 87, 0.4);
     }
 
@@ -3651,6 +3652,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="accents.css" />
+  <script src="accent.js"></script>
 </head>
 
 <body>
@@ -3687,6 +3690,7 @@
           </svg><span class="kbd-label">Ctrl K</span>
         </button>
         <button type="button" id="langBtn" class="icon-btn lang-btn" lang="ar" aria-label="التبديل إلى العربية">ع</button>
+        <span class="acc"><button type="button" id="accentBtn" class="icon-btn" aria-label="Change accent colour"><span class="acc-dot" aria-hidden="true"></span></button></span>
         <button type="button" id="themeToggle" class="icon-btn theme-toggle" aria-label="Toggle dark mode"
           title="Toggle theme">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
@@ -5143,6 +5147,7 @@
           { g: 'Actions', ic: I.doc, t: 'View CV', s: 'Open the web résumé', k: 'resume', hint: '↵', run: function () { location.href = 'cv.html'; } },
           { g: 'Actions', ic: I.down, t: 'Download CV', s: 'Two-page PDF', k: 'resume pdf print', hint: '↵', run: function () { window.__site.downloadCV(); } },
           { g: 'Actions', ic: I.sun, t: 'Switch theme', s: 'Light ↔ dark', k: 'dark light mode toggle', hint: '↵', run: function () { var b = document.getElementById('themeToggle'); if (b) b.click(); } },
+          { g: 'Actions', ic: I.sun, t: 'Change colour', s: 'Next accent colour', k: 'color accent orange blue green violet pink', hint: '↵', run: function () { window.__accent.next(); } },
           { g: 'Actions', ic: I.up, t: 'Back to top', s: 'Scroll to the start', k: 'top home', hint: '↵', run: function () { var l = window.__site && window.__site.lenis; l ? l.scrollTo(0) : scrollTo({ top: 0, behavior: 'smooth' }); } },
           { g: 'Elsewhere', ic: I.ext, t: 'LinkedIn', s: 'linkedin.com/in/mohamed-basher', k: 'social', hint: '↗', run: function () { open('https://linkedin.com/in/mohamed-basher', '_blank', 'noopener'); } },
           { g: 'Elsewhere', ic: I.ext, t: 'GitHub', s: 'github.com/mohamedbashir', k: 'code repos social', hint: '↗', run: function () { open('https://github.com/mohamedbashir', '_blank', 'noopener'); } },
@@ -5161,6 +5166,7 @@
             'About': ['نبذة', 'من أنا'],
             'Experience': ['الخبرة', 'iScore · TransIT'],
             'Education': ['التعليم', 'الشهادة واللغات'],
+            'Change colour': ['تغيير اللون', 'اللون التالي للموقع'],
             'Contact': ['تواصل', 'راسلني'],
             'Copy email': ['نسخ الإيميل', EMAIL],
             'View CV': ['السيرة الذاتية', 'عرض النسخة على الويب'],
@@ -5321,8 +5327,8 @@
               ['backend', 'C#, .NET 8 / 6, ASP.NET Core Web API, REST, DI'],
               ['data', 'SQL Server, Oracle, Entity Framework Core'],
               ['real-time', 'SignalR, WebSockets, NetTopologySuite'],
-              ['security', 'JWT, role-based access (RBAC), mutual TLS, payload encryption'],
-              ['devops', 'Docker, Azure, AWS, CI/CD, unit testing'],
+              ['security', 'JWT, role-based access (RBAC), payload encryption'],
+              ['delivery', 'CI/CD, unit testing, Git'],
               ['integration', 'government platforms, payment gateways, hardware'],
               ['also', 'Python, Django, Flask, Angular, Git']
             ]);
@@ -5368,6 +5374,12 @@
             if (want && want !== 'light' && want !== 'dark') return { err: true, out: 'usage: theme <span class="dim">light | dark</span>' };
             if (!want || want !== cur) { var b = document.getElementById('themeToggle'); if (b) b.click(); }
             return 'Theme: ' + (want || (cur === 'dark' ? 'light' : 'dark'));
+          } },
+          color: { d: 'change the accent colour', a: '<name>', run: function (args) {
+            var names = window.__accent.list.map(function (a) { return a.id; }), want = (args[0] || '').toLowerCase();
+            if (names.indexOf(want) < 0) return { err: true, out: 'usage: color <span class="dim">' + names.join(' | ') + '</span>' };
+            window.__accent.set(want);
+            return 'Accent: ' + want;
           } },
           ls: { d: 'list files', run: function () { return Object.keys(FILES).map(function (f) { return /\/$/.test(f) ? '<b>' + f + '</b>' : f; }).join('   '); } },
           cat: { d: 'print a file', a: '<file>', run: function (args) {

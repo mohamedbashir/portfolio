@@ -1352,6 +1352,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="accents.css" />
+  <script src="accent.js"></script>
 </head>
 
 <body>
@@ -1360,8 +1362,9 @@
 
   <!-- TOOLBAR (hidden in print) -->
   <nav class="toolbar" aria-label="Document actions">
-    <a href="index.html" class="back" aria-label="Back to portfolio">Back to portfolio</a>
+    <a href="index.html" class="back" aria-label="Back to portfolio">Back<span class="wide"> to portfolio</span></a>
     <div class="toolbar-right">
+      <span class="acc"><button type="button" id="accentBtn" class="theme-toggle" aria-label="Change accent colour"><span class="acc-dot" aria-hidden="true"></span></button></span>
       <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1576,11 +1579,11 @@
           </div>
           <div class="skills-group">
             <div class="skills-label">Security &amp; Integration</div>
-            <div class="skills-list">JWT · RBAC · Mutual TLS · Payload Encryption · Webhooks · Payment Gateways · Government APIs</div>
+            <div class="skills-list">JWT · RBAC · Payload Encryption · Webhooks · Payment Gateways · Government APIs</div>
           </div>
           <div class="skills-group">
-            <div class="skills-label">DevOps &amp; Testing</div>
-            <div class="skills-list">Docker · Azure · AWS · CI/CD · Unit Testing · Git · Agile/Scrum</div>
+            <div class="skills-label">Testing &amp; Delivery</div>
+            <div class="skills-list">CI/CD · Unit Testing · Git · Agile/Scrum</div>
           </div>
           <div class="skills-group">
             <div class="skills-label">Also Used</div>

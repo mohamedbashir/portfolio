@@ -1,0 +1,45 @@
+/* Accent colours. Orange is the default and lives in each page's :root.
+   Mid-tone on purpose: dark text on the accent and the accent on paper both stay readable. */
+:root { --accent-soft: #FF8A57; }
+
+@media screen {
+  html[data-accent="blue"]   { --accent: #2F7BFF; --accent-3: #2F7BFF; --accent-rgb: 47, 123, 255;  --accent-soft: #7FB0FF; }
+  html[data-accent="green"]  { --accent: #00934F; --accent-3: #00934F; --accent-rgb: 0, 147, 79;    --accent-soft: #4FD693; }
+  html[data-accent="violet"] { --accent: #8F5BFF; --accent-3: #8F5BFF; --accent-rgb: 143, 91, 255;  --accent-soft: #BBA0FF; }
+  html[data-accent="pink"]   { --accent: #F0307A; --accent-3: #F0307A; --accent-rgb: 240, 48, 122;  --accent-soft: #FF8AB5; }
+
+  html[data-accent="blue"][data-theme="dark"]   { --accent: #5B9BFF; --accent-3: #5B9BFF; --accent-rgb: 91, 155, 255; }
+  html[data-accent="green"][data-theme="dark"]  { --accent: #1FC274; --accent-3: #1FC274; --accent-rgb: 31, 194, 116; }
+  html[data-accent="violet"][data-theme="dark"] { --accent: #A682FF; --accent-3: #A682FF; --accent-rgb: 166, 130, 255; }
+  html[data-accent="pink"][data-theme="dark"]   { --accent: #FF5C98; --accent-3: #FF5C98; --accent-rgb: 255, 92, 152; }
+}
+
+/* Picker */
+.acc { position: relative; display: inline-flex; }
+.acc-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); display: block; }
+.acc-pop {
+  position: absolute; top: calc(100% + 12px); left: 50%; z-index: 60;
+  display: flex; gap: 4px; padding: 8px; border-radius: 100px;
+  background: var(--card, var(--paper)); border: 1px solid var(--line, var(--border));
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.45);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -6px);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s;
+}
+.acc.open .acc-pop { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.acc .acc-pop button {
+  width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none;
+  display: grid; place-items: center; cursor: pointer;
+}
+.acc .acc-pop button::before {
+  content: ''; width: 22px; height: 22px; border-radius: 50%; background: var(--c);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.acc .acc-pop button:hover::before { transform: scale(1.15); }
+.acc .acc-pop button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink, var(--text)); }
+@media (prefers-reduced-motion: reduce) { .acc-pop, .acc .acc-pop button::before { transition: none; } }
+@media (max-width: 440px) {
+  .toolbar .back .wide { display: none; }
+  .nav .acc-pop { left: auto; inset-inline-end: -42px; transform: translateY(-6px); }
+  .nav .acc.open .acc-pop { transform: none; }
+}
+@media print { .acc { display: none; } }
