@@ -1,8 +1,8 @@
 /* Bashir: the one who brings the news.
-   Quiet grounds (off-white, sand, bottle green) and one loud note: yellow marks the one thing to look at. */
+   A white sheet, ink, and one rose line: the path of a paper plane that carries the message down the page. */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --ink:#0d2a1c; --paper:#f7f7f7; --sand:#e3d9ca; --accent:#f6e016;
+  --ink:#141a2e; --paper:#ffffff; --sand:#e9edf5; --accent:#ff3d63; --blush:#ffc6d2;
   --m:clamp(20px,2.3vw,36px);
   --gap:clamp(88px,11vw,170px);
   --small:clamp(.875rem,.86rem + .08vw,.9375rem);
@@ -17,7 +17,9 @@ html{background:var(--paper);color:var(--ink);font:400 var(--body)/1.5 var(--tex
 body{overflow-x:clip}
 [hidden]{display:none!important}
 img{display:block;max-width:100%;height:auto}
-.bw{filter:grayscale(1) contrast(1.12)}
+/* the portrait file is 500px square: it is never shown larger than it can stay sharp */
+.face{filter:brightness(1.1)}
+.me .portrait,.cv-id .face{border-radius:36px}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}
 button,input,textarea{font:inherit;color:inherit;border:0;border-radius:0;background:none}
 button{cursor:pointer}
@@ -50,38 +52,38 @@ p{text-wrap:pretty}
 .bar nav a:hover,.lang:hover{text-decoration:underline}
 .menu-btn{display:none}
 
-/* hero: Ramses Station, with its real platform cut out of the photograph. The page's own ground takes its place,
-   the name stands on it, and scrolling gives the platform back. --p runs 0 to 1. */
-.hero{--foot:0px;--p:0;--q:calc(1 - var(--p));--nb:calc(var(--m) + 8vw);--h:max(63.3vw,100svh);--w:calc(var(--h)*1.5815);position:relative;background:var(--paper)}
-.stage{position:relative;height:calc(100svh + var(--foot));min-height:560px;overflow:hidden}
-.view{position:absolute;inset:calc(72px*var(--q)) 0 0;overflow:hidden}
-.view img{position:absolute;bottom:0;left:calc((100vw - var(--w))/2);width:var(--w);height:var(--h);max-width:none;transform:translateY(calc(var(--nb)*var(--q)*-1));clip-path:polygon(0 0,100% 0,100% calc(74% + 26%*var(--p)),67% calc(58.5% + 41.5%*var(--p)),28% 100%,0 100%)}
-.view::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:calc(.5*var(--s,0))}
-.hero h1{position:absolute;z-index:3;bottom:calc(var(--m) + var(--foot));inset-inline:var(--m);font-size:7.7vw;line-height:.85;white-space:nowrap;transform:translateY(calc((var(--nb) + 40px)*var(--p)))}
+/* the flight: a rose line drawn behind a paper plane. The script sizes the path to its box, so nothing is ever stretched */
+.fly{position:relative;height:clamp(190px,25vw,400px);overflow:hidden;--plane:var(--ink);--plane-2:#4a5270}
+.fly svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fly .trail{fill:none;stroke:var(--accent);stroke-width:clamp(9px,1.1vw,18px)}
+.fly .p1{fill:var(--plane)}.fly .p2{fill:var(--plane-2)}.fly .p3{fill:var(--plane-3,#2c3454)}
+.on-ink .fly{--plane:#fff;--plane-2:#9aa5c2;--plane-3:#dfe5f0}
+.fly.on-mist{background:var(--sand);margin-bottom:calc(clamp(72px,9vw,140px)*-.7);z-index:3}
+.fly.on-paper{background:var(--paper);z-index:3;pointer-events:none;margin-bottom:calc(var(--gap)*-.5)}
+
+/* hero: the name, and the plane coming in under it */
+.hero{position:relative;height:100svh;min-height:600px;background:var(--paper);overflow:hidden}
+.hero .fly{position:absolute;inset:0;height:auto}
+.hero h1{position:absolute;z-index:3;top:88px;inset-inline:var(--m);font-size:7.7vw;line-height:.95;white-space:nowrap}
 .hero h1 .w{display:inline-block;white-space:nowrap}
 .hero h1 .w + .w{margin-inline-start:.02em}
-[dir=rtl] .hero h1{line-height:1.3;font-size:11vw;bottom:calc(var(--foot) + 1.2vw)}
-.side{position:absolute;z-index:3;bottom:calc(var(--nb) + 12px);opacity:calc(1 - var(--p)*7)}
-.side-a{left:54vw;width:24vw}
-.side-b{right:var(--m);width:max(15vw,188px);display:grid;gap:10px}
+[dir=rtl] .hero h1{line-height:1.3;top:64px}
+[dir=rtl] .hero .fly{top:14svh}
+.side{position:absolute;z-index:3;bottom:var(--m)}
+.side-a{inset-inline-start:var(--m);width:clamp(200px,20.5vw,360px)}
+.side-b{inset-inline-end:var(--m);width:max(16vw,220px);display:grid;gap:10px}
 .side-a p + p{margin-top:14px}
 .role{font-size:clamp(1.375rem,2.2vw,2.6rem);line-height:1.08;letter-spacing:-.02em;font-weight:500}
-.opened .side{visibility:hidden}
-.say{position:absolute;z-index:3;bottom:var(--m);inset-inline:var(--m);display:flex;justify-content:space-between;align-items:end;gap:40px;color:var(--paper);opacity:var(--s,0);transform:translateY(calc((1 - var(--s,0))*40px))}
-.say{pointer-events:none}
-.say-m{display:none}
-.say .lead{max-width:24em;font-size:clamp(1.375rem,1rem + 1.6vw,2.25rem);line-height:1.2}
-.say .small{flex:none}
-.motion .hero{height:220svh}
-.motion .stage{position:sticky;top:0}
-html:not(.motion) .hero{--foot:150px}
-html:not(.motion) .say{opacity:1;transform:none;color:var(--ink)}
 
-/* the 1929 telegram */
+/* a question on a sheet of paper, folded into a plane as the section is read */
 .wire{background:var(--paper);padding:var(--gap) var(--m);display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,7vw,120px);align-items:start;position:relative;z-index:2}
 .wire figure{position:sticky;top:28px}
-.wire figure img{width:auto;max-width:100%;max-height:calc(100svh - 120px)}
-.wire figcaption{margin-top:14px}
+.fold{background:var(--blush);overflow:hidden}
+.fold svg{display:block;width:100%;max-height:calc(100svh - 56px)}
+.f-l,.f-r{fill:#fff}.f-a{fill:#dfe5f0}.f-b{fill:#eef1f6}.f-c{fill:#c3cbdf}.f-d{fill:#dfe5f0}
+.f-trail{stroke:var(--accent);stroke-width:16}
+.f-t{font:800 23px var(--display);letter-spacing:-.03em;fill:var(--ink);text-transform:uppercase}
+[dir=rtl] .f-t{letter-spacing:0;font-size:27px}
 .wire .steps{display:grid;gap:clamp(36px,4vw,60px)}
 .nums{display:grid;gap:clamp(28px,3vw,44px)}
 .nums div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
@@ -89,7 +91,7 @@ html:not(.motion) .say{opacity:1;transform:none;color:var(--ink)}
 .nums dd{font-family:var(--display);font-weight:800;font-size:clamp(4rem,10.5vw,10rem);line-height:.8;letter-spacing:-.05em}
 
 /* seven questions */
-.ask{background:var(--ink);color:var(--paper);padding:var(--gap) 0 clamp(40px,4vw,64px);position:relative;z-index:2}
+.ask{background:var(--ink);color:var(--paper);padding:0 0 clamp(40px,4vw,64px);position:relative;z-index:2}
 .ask-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);padding:0 var(--m);align-items:end;margin-bottom:clamp(40px,6vw,88px)}
 .ask-top .lead{margin-top:28px;max-width:30em}
 .crop{overflow:hidden}
@@ -132,10 +134,8 @@ h4{font-size:var(--small);font-weight:500;margin-bottom:6px}
 .plate .foot,.card .foot{grid-column:1/-1}
 [dir=rtl] .plate .about{padding-inline:clamp(20px,2.4vw,36px) var(--m)}
 
-/* four more, crossing Cairo at night */
-.more{background:var(--ink);color:var(--paper);position:relative;z-index:2}
-.more .held{position:absolute;inset:0}
-.more .held img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.62)}
+/* four more, crossing a field of rose */
+.more{background:var(--accent);color:var(--ink);position:relative;z-index:2}
 .more-stage{position:relative;padding:clamp(32px,4vw,56px) 0}
 .more h2{position:relative;padding:0 var(--m);margin-bottom:clamp(24px,3vw,44px)}
 .track{position:relative;display:flex;gap:clamp(20px,2.6vw,40px);padding:0 var(--m);width:max-content}
@@ -153,7 +153,7 @@ html:not(.motion) .track{display:grid;grid-template-columns:1fr 1fr;width:auto}
 html:not(.motion) .card{width:auto}
 
 /* about */
-.me{background:var(--paper);padding:var(--gap) var(--m) clamp(64px,7vw,110px);display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,104px);align-items:start;position:relative;z-index:2}
+.me{background:var(--paper);padding:var(--gap) var(--m) clamp(64px,7vw,110px);display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,104px);align-items:start;position:relative;z-index:2;grid-template-columns:min(300px,28vw) 1fr}
 .me .portrait{position:sticky;top:28px;aspect-ratio:4/5;max-height:calc(100svh - 56px);width:100%}
 .me .portrait img{object-position:38% 30%}
 .me .col{display:grid;gap:clamp(48px,6vw,88px)}
@@ -165,9 +165,11 @@ html:not(.motion) .card{width:auto}
 .tools div + div{margin-top:14px}
 .ways{display:grid;gap:18px}
 
-/* send a telegram: one sheet, writing on one half, the wire copy on the other */
+/* send a message: the plane lands on the sheet; writing on one half, the message as it will read on the other */
+.send .fly{height:clamp(110px,13vw,200px);margin-inline:calc(var(--m)*-1);margin-block:24px -8px;z-index:3;pointer-events:none}
+.send .fly{overflow:visible}
 .send{--pad:clamp(20px,2.8vw,46px);background:var(--sand);padding:clamp(72px,9vw,140px) var(--m) clamp(48px,5vw,80px);position:relative;z-index:2}
-.send-top{display:grid;grid-template-columns:1fr 1fr;align-items:end;margin-bottom:clamp(32px,4vw,60px)}
+.send-top{display:grid;grid-template-columns:1fr 1fr;align-items:end;margin-bottom:0}
 .send-top .lead{padding-inline-start:var(--pad)}
 .desk{display:grid;grid-template-columns:1fr 1fr;background:var(--paper)}
 .slip-head{grid-column:1/-1;background:var(--ink);color:var(--paper);padding:18px var(--pad);display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;overflow-wrap:anywhere}
@@ -176,9 +178,9 @@ form{display:grid;gap:24px;grid-template-rows:auto 1fr;position:relative;padding
 label,legend{font-weight:500;display:block;margin-bottom:8px}
 fieldset{border:0;min-width:0}
 .field{display:flex;flex-direction:column;min-width:0}
-.field input,.field textarea{width:100%;background:#fff;padding:15px 16px;min-height:54px;border:2px solid #7a877e;transition:border-color .2s}
+.field input,.field textarea{width:100%;background:#fff;padding:15px 16px;min-height:54px;border:2px solid #7d86a0;transition:border-color .2s}
 .field textarea{min-height:170px;flex:1;resize:vertical;display:block}
-.field ::placeholder{color:#55635a;opacity:1}
+.field ::placeholder{color:#59627c;opacity:1}
 .field input:hover,.field textarea:hover{border-color:var(--ink)}
 .field input:focus,.field textarea:focus{border-color:var(--ink);outline:2px solid var(--ink);outline-offset:0}
 .field [aria-invalid=true]{border-color:#b3261e}
@@ -200,7 +202,7 @@ fieldset{border:0;min-width:0}
 .slip{background:var(--accent);padding:var(--pad);display:grid;grid-template-rows:auto 1fr auto;gap:24px;min-width:0}
 .slip-title{font-weight:500}
 .slip .big{align-self:center;overflow-wrap:anywhere;text-wrap:wrap;line-height:1.12}
-.slip .big.sample{color:#55635a}
+.slip .big.sample{color:var(--ink)}
 .slip .big[dir=rtl]{line-height:1.4;letter-spacing:0}
 .slip .big span{display:inline-block}
 .slip-foot{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:20px;font-variant-numeric:tabular-nums}
@@ -213,13 +215,8 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(56px,7vw,104px) va
 .close-top{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(32px,5vw,80px);align-items:start}
 .close-top ul{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:flex-end}
 .bashir{font-family:'Alexandria',sans-serif;font-weight:800;color:var(--accent);font-size:min(37vw,78svh);line-height:1.28;text-align:center;display:block;margin-bottom:.13em}
-.credits{font-size:var(--small);columns:3;column-gap:clamp(28px,3vw,56px)}
-summary{font-size:var(--small);font-weight:500;cursor:pointer;padding:12px 0;width:max-content}
-summary:hover{text-decoration:underline}
-.credits{padding-top:8px}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-size:var(--small)}
 
-@keyframes arrive{from{translate:13% 0}}
 /* entrances: only when script and motion are both available */
 .motion [data-in]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--out),transform .9s var(--out);transition-delay:calc(var(--i,0)*80ms)}
 .motion [data-in].in{opacity:1;transform:none}
@@ -240,8 +237,7 @@ h2 .wd{overflow:hidden;vertical-align:top}
 /* pictures are uncovered from alternating sides, like something passing in front of them */
 .wipe img{clip-path:inset(0 100% 0 0);transition:clip-path 1.25s var(--out)}
 .wipe.alt img{clip-path:inset(0 0 0 100%)}
-.wire .wipe img{clip-path:inset(0 0 100% 0);transition-duration:1.7s}
-.wipe.in img,.wire .wipe.in img{clip-path:inset(0)}
+.wipe.in img{clip-path:inset(0)}
 .card.come{opacity:0;translate:0 70px;rotate:4deg;transition:translate 1s var(--out),rotate 1s var(--out),opacity .5s}
 .card.come:nth-child(even){rotate:-4deg}
 .card.come.in,.card.come.in:nth-child(even){opacity:1;translate:0 0;rotate:0deg}
@@ -251,8 +247,6 @@ h2 .wd{overflow:hidden;vertical-align:top}
 .bashir.come{opacity:0;translate:0 22%;transition:translate 1.4s var(--out),opacity .7s}
 .bashir.come.in{opacity:1;translate:0 0}
 @keyframes rise{from{transform:translateY(60%);opacity:0}}
-.motion .view img{animation:floor 1.3s .15s var(--out) backwards}
-@keyframes floor{from{clip-path:polygon(0 0,100% 0,100% 100%,67% 100%,28% 100%,0 100%)}}
 .motion .side{animation:stand .7s .75s var(--out) backwards}
 @keyframes stand{from{opacity:0;translate:0 20px}}
 .motion .slip .big span.new{animation:rise .4s var(--out)}
@@ -264,26 +258,20 @@ h2 .wd{overflow:hidden;vertical-align:top}
   .bar.open{position:fixed;inset:0;background:var(--ink);color:var(--paper);align-items:flex-start;flex-wrap:wrap;align-content:flex-start;z-index:80}
   .bar.open nav{display:grid;gap:6px;order:5;width:100%;margin-top:10vh}
   .bar.open nav a{font:800 var(--head)/1.5 var(--display)}
-  /* phone hero: the real platform of Ramses Station is cut out of the photograph, and the page's own ground takes its place */
-  .hero,.motion .hero,html:not(.motion) .hero{--h:clamp(90vw,62svh,133vw);--w:calc(var(--h)*1.5815);--foot:0px;height:auto}
-  .stage,.motion .stage{position:relative;height:auto;min-height:max(100svh,560px);display:flex;flex-direction:column;padding:72px var(--m) var(--m)}
-  .view{position:relative;inset:auto;order:0;flex:1 0 190px;margin-inline:calc(var(--m)*-1);clip-path:none;overflow:hidden}
-  .view img,.motion .view img{position:absolute;bottom:0;left:calc(var(--w)*-.28);width:var(--w);height:var(--h);max-width:none;transform:translateX(calc(var(--go,0)*9%));will-change:auto;clip-path:polygon(0 0,100% 0,100% 74%,67% 58.5%,28% 100%,0 100%);animation:arrive 1.5s var(--out)}
-  .motion .side{animation:none}
-  .view::after{display:none}
-  .side-a{display:contents}
-  .side-a .role{order:1;width:50vw;margin-left:auto;height:0;display:flex;align-items:flex-end;font-size:clamp(1.25rem,5.6vw,2.6rem)}
-  .hero h1,[dir=rtl] .hero h1{position:relative;order:2;bottom:auto;line-height:.95;inset-inline:auto;font-size:15.4vw;white-space:normal;transform:none;margin-top:16px}
+  .hero{min-height:max(100svh,560px);height:auto;display:flex;flex-direction:column;padding:76px var(--m) var(--m)}
+  .hero h1,[dir=rtl] .hero h1{position:relative;top:auto;inset-inline:auto;font-size:15.4vw;white-space:normal;line-height:.95}
   [dir=rtl] .hero h1{font-size:25vw;line-height:1.12}
   .hero h1 .w{display:block;width:max-content}
-  .side-a .role + p{order:3;margin-top:14px}
-  .side-b{order:4;position:static;width:auto;opacity:1;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-  .side-b .btn{padding:12px 8px}
-  .say{display:none}
-  .say-m{display:block;background:var(--ink);color:var(--paper);padding:56px var(--m)}
+  .side{position:relative;bottom:auto;inset-inline:auto;width:auto}
+  .side-a{margin-top:auto;padding-top:300px}
+  .side-a .role{font-size:clamp(1.375rem,6vw,2.6rem)}
+  .side-a p + p{margin-top:10px}
+  .side-b{grid-template-columns:1fr 1fr;margin-top:18px}
+  .side-b .btn{padding:12px 6px}
+  .ask-top{padding-top:20px}
   .wire,.ask-top,.move-top,.me,.send-top,.desk,.close-top{grid-template-columns:minmax(0,1fr)}
   .wire figure,.me .portrait{position:static}
-  .wire figure img{max-height:none;width:100%}
+  .me .portrait,.cv-id .face{width:220px!important;border-radius:28px}
   .nums div{grid-template-columns:1fr;gap:12px}
   .nums dt{padding:0}
   .svc{grid-template-columns:minmax(0,1fr)}
@@ -298,13 +286,11 @@ h2 .wd{overflow:hidden;vertical-align:top}
   .motion .more-stage{position:relative;height:auto;display:block;overflow:visible;overflow-x:clip;padding:72px 0}
   .track,html:not(.motion) .track{display:grid;grid-template-columns:minmax(0,1fr);width:auto;gap:24px}
   .card{width:auto;min-height:0}
-  .more .held img{position:sticky;top:0;height:100vh}
   .path li,.tools div{grid-template-columns:1fr}
   .send-top{gap:20px}
   .send-top .lead{padding:0}
   .slip{min-height:320px}
   .close-top ul{justify-content:flex-start}
-  .credits{columns:1}
   .bashir{font-size:38vw}
 }
 @media (min-width:821px) and (max-height:820px){.plate .about{font-size:1rem;padding-block:18px;gap:16px 24px}}

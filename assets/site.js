@@ -9,7 +9,7 @@
   /* ---------- language: English lives in the markup, Arabic in data-ar ---------- */
   var items = $$('[data-ar]').map(function (el) { return { el: el, en: el.innerHTML, ar: el.getAttribute('data-ar') }; });
   var alts = $$('[data-ar-alt]').map(function (el) { return { el: el, en: el.alt, ar: el.getAttribute('data-ar-alt') }; });
-  var title = { en: document.title, ar: 'محمد بشير، مهندس Backend أول في القاهرة' };
+  var title = { en: document.title, ar: 'محمد بشير، مهندس Backend أول' };
   function setLang(l) {
     root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
     document.title = title[l];
@@ -37,8 +37,8 @@
   $$('a', bar).forEach(function (a) { a.addEventListener('click', function () { if (bar.classList.contains('open')) toggle(false); }); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('open')) { toggle(false); menu.focus(); } });
 
-  /* ---------- hero: the name fills the width, the station stands on it ---------- */
-  var hero = $('.hero'), stage = $('.stage'), name = $('#name');
+  /* ---------- hero: the name fills the width ---------- */
+  var hero = $('.hero'), name = $('#name');
   var small = matchMedia('(max-width:820px)');
   function splitName() {
     if (!motion || ar()) return;              // Arabic letters join, so the name is never split
@@ -46,7 +46,7 @@
       w.innerHTML = w.textContent.split('').map(function (c) { return '<span class="c" data-c="' + c + '">' + c + '</span>'; }).join('');
     });
   }
-  // the name arrives the way a train does on a station board: every letter turns over a few times, then stays
+  // the name arrives like a departure board: every letter turns over a few times, then stays
   var played = false;
   function flip(c, left) {
     c.textContent = left && c.getAttribute('data-c') !== 'I' ? 'ABDEHNORS'.charAt(Math.random() * 9 | 0) : c.getAttribute('data-c');
@@ -62,7 +62,7 @@
     cs.forEach(function (c, i) { c.style.width = wide[i] + 'em'; });
     name.classList.add('up');
     cs.forEach(function (c, i) { flip(c, 3 + i); });
-    setTimeout(function () { cs.forEach(function (c) { c.textContent = c.getAttribute('data-c'); c.style.width = ''; }); }, 2600);
+    setTimeout(function () { cs.forEach(function (c) { c.textContent = c.getAttribute('data-c'); c.style.width = ''; }); measure(); }, 2600);
   }
   // headings rise word by word, project names turn over letter by letter (whole words in Arabic, whose letters join)
   function dress() {
@@ -93,10 +93,69 @@
       used = Math.max(a.right, b.right) - Math.min(a.left, b.left);
     }
     if (used) name.style.fontSize = Math.min(size * room / used * 0.995, innerHeight * (ar() ? 0.3 : 0.24)) + 'px';
-    hero.style.setProperty('--nb', (stage.offsetHeight - name.offsetTop + (ar() ? 0 : 18)) + 'px');   // the photograph ends just above the name
+    flights.forEach(function (f) { f.fit(); });
     var sum = 0;
     offs = plates.map(function (pl) { var o = sum; sum += pl.offsetHeight; return o; });
     place();
+  }
+
+  /* ---------- the flight: each .fly box holds a piece of the route; the plane draws the line behind it ---------- */
+  var NS = 'http://www.w3.org/2000/svg', tookOff = motion ? 0 : 1;
+  function node(tag, cls, to) { var n = document.createElementNS(NS, tag); n.setAttribute('class', cls); to.appendChild(n); return n; }
+  function Flight(box) {
+    var kind = box.getAttribute('data-fly'), svg = node('svg', '', box), trail = node('path', 'trail', svg), plane = node('g', 'plane', svg), len = 0, size = 1;
+    [['p2', 'M0 0L-120 46L-92 0Z'], ['p3', 'M0 0L-112 13L-92 0Z'], ['p1', 'M0 0L-120 -46L-92 0Z']].forEach(function (f) { node('path', f[0], plane).setAttribute('d', f[1]); });
+    this.fit = function () {
+      var src = box.getAttribute(small.matches ? 'data-m' : 'data-d').match(/^(\S+) (\S+) (.*)$/), w = box.clientWidth, h = box.clientHeight, i = 0;
+      trail.setAttribute('d', src[3].replace(/-?\d+(\.\d+)?/g, function (v) { var x = i++ % 2 === 0; return x ? (ar() ? w - v * w / src[1] : v * w / src[1]).toFixed(1) : (v * h / src[2]).toFixed(1); }));
+      len = trail.getTotalLength(); size = small.matches ? 0.62 : Math.max(0.8, Math.min(1.5, w / 1200)) * (kind === 'hero' ? 1 : 0.8);
+      this.at(this.t || 0);
+    };
+    this.at = function (t) {
+      this.t = t;
+      var l = len * t, a = trail.getPointAtLength(Math.max(0, l - 8)), b = trail.getPointAtLength(Math.max(8, l)), back = Math.max(0, l - 80 * size);
+      trail.setAttribute('stroke-dasharray', back.toFixed(1) + ' ' + (len + 99).toFixed(0));
+      plane.setAttribute('transform', 'translate(' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + ') rotate(' + (Math.atan2(b.y - a.y, b.x - a.x) * 57.2958).toFixed(1) + ') scale(' + size.toFixed(2) + (ar() ? ' -' : ' ') + size.toFixed(2) + ')');
+    };
+    this.go = function (vh) {
+      if (kind === 'hero') {                                   // it waits in front of the name, and leaves with the first scroll
+        var stop = small.matches ? 0.83 : 0.845;
+        if (scrollY < vh * 1.3) this.at(motion ? stop * tookOff + (1 - stop) * tookOff * clamp(scrollY / (vh * 0.65)) : stop);
+        return;
+      }
+      if (!motion) { this.at(kind === 'land' ? 1 : 0.62); return; }
+      var r = box.getBoundingClientRect();
+      if (r.top > vh * 1.1 || r.bottom < -vh * 0.1) { if (r.top > vh && this.t) this.at(0); return; }
+      this.at(kind === 'land' ? clamp((vh * 0.95 - r.top) / (vh * 0.6)) : clamp((vh * 0.96 - r.top) / (vh * 0.78 + r.height * 0.3)));
+    };
+  }
+  var flights = $$('.fly').map(function (b) { return new Flight(b); });
+  function takeOff() {
+    var t0 = performance.now();
+    (function step(t) { var k = clamp((t - t0) / 2300); tookOff = 1 - Math.pow(1 - k, 3); flights[0].go(innerHeight); if (k < 1) requestAnimationFrame(step); })(t0);
+  }
+
+  /* ---------- the fold: a real paper plane in four creases, driven by reading ---------- */
+  var fold = $('#fold'), F = {};
+  'all l r a b c d t trail'.split(' ').forEach(function (k) { F[k] = $('.f-' + k, fold); });
+  function tri(pts, side) { return 'M' + pts.map(function (p) { return (p[0] * side).toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + 'Z'; }
+  function mix(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; }
+  function ease(k) { return k * k * (3 - 2 * k); }
+  function crease(p) {
+    var one = ease(clamp(p / 0.3)), two = ease(clamp((p - 0.3) / 0.28)), fly = ease(clamp((p - 0.6) / 0.4));
+    var wing = [-150, 162], side = two > 0 ? mix([-150, -50], wing, Math.min(1, two * 2)) : [-150, -50 - 150 * (1 - Math.min(1, one * 2))];
+    var sheet = [[0, -200], side, [-150, 200], [0, 200]];
+    if (two > 0.5) sheet = [[0, -200], wing, [-150, 200], [0, 200]];
+    var nose = mix([-150, -200], [0, -50], one), inner = mix([-150, -50], [0, 12], two);
+    var flapA = two > 0 ? [[0, -200], mix([-150, -50], [0, 12], two), mix([0, -50], [0, 12], two)] : [[0, -200], [-150, -50], nose];
+    var flapB = two > 0 ? [[0, -200], wing, inner] : [[0, -200], [0, -200], [0, -200]];
+    [['l', sheet, 1], ['r', sheet, -1], ['a', flapA, 1], ['b', flapA, -1], ['c', flapB, 1], ['d', flapB, -1]].forEach(function (x) { F[x[0]].setAttribute('d', tri(x[1], x[2])); });
+    F.t.style.opacity = 1 - clamp((p - 0.12) / 0.3);
+    var flip = ar() ? -1 : 1;
+    F.all.setAttribute('transform', 'translate(' + 62 * fly * flip + ' ' + -70 * fly + ') rotate(' + 48 * fly * flip + ') scale(' + (1 - 0.36 * fly).toFixed(3) + ' ' + (1 - 0.1 * fly).toFixed(3) + ')');
+    F.trail.setAttribute('d', 'M' + -300 * flip + ' 240C' + -190 * flip + ' 150 ' + -60 * flip + ' 170 ' + -40 * flip + ' 230S' + -130 * flip + ' 300 ' + -140 * flip + ' 220S' + -90 * flip + ' 90 ' + -50 * flip + ' 30');
+    var n = F.trail.getTotalLength(), shown = n * clamp((fly - 0.35) / 0.65);
+    F.trail.setAttribute('stroke-dasharray', shown.toFixed(1) + ' ' + (n + 50).toFixed(0));
   }
 
   /* ---------- scroll ---------- */
@@ -104,7 +163,7 @@
   var offs = [];
   // entrances: anything that has reached the screen, or has been scrolled past, is shown
   if (motion) {
-    $$('.crop, .wire figure').forEach(function (c, i) { c.classList.add('wipe'); if (i % 2) c.classList.add('alt'); });
+    $$('.crop').forEach(function (c, i) { c.classList.add('wipe'); if (i % 2) c.classList.add('alt'); });
     $$('.card, .tags, .bashir').forEach(function (c) { c.classList.add('come'); });
   }
   var waiting = $$('[data-in], .wipe, .come, h2, main h3');
@@ -132,16 +191,12 @@
     ticking = false;
     if (waiting.length) enter();
     var vh = innerHeight;
-    if (small.matches) { hero.classList.remove('opened'); hero.style.setProperty('--p', 0); track.style.transform = '';
-      if (motion) hero.style.setProperty('--go', clamp(scrollY / stage.offsetHeight).toFixed(4)); }   // phones: no zooming, no pinning
+    flights.forEach(function (f) { f.go(vh); });
+    if (!motion) crease(1);
+    else if (small.matches) crease(clamp((vh * 0.72 - fold.getBoundingClientRect().top) / (vh * 0.62)));
+    else { var fw = fold.parentNode.getBoundingClientRect(); crease(clamp((vh * 0.36 - fw.top) / (vh * 0.36 + Math.max(0, fw.height - vh * 0.85)))); }
+    if (small.matches) track.style.transform = '';             // phones: no pinning
     else if (motion) {
-      var r = hero.getBoundingClientRect();
-      if (r.bottom > -50) {
-        var p = clamp(-r.top / (vh * 0.85)), e = p * p * (3 - 2 * p);
-        hero.style.setProperty('--p', e.toFixed(4));
-        hero.style.setProperty('--s', clamp((-r.top - vh * 0.8) / (vh * 0.3)).toFixed(3));
-        hero.classList.toggle('opened', p > 0.3);
-      }
       var top = plates[0].parentNode.getBoundingClientRect().top;
       plates.forEach(function (pl, i) {
         var t = top + offs[i];
@@ -150,6 +205,7 @@
       var m = more.getBoundingClientRect(), q = clamp(-m.top / (m.height - vh));
       track.style.transform = 'translate3d(' + (ar() ? 1 : -1) * q * (track.offsetWidth - root.clientWidth) + 'px,0,0)';
     }
+    if (waiting.length) enter();                               // again, now that the cards have moved
     var best = null, gap = vh * 0.4;
     rows.forEach(function (li) {
       var b = li.getBoundingClientRect(), g = Math.abs(b.top + b.height / 2 - vh / 2);
@@ -168,23 +224,17 @@
     lastW = innerWidth; measure();
   });
 
-  /* ---------- the telegram: plain writing in, telegram style out ---------- */
+  /* ---------- the message, shown large as it is written ---------- */
   var form = $('#cform'), out = $('#sText'), prev = [];
   var EXAMPLE = {
-    en: { 'Full-time role': 'Backend role open. Can we talk?', 'Contract / freelance': 'System to build. Are you free?', 'Something else': 'Saw your work. Had to write.' },
+    en: { 'Full-time role': 'Open role. Can we talk?', 'Contract / freelance': 'System to build. Are you free?', 'Something else': 'Saw your work. Had to write.' },
     ar: { 'Full-time role': 'لدينا وظيفة مناسبة لك. متى نتحدث؟', 'Contract / freelance': 'لدينا نظام نريد بناءه. هل لديك وقت؟', 'Something else': 'رأيت أعمالك. فكتبت لك.' }
   };
-  function wire(text) {
-    var stop = /[؀-ۿ]/.test(text) ? ' قف ' : ' STOP ';
-    return text
-      .replace(/(\S)\.(?=\S)/g, '$1․').replace(/(^|\s)\.(?=\w)/g, '$1․')   // keep the dot in .NET, 2.5 and addresses
-      .replace(/\s*[.!?؟…\n]+(\s+|$)/g, stop).replace(/[,،;؛"“”«»]/g, '').replace(/․/g, '.')
-      .trim().split(/\s+/).filter(Boolean);
-  }
+  function wire(text) { return text.trim().split(/\s+/).filter(Boolean); }
   function slip() {
     var raw = form.elements.message.value.trim(), topic = form.querySelector('input[name=topic]:checked').value;
     var sample = EXAMPLE[ar() ? 'ar' : 'en'][topic], words = wire(raw || sample);
-    var total = words.filter(function (w) { return w !== 'STOP' && w !== 'قف'; }).length;
+    var total = words.length;
     var shown = words.slice(0, 60);
     if (words.length > 60) shown.push('…');
     out.textContent = '';
@@ -217,11 +267,16 @@
      Without one, the visitor's mail app opens with the message ready. */
   var FORM_KEY = '', EMAIL = 'mohamed.basher.daoud@gmail.com';
   var MSG = {
-    en: { name: 'Please add your name.', email: 'Please add a valid email so I can reply.', message: 'Please write at least 10 characters.', mail: 'Your mail app should open with the message ready to send.', sending: 'Sending…', sent: 'Thank you. Your telegram arrived and I will reply soon.', fail: 'It did not go through. Please write to ' + EMAIL + '.', copied: 'Copied' },
-    ar: { name: 'من فضلك اكتب اسمك.', email: 'من فضلك اكتب بريدًا صحيحًا لأتمكن من الرد.', message: 'من فضلك اكتب 10 أحرف على الأقل.', mail: 'سيفتح تطبيق البريد والرسالة جاهزة للإرسال.', sending: 'جارٍ الإرسال…', sent: 'شكرًا لك. وصلت برقيتك وسأرد قريبًا.', fail: 'تعذّر الإرسال. راسلني على ' + EMAIL + '.', copied: 'تم النسخ' }
+    en: { name: 'Please add your name.', email: 'Please add a valid email so I can reply.', message: 'Please write at least 10 characters.', mail: 'Your mail app should open with the message ready to send.', sending: 'Sending…', sent: 'Thank you. Your message arrived and I will reply soon.', fail: 'It did not go through. Please write to ' + EMAIL + '.', copied: 'Copied' },
+    ar: { name: 'من فضلك اكتب اسمك.', email: 'من فضلك اكتب بريدًا صحيحًا لأتمكن من الرد.', message: 'من فضلك اكتب 10 أحرف على الأقل.', mail: 'سيفتح تطبيق البريد والرسالة جاهزة للإرسال.', sending: 'جارٍ الإرسال…', sent: 'شكرًا لك. وصلت رسالتك وسأرد قريبًا.', fail: 'تعذّر الإرسال. راسلني على ' + EMAIL + '.', copied: 'تم النسخ' }
   };
   var L = function () { return MSG[ar() ? 'ar' : 'en']; };
   var fields = ['message', 'name', 'email'];
+  // the written message leaves the sheet
+  function sendOff() {
+    if (!motion || !out.animate) return;
+    out.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.9) rotate(-3deg)', opacity: 1, offset: 0.25 }, { transform: 'translate(' + (ar() ? '-' : '') + '70%,-90%) rotate(' + (ar() ? 24 : -24) + 'deg) scale(.15)', opacity: 0, offset: 0.8 }, { transform: 'none', opacity: 0, offset: 0.81 }, { transform: 'none', opacity: 1 }], { duration: 1500, easing: 'cubic-bezier(.5,0,.3,1)' });
+  }
   function check(n) {
     var el = form.elements[n], ok = el.checkValidity() && el.value.trim().length >= (n === 'message' ? 10 : 1);
     $('#e-' + n).textContent = ok ? '' : L()[n];
@@ -248,6 +303,7 @@
     if (bad.length) { form.elements[bad[0]].focus(); return; }
     var v = { name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), message: form.elements.message.value.trim(), topic: form.querySelector('input[name=topic]:checked').value };
     var subject = 'Portfolio: ' + v.topic + ', ' + v.name, status = $('#cstatus'), btn = $('#cbtn');
+    sendOff();
     if (!FORM_KEY) {
       location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(v.message + '\n\n' + v.name + ' (' + v.email + ')');
       status.textContent = L().mail;
@@ -278,6 +334,8 @@
 
   setLang(ar() ? 'ar' : 'en');
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); if (motion) board(); });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { if (!$('.c[style*=width]', name)) measure(); });
+  if (motion) setTimeout(takeOff, 500);
   if (motion) setTimeout(board, 1500);
   if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { }); });
 })();
