@@ -6,20 +6,15 @@ Live: _add your GitHub Pages URL here once deployed_
 
 ## Stack
 
-Single-file static site. Pure HTML + CSS + vanilla JavaScript. No build step, no dependencies.
+Static site. Pure HTML, CSS and vanilla JavaScript. No build step, no dependencies.
 
-- "Swiss Signal" design: **Archivo** condensed (display, fitted to the viewport width) + **Inter Tight** (body) + **JetBrains Mono** (labels)
-- Palette: paper `#ECEAE4`, ink `#111111`, and a single international-orange accent `#FF4D00`; light-first, with a warm-black dark theme
-- `cv.html` shares the same identity on screen and prints as a clean two-page A4 PDF
-- Motion: Lenis smooth scroll, orange intro counter, per-letter hero reveal, tilted portrait following the mouse, scroll-lit statement text, work list with a cursor-following preview card, sticky stacking principle cards, rows that flood orange on hover, clip-reveal About photo, scramble labels, rotating "open for work" badge, circular theme-switch wipe
-- Two crossing marquee bands whose speed follows scroll velocity
-- Numbered capability sections (01–04)
-- Featured work cards with cursor-following gradient
-- Editorial experience timeline
-- Big italic name signature in the footer
-- Respects `prefers-reduced-motion`
-- SEO meta tags + inline SVG favicon
-- WAI-friendly focus styles and `rel="noopener noreferrer"` on external links
+- `index.html` holds the page and both languages: English in the markup, Arabic in `data-ar` attributes
+- `assets/site.css` and `assets/site.js` hold the design and the behaviour
+- The idea: *Bashir* is Arabic for the one who brings good news. A telegram the Egyptian government sent from Cairo in 1929 gives the site its colours (form paper, telegraph blue, signal orange) and its contact form, which rewrites your message as a telegram
+- Type: **Unbounded** (display), **Onest** (text), **Alexandria** (Arabic)
+- Pictures of Cairo come from Wikimedia Commons and are credited in the footer
+- To receive messages without opening the visitor's mail app, put a Web3Forms key in `FORM_KEY` in `assets/site.js`
+- Respects `prefers-reduced-motion`, works offline after the first visit (`sw.js`)
 
 ## Run locally
 

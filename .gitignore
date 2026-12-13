@@ -26,3 +26,6 @@ build/
 
 # Job-application copies (the public one is Mohamed_Bashir_Resume.pdf)
 CV/
+
+# Design working files
+.taste-skill/
