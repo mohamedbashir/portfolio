@@ -1,7 +1,7 @@
 /* Service worker: makes the portfolio load offline after the first visit.
    Pages use network-first (always fresh when online), static files use cache-first.
    Bump VERSION when you change files so returning visitors get the new ones. */
-var VERSION = 'v16';
+var VERSION = 'v17';
 var CACHE = 'mb-' + VERSION;
 var CORE = ['./', 'index.html', 'cv.html', '404.html', 'photo.jpg', 'assets/site.css?v=16', 'assets/site.js?v=16', 'assets/post.svg', 'favicon.svg', 'manifest.webmanifest', 'icons/icon-192.png'];
 
