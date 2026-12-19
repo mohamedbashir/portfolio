@@ -17,6 +17,7 @@
     alts.forEach(function (i) { i.el.alt = i[l]; });
     $('#name').setAttribute('aria-label', l === 'ar' ? 'محمد بشير' : 'Mohamed Bashir');
     $('#lang').textContent = l === 'ar' ? 'English' : 'العربية';
+    $('#theme').setAttribute('aria-label', l === 'ar' ? 'الوضع الداكن' : 'Dark mode'); $('#theme').title = l === 'ar' ? 'الوضع الداكن' : 'Dark mode';
     $('#lang').lang = l === 'ar' ? 'en' : 'ar';
     splitName(); dress(); measure(); slip(); clock();
   }
@@ -176,7 +177,7 @@
   var links = $$('#nav a[href^="#"]'), spots = links.map(function (a) { return $(a.getAttribute('href')); });
   var railOn = matchMedia('(min-width:821px) and (hover:hover) and (pointer:fine)'), rail = document.createElement('div'), tag = document.createElement('span');
   var lastY = scrollY, here = -1, rw = {};
-  $$('.mark, #nav a, #menu', bar).forEach(function (el, i) { el.classList.add('lift'); el.style.setProperty('--i', i); });
+  $$('.mark, #nav a, #theme, #menu', bar).forEach(function (el, i) { el.classList.add('lift'); el.style.setProperty('--i', i); });
   menu.style.setProperty('--i', 2);
   rail.className = 'rail'; rail.setAttribute('aria-hidden', 'true');       // a picture of the scroll position; the links are in the menu
   var rsvg = node('svg', '', rail), way = node('path', 'way', rsvg), gone = node('path', 'trail', rsvg), kite = node('g', '', rsvg);

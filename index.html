@@ -11,6 +11,7 @@
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion');
 try{var q=/[?&]lang=(ar|en)/.exec(location.search);
 if(q&&q[1]==='ar'){r.lang='ar';r.dir='rtl'}}catch(e){}})();
+try{if(localStorage.getItem('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.querySelector('meta[name=theme-color]').content='#141b2e'}}catch(e){}
 </script>
 <meta property="og:type" content="website" />
   <meta property="og:title" content="Mohamed Bashir — Senior .NET Backend Engineer" />
@@ -34,7 +35,7 @@ if(q&&q[1]==='ar'){r.lang='ar';r.dir='rtl'}}catch(e){}})();
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Onest:wght@400;500&family=Alexandria:wght@400;500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=18">
+<link rel="stylesheet" href="assets/site.css?v=19">
 
 </head>
 <body>
@@ -51,6 +52,7 @@ if(q&&q[1]==='ar'){r.lang='ar';r.dir='rtl'}}catch(e){}})();
 <a href="cv.html" data-ar="السيرة الذاتية">CV</a>
 <a class="go" href="#contact" data-ar="أرسل رسالة">Send a message</a>
 </nav>
+<button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moon"><rect x="-12" y="-12" width="48" height="48" fill="#fff"/><circle class="bite" cx="26" cy="5" r="8" fill="#000"/></mask><path class="rays" d="M12 1.5V3.5M12 20.5V22.5M1.5 12H3.5M20.5 12H22.5M4.6 4.6 6 6M18 18l1.4 1.4M4.6 19.4 6 18M18 6l1.4-1.4"/><g mask="url(#moon)"><circle class="disc" cx="12" cy="12" r="5"/></g></svg></button>
 <button type="button" class="lang" id="lang" lang="ar" hidden>العربية</button>
 <button type="button" class="menu-btn" id="menu" aria-expanded="false" aria-controls="nav" data-ar="القائمة">Menu</button>
 </header>
@@ -238,6 +240,7 @@ if(q&&q[1]==='ar'){r.lang='ar';r.dir='rtl'}}catch(e){}})();
 <span class="bashir" lang="ar" dir="rtl" aria-hidden="true">بشير</span>
 <div class="legal"><span>© 2026 Mohamed Bashir</span><a href="#top" data-ar="العودة للأعلى">Back to top</a></div>
 </footer>
-<script src="assets/site.js?v=18"></script>
+<script src="assets/theme.js?v=19"></script>
+<script src="assets/site.js?v=19"></script>
 </body>
 </html>
