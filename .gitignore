@@ -5,6 +5,7 @@ Desktop.ini
 .DS_Store
 
 # Editors / IDEs
+.vs/
 .vscode/
 .idea/
 *.swp

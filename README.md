@@ -2,7 +2,7 @@
 
 Personal portfolio of **Mohamed Bashir**, Senior .NET Backend Engineer working with C#, ASP.NET Core, SQL Server and Oracle across transportation, government, and finance sectors.
 
-Live: _add your GitHub Pages URL here once deployed_
+Live: https://mohamedbashir.github.io/portfolio/
 
 ## Stack
 
@@ -13,7 +13,7 @@ Static site. Pure HTML, CSS and vanilla JavaScript. No build step, no dependenci
 - The idea: *Bashir* is Arabic for the one who brings good news. A paper plane carries one rose line down the page, a sheet of paper folds into a plane as you scroll, and the plane lands on the contact form
 - Type: **Unbounded** (display), **Onest** (text), **Alexandria** (Arabic)
 - Every project has its own papercraft illustration, drawn as SVG in `assets/`
-- To receive messages without opening the visitor's mail app, put a Web3Forms key in `FORM_KEY` in `assets/site.js`
+- The contact form sends through EmailJS. Its three public ids are in `MAIL` in `assets/site.js`; if sending fails, the visitor's mail app opens with the message ready
 - Respects `prefers-reduced-motion`, works offline after the first visit (`sw.js`)
 
 ## Run locally
@@ -39,8 +39,9 @@ Then visit `http://localhost:8080`.
 ## Customising
 
 - **Photo**: replace `photo.jpg` (500px square). It is shown at about 300px wide so that it stays sharp
-- **Accent color**: change `--accent` in `:root` (default deep sage `#3F4F2E`).
-- **Copy / projects**: all content lives inside `index.html` — no JSON or build config to chase.
+- **Accent color**: change `--accent` in `:root` in `assets/site.css` (default rose `#ff3d63`)
+- **Copy / projects**: all content lives inside `index.html`
+- **After changing CSS or JS**: raise `?v=` in `index.html`, `cv.html` and `sw.js`, and `VERSION` in `sw.js`, so returning visitors get the new files
 
 ## Contact
 
