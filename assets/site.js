@@ -338,12 +338,12 @@
   setInterval(clock, 20000);
 
   /* ---------- sending ----------
-     Paste a Web3Forms access key here to receive messages directly (web3forms.com, "Create Access Key").
-     Without one, the visitor's mail app opens with the message ready. */
-  var FORM_KEY = '', EMAIL = 'mohamed.basher.daoud@gmail.com';
+     EmailJS delivers the message. These three ids are public by design; the private key never belongs here.
+     If it fails, the visitor's mail app opens with the message ready. */
+  var MAIL = { service: 'service_2e8gnab', template: 'template_1bvxj7l', key: 'eHGADC0HDDxYuxFHq' }, EMAIL = 'mohamed.basher.daoud@gmail.com';
   var MSG = {
-    en: { name: 'Please add your name.', email: 'Please add a valid email so I can reply.', message: 'Please write at least 10 characters.', mail: 'Your mail app should open with the message ready to send.', sending: 'Sending…', sent: 'Thank you. Your message arrived and I will reply soon.', fail: 'It did not go through. Please write to ' + EMAIL + '.', copied: 'Copied' },
-    ar: { name: 'من فضلك اكتب اسمك.', email: 'من فضلك اكتب بريدًا صحيحًا لأتمكن من الرد.', message: 'من فضلك اكتب 10 أحرف على الأقل.', mail: 'سيفتح تطبيق البريد والرسالة جاهزة للإرسال.', sending: 'جارٍ الإرسال…', sent: 'شكرًا لك. وصلت رسالتك وسأرد قريبًا.', fail: 'تعذّر الإرسال. راسلني على ' + EMAIL + '.', copied: 'تم النسخ' }
+    en: { name: 'Please add your name.', email: 'Please add a valid email so I can reply.', message: 'Please write at least 10 characters.', sending: 'Sending…', sent: 'Thank you. Your message arrived and I will reply soon.', fail: 'It did not go through. Your mail app should open with the message ready, or write to ' + EMAIL + '.', copied: 'Copied' },
+    ar: { name: 'من فضلك اكتب اسمك.', email: 'من فضلك اكتب بريدًا صحيحًا لأتمكن من الرد.', message: 'من فضلك اكتب 10 أحرف على الأقل.', sending: 'جارٍ الإرسال…', sent: 'شكرًا لك. وصلت رسالتك وسأرد قريبًا.', fail: 'تعذّر الإرسال. سيفتح تطبيق البريد والرسالة جاهزة، أو راسلني على ' + EMAIL + '.', copied: 'تم النسخ' }
   };
   var L = function () { return MSG[ar() ? 'ar' : 'en']; };
   var fields = ['message', 'name', 'email'];
@@ -379,21 +379,22 @@
     var v = { name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), message: form.elements.message.value.trim(), topic: form.querySelector('input[name=topic]:checked').value };
     var subject = 'Portfolio: ' + v.topic + ', ' + v.name, status = $('#cstatus'), btn = $('#cbtn');
     sendOff();
-    if (!FORM_KEY) {
-      location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(v.message + '\n\n' + v.name + ' (' + v.email + ')');
-      status.textContent = L().mail;
-      return;
-    }
     btn.disabled = true; status.textContent = L().sending;
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: FORM_KEY, subject: subject, from_name: v.name, email: v.email, topic: v.topic, message: v.message, botcheck: '' })
-    }).then(function (r) { return r.json(); }).then(function (r) {
-      if (!r.success) throw new Error('failed');
+    var stop = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (stop) stop.abort(); }, 15000);
+    fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: stop ? stop.signal : undefined,
+      body: JSON.stringify({ service_id: MAIL.service, template_id: MAIL.template, user_id: MAIL.key, template_params: {
+        name: v.name, email: v.email, topic: v.topic, message: v.message,
+        time: new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo', dateStyle: 'medium', timeStyle: 'short' }) } })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('failed');
       form.reset();
       try { localStorage.removeItem('cform_draft'); } catch (x) { }
       slip(); status.textContent = L().sent;
-    }).catch(function () { status.textContent = L().fail; }).then(function () { btn.disabled = false; });
+    }).catch(function () {                                     // nothing is lost: the same message opens in the visitor's mail app
+      status.textContent = L().fail;
+      location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(v.message + '\n\n' + v.name + ' (' + v.email + ')');
+    }).then(function () { clearTimeout(timer); btn.disabled = false; });
   });
   var copy = $('#copy');
   copy.addEventListener('click', function () {
